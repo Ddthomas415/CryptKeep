@@ -86,3 +86,10 @@ research/hourly_leader_earlier_raw_20261012.json
 research/multisymbol_baseline_v1/discovery_20261008.json
 research/multisymbol_baseline_v1/final_20261008.json
 research/multisymbol_baseline_v1/validation_20261008.json
+# security (SEC-01, 2026-11-16): env family never tracked
+.env.*
+!.env.example
+!.env.template
+!.env.docker.template
+.browser-access-token
+.browser-compose-override.json
