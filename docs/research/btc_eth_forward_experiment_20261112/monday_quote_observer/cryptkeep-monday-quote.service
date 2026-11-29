@@ -1,0 +1,29 @@
+[Unit]
+Description=CryptKeep v3.3 section 4a Monday quote observation (two public level-1 books; no orders, no credentials)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=cryptkeep-monday-quote
+StateDirectoryMode=0700
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -I -B /opt/cryptkeep-monday-quote/capture_candidate_execution_diagnostic.py --monday-quote --output-root /var/lib/cryptkeep-monday-quote
+# Exit 1 = evidence written, at least one asset ineligible: a valid observation outcome, not a unit failure.
+SuccessExitStatus=1
+TimeoutStartSec=90
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native

@@ -4,7 +4,7 @@ Live use requires a separately authorized parent enforcing a 75-second process
 deadline. Socket timeouts and local deadline checks are cooperative, not that bound.
 """
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_FLOOR
 from email.utils import parsedate_to_datetime
 import hashlib
@@ -13,6 +13,8 @@ import math
 from pathlib import Path
 import ssl
 import statistics
+import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -25,6 +27,10 @@ HEADERS = ("date", "content-type", "cb-before", "cb-after", "age", "cache-contro
            "expires", "last-modified", "via", "cf-cache-status", "x-cache")
 URLS = {BASE + "/products/" + p + suffix for p in PRODUCTS
         for suffix in ("", "/book?level=2", "/trades?limit=100")}
+# v3.3 section 4a Monday mode only: exactly these two level-1 books; the diagnostic's URLS are unchanged.
+MONDAY_URLS = frozenset(BASE + "/products/" + p + "/book?level=1" for p in PRODUCTS)
+MONDAY_WINDOW_SECONDS, MONDAY_SOURCE_MAX_AGE_SECONDS, MONDAY_BODY = 60, 10, 64 << 10
+SYSTEM_CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt"
 
 
 class Invalid(ValueError):
@@ -298,16 +304,18 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def public_getter():
-    import certifi
+def public_getter(urls=URLS, cafile=None):
+    if cafile is None:
+        import certifi
+        cafile = certifi.where()
     # Explicit context avoids SSLKEYLOGFILE/default-context environment hooks.
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-    context.load_verify_locations(cafile=certifi.where())
+    context.load_verify_locations(cafile=cafile)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect(),
         urllib.request.HTTPSHandler(context=context))
 
     def get(url, timeout, limit, sink):
-        if url not in URLS or not 0 < timeout <= 5 or not 0 < limit <= PER_BODY:
+        if url not in urls or not 0 < timeout <= 5 or not 0 < limit <= PER_BODY:
             raise Invalid("unsafe_request")
         req = urllib.request.Request(url, method="GET", headers={"User-Agent": "CryptKeep-public-diagnostic/1",
                                                                "Accept": "application/json", "Accept-Encoding": "identity"})
@@ -440,11 +448,176 @@ def capture(output, *, get=None, clock=time):
     return result
 
 
+def _iso(seconds):
+    return datetime.fromtimestamp(seconds, timezone.utc).isoformat()
+
+
+def monday_boundary(now):
+    """Most recent Monday 00:00:00 UTC at or before ``now`` (epoch seconds)."""
+    day = datetime.fromtimestamp(now, timezone.utc)
+    return (day.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=day.weekday())).timestamp()
+
+
+def level1_quote(value):
+    """Top of book from a level-1 response. Section 4a: bid and ask finite and positive, ask >= bid."""
+    if not isinstance(value, dict):
+        raise Invalid("malformed_book")
+    top = {}
+    for side in ("bids", "asks"):
+        rows = value.get(side)
+        if not isinstance(rows, list) or not rows or not isinstance(rows[0], list) or len(rows[0]) < 2:
+            raise Invalid("missing_or_malformed_" + side)
+        top[side] = positive(rows[0][0])
+    bid, ask = top["bids"], top["asks"]
+    if ask < bid:
+        raise Invalid("ask_below_bid")
+    mid = (ask + bid) / 2
+    half = (ask - bid) / (2 * mid)
+    return {"bid": bid, "ask": ask, "mid": mid, "half_spread_fraction": half, "half_spread_percent": 100 * half,
+            "source_time_present": "time" in value, "source_time": value.get("time"),
+            "sequence": value.get("sequence") if type(value.get("sequence")) is int else None,
+            "auction_mode": value.get("auction_mode") if type(value.get("auction_mode")) is bool else None}
+
+
+def monday_verdict(record, quote, boundary):
+    """Frozen v3.3 section 4a eligibility for one asset-week. ``quote`` is a level1_quote dict or a reason string."""
+    end, reasons, freshness = boundary + MONDAY_WINDOW_SECONDS, [], "UNKNOWN"
+    requested, received = utc_seconds(record.get("request_utc")), utc_seconds(record.get("receipt_utc"))
+    if requested is None or not boundary <= requested <= end:
+        reasons.append("request_not_initiated_in_window")
+    if received is None or received > end:
+        reasons.append("response_not_received_by_window_end")
+    if record.get("failure") or record.get("http_status") != 200 or record.get("body_at_cap_or_truncated") is not False:
+        reasons.append("request_incomplete")
+    if isinstance(quote, str):
+        reasons.append(quote)
+    elif quote["source_time_present"]:
+        source = utc_seconds(quote["source_time"]) if isinstance(quote["source_time"], str) else None
+        if source is None:
+            reasons.append("source_time_malformed")
+        elif received is None:
+            reasons.append("source_time_unverifiable")
+        elif source > received:
+            reasons.append("source_time_after_receipt")
+        elif received - source > MONDAY_SOURCE_MAX_AGE_SECONDS:
+            reasons.append("source_time_stale")
+        else:
+            freshness = "WITHIN_10S"
+    return {"eligible": not reasons, "reasons": reasons, "source_freshness": freshness}
+
+
+def clock_sync_probe():
+    record = {"method": "timedatectl show -p NTPSynchronized --value",
+              "timesyncd_flag_present": Path("/run/systemd/timesync/synchronized").exists()}
+    try:
+        done = subprocess.run(["/usr/bin/timedatectl", "show", "-p", "NTPSynchronized", "--value"],
+                              capture_output=True, text=True, timeout=3, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"})
+        record.update(returncode=done.returncode, value=done.stdout.strip()[:16])
+    except Exception as exc:
+        record.update(returncode=None, value=None, error=type(exc).__name__)
+    record["synchronized"] = True if record.get("value") == "yes" else False if record.get("value") == "no" else "UNKNOWN"
+    return record
+
+
+def _ca_bundle():
+    try:
+        import certifi
+        return certifi.where(), "certifi"
+    except ImportError:
+        return SYSTEM_CA_BUNDLE, "system"
+
+
+def monday_quote(root, *, get=None, clock=time, sync_probe=clock_sync_probe):
+    """One asset-week observation set for frozen v3.3 section 4a: exactly two level-1 GETs, no retry."""
+    started = clock.time()
+    boundary = monday_boundary(started)
+    end = boundary + MONDAY_WINDOW_SECONDS
+    output = Path(root) / datetime.fromtimestamp(boundary, timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    output.mkdir(mode=0o700, exist_ok=False)  # one folder per boundary: a second run refuses before any request
+    result = {"schema": "v3_3_section_4a_monday_quote_v1", "boundary_utc": _iso(boundary), "window_end_utc": _iso(end),
+              "started_utc": _iso(started), "orders_submitted": False, "credentials_used": False, "retries": 0,
+              "qualification": "SECTION_4A_SPREAD_OBSERVATION_NOT_MEASURED_SLIPPAGE_DEPTH_OR_FILLS",
+              "python": sys.version.split()[0], "products": {}, "requests": []}
+    try:
+        result["source_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    except OSError:
+        result["source_sha256"] = None
+    if get is None:
+        try:
+            cafile, basis = _ca_bundle()
+            result["ca_bundle"] = basis
+            get = public_getter(urls=MONDAY_URLS, cafile=cafile)
+        except Exception as exc:
+            result["transport_error"] = type(exc).__name__
+    for index, product in enumerate(PRODUCTS, 1):
+        url = BASE + "/products/" + product + "/book?level=1"
+        now = clock.time()
+        if get is None or now > end:
+            reason = "transport_unavailable" if get is None else "request_not_initiated_in_window"
+            result["products"][product] = {"requested": False, "eligible": False, "reasons": [reason],
+                                           "source_freshness": "UNKNOWN"}
+            continue
+        record = {"url": url, "product": product, "label": "monday_level1", "method": "GET", "request_utc": _iso(now)}
+        write_json(output / f"{index:02d}_intent.json", record)
+        result["requests"].append(record)
+        begun, failure, status, headers = clock.monotonic(), None, None, {}
+        raw_path = output / f"{index:02d}_raw.bin"
+        try:
+            with raw_path.open("xb", buffering=0) as stream:
+                sink = Body(stream, MONDAY_BODY)
+                status, headers, failure = get(url, min(5.0, max(end - now, 0.001)), MONDAY_BODY, sink)
+        except (Exception, KeyboardInterrupt):
+            failure = "request_failure"
+        raw = raw_path.read_bytes()
+        received, duration = clock.time(), clock.monotonic() - begun
+        if received < now or not math.isfinite(duration) or duration < 0:
+            failure = "invalid_local_clock"
+        record.update(receipt_utc=_iso(received), duration_seconds=duration, http_status=status, failure=failure,
+                      headers=public_headers(headers), raw_file=raw_path.name, bytes=len(raw),
+                      sha256=hashlib.sha256(raw).hexdigest(), body_at_cap_or_truncated=len(raw) >= MONDAY_BODY)
+        try:
+            quote = level1_quote(json.loads(raw))
+        except Invalid as exc:
+            quote = str(exc)
+        except (ValueError, UnicodeDecodeError, RecursionError):
+            quote = "malformed_json"
+        source = quote.get("source_time") if isinstance(quote, dict) and isinstance(quote.get("source_time"), str) else None
+        record["freshness_diagnostics"] = response_freshness(record, source)
+        write_json(output / f"{index:02d}_receipt.json", record)
+        verdict = monday_verdict(record, quote, boundary)
+        result["products"][product] = {"requested": True, "receipt": f"{index:02d}_receipt.json", **verdict,
+                                       "quote": quote if isinstance(quote, dict) else None}
+    result["clock_sync"] = sync_probe()
+    result["finished_utc"] = _iso(clock.time())
+    write_json(output / "observation.json", result)
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--monday-quote", action="store_true",
+                        help="frozen v3.3 section 4a: two level-1 books, once per Monday boundary")
+    parser.add_argument("--output-root", type=Path)
     args = parser.parse_args(argv)
+    if args.monday_quote:
+        if args.capture or args.output is not None or args.output_root is None:
+            parser.error("--monday-quote requires only --output-root")
+        if sys.version_info < (3, 11):
+            print('{"status":"REFUSED","reason":"python_3_11_required_for_source_timestamps"}')
+            return 3
+        try:
+            result = monday_quote(args.output_root)
+        except FileExistsError:
+            print('{"status":"REFUSED","reason":"boundary_already_observed","orders_submitted":false}')
+            return 3
+        except Exception:
+            print('{"status":"INCOMPLETE","reason":"evidence_write_failure","orders_submitted":false}')
+            return 2
+        eligible = {p: result["products"][p]["eligible"] for p in PRODUCTS}
+        print(json.dumps({"boundary_utc": result["boundary_utc"], "eligible": eligible, "orders_submitted": False}))
+        return 0 if all(eligible.values()) else 1
     if not args.capture:
         print('{"status":"OFFLINE","orders_submitted":false}')
         return 0
