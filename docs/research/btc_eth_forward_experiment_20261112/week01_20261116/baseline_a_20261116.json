@@ -1,0 +1,237 @@
+{
+  "schema": "tracker-baseline-record-v2",
+  "baseline_A": "2026-11-16T00:00:00+00:00",
+  "mark_day": "2026-11-15",
+  "decision_day": "2026-11-15",
+  "generated_utc": "2026-11-16T07:41:03.706899+00:00",
+  "checked_as_of": "2026-11-16T07:41:03.697927+00:00",
+  "state_dir": "/sessions/rcw-019pphymjbtytzvkjdghq5x2/mnt/crypto-bot-pro/docs/research/paper_btc_eth_trend_v2_20261012/state",
+  "ledger_files": {
+    "decisions.jsonl": {
+      "sha256": "5bb4888edf8461b976bfedde3ce4b4853e01daec327cc1030277965017cd6e07",
+      "bytes": 4233,
+      "mtime_utc": "2026-11-16T02:03:41.610978+00:00"
+    },
+    "marks.jsonl": {
+      "sha256": "d34ad4602772c05327f0ffca5a863995564a7cfaef149581127319aad32349aa",
+      "bytes": 25712,
+      "mtime_utc": "2026-11-16T02:03:41.611867+00:00"
+    },
+    "executions.jsonl": {
+      "sha256": "06a6ff6d4c02f6259aed4b1ff51a7c2dadb4cafbffe36e4d8e08623b32f33380",
+      "bytes": 5768,
+      "mtime_utc": "2026-11-16T02:03:41.611429+00:00"
+    },
+    "state.json": {
+      "sha256": "aca5006a9a65fc60935441b28aed158bc129794e7cab487e3f765606c8d0d9e4",
+      "bytes": 1829,
+      "mtime_utc": "2026-11-16T02:03:41.612852+00:00"
+    }
+  },
+  "capture": "shared_tracker_lock",
+  "source_identities": {
+    "docs/research/paper_btc_eth_trend_v2_20261012/tracker.py": "572118ad9e829e3df7f508814ee79697d273e3b988e571a33eef87ed9761e0e2",
+    "scripts/research/corrected_research_math.py": "d07ae7171e2293cbe60d15ae9bc0973d3ef8bd31b9c7b99105f928c029e29047",
+    "docs/research/btc_eth_forward_experiment_20261112/CRITERIA_DRAFT_V3_3.md": "8414bbcf00883f74e1cfa49c4c3161e4a742e19282b28235dc48a4a2ac1aaad6"
+  },
+  "prices_at_A": {
+    "BTC": 65315.35,
+    "ETH": 1834.54
+  },
+  "price_source": {
+    "ledger": "decisions",
+    "account": "rule",
+    "decision_day": "2026-11-15",
+    "sha256": "5bb4888edf8461b976bfedde3ce4b4853e01daec327cc1030277965017cd6e07"
+  },
+  "accounts": {
+    "rule": {
+      "mark_at_A": {
+        "ledger": "marks",
+        "account": "rule",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 2.06,
+        "reconstructed": false,
+        "day": "2026-11-15",
+        "nav_usd": 982.701329
+      },
+      "wallet_carried_into_A": {
+        "ledger": "executions",
+        "account": "rule",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 146.06,
+        "reconstructed": true,
+        "decision_day": "2026-11-08",
+        "exec_day": "2026-11-09",
+        "cash_after": 982.701329,
+        "units_after": {
+          "BTC": 0.0,
+          "ETH": 0.0
+        },
+        "cost_usd": 0.0,
+        "open_prices": {
+          "BTC": 74756.52,
+          "ETH": 2125.0
+        },
+        "source_file_sha256": "06a6ff6d4c02f6259aed4b1ff51a7c2dadb4cafbffe36e4d8e08623b32f33380"
+      },
+      "pending_targets_for_decision_day": [
+        {
+          "ledger": "decisions",
+          "account": "rule",
+          "recorded_utc": "2026-11-16T02:03:40+00:00",
+          "recorded_lag_hours": 2.06,
+          "reconstructed": false,
+          "decision_day": "2026-11-15",
+          "target": {}
+        }
+      ],
+      "valuation_residual_usd": 0.0
+    },
+    "rule_band10": {
+      "mark_at_A": {
+        "ledger": "marks",
+        "account": "rule_band10",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 2.06,
+        "reconstructed": false,
+        "day": "2026-11-15",
+        "nav_usd": 982.701329
+      },
+      "wallet_carried_into_A": {
+        "ledger": "executions",
+        "account": "rule_band10",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 146.06,
+        "reconstructed": true,
+        "decision_day": "2026-11-08",
+        "exec_day": "2026-11-09",
+        "cash_after": 982.701329,
+        "units_after": {},
+        "cost_usd": 0.0,
+        "open_prices": {
+          "BTC": 74756.52,
+          "ETH": 2125.0
+        },
+        "source_file_sha256": "06a6ff6d4c02f6259aed4b1ff51a7c2dadb4cafbffe36e4d8e08623b32f33380"
+      },
+      "pending_targets_for_decision_day": [
+        {
+          "ledger": "decisions",
+          "account": "rule_band10",
+          "recorded_utc": "2026-11-16T02:03:40+00:00",
+          "recorded_lag_hours": 2.06,
+          "reconstructed": false,
+          "decision_day": "2026-11-15",
+          "target": {}
+        }
+      ],
+      "valuation_residual_usd": 0.0
+    },
+    "mix_25_25_50": {
+      "mark_at_A": {
+        "ledger": "marks",
+        "account": "mix_25_25_50",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 2.06,
+        "reconstructed": false,
+        "day": "2026-11-15",
+        "nav_usd": 882.809987
+      },
+      "wallet_carried_into_A": {
+        "ledger": "executions",
+        "account": "mix_25_25_50",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 146.06,
+        "reconstructed": true,
+        "decision_day": "2026-11-08",
+        "exec_day": "2026-11-09",
+        "cash_after": 472.467274,
+        "units_after": {
+          "BTC": 0.003160040583,
+          "ETH": 0.111168770376
+        },
+        "cost_usd": 0.072792,
+        "open_prices": {
+          "BTC": 74756.52,
+          "ETH": 2125.0
+        },
+        "source_file_sha256": "06a6ff6d4c02f6259aed4b1ff51a7c2dadb4cafbffe36e4d8e08623b32f33380"
+      },
+      "pending_targets_for_decision_day": [
+        {
+          "ledger": "decisions",
+          "account": "mix_25_25_50",
+          "recorded_utc": "2026-11-16T02:03:40+00:00",
+          "recorded_lag_hours": 2.06,
+          "reconstructed": false,
+          "decision_day": "2026-11-15",
+          "target": {
+            "BTC": 0.25,
+            "ETH": 0.25
+          }
+        }
+      ],
+      "valuation_residual_usd": 3.0156391e-07
+    },
+    "hold_btc": {
+      "mark_at_A": {
+        "ledger": "marks",
+        "account": "hold_btc",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 2.06,
+        "reconstructed": false,
+        "day": "2026-11-15",
+        "nav_usd": 792.103575
+      },
+      "wallet_carried_into_A": {
+        "ledger": "executions",
+        "account": "hold_btc",
+        "recorded_utc": "2026-10-26T00:52:26+00:00",
+        "recorded_lag_hours": 144.87,
+        "reconstructed": true,
+        "decision_day": "2026-10-18",
+        "exec_day": "2026-10-19",
+        "cash_after": 0.0,
+        "units_after": {
+          "BTC": 0.012127372431,
+          "ETH": 0.0
+        },
+        "cost_usd": 5.472388,
+        "open_prices": {
+          "BTC": 82006.85,
+          "ETH": 2407.51
+        },
+        "source_file_sha256": "06a6ff6d4c02f6259aed4b1ff51a7c2dadb4cafbffe36e4d8e08623b32f33380"
+      },
+      "pending_targets_for_decision_day": null,
+      "valuation_residual_usd": 8.888415e-08
+    },
+    "cash": {
+      "mark_at_A": {
+        "ledger": "marks",
+        "account": "cash",
+        "recorded_utc": "2026-11-16T02:03:40+00:00",
+        "recorded_lag_hours": 2.06,
+        "reconstructed": false,
+        "day": "2026-11-15",
+        "nav_usd": 1000.0
+      },
+      "wallet_carried_into_A": {
+        "cash_after": 1000,
+        "units_after": {},
+        "exec_day": null,
+        "source": "frozen_cash_control_initialization_and_unchanged_marks",
+        "source_sha256": "572118ad9e829e3df7f508814ee79697d273e3b988e571a33eef87ed9761e0e2"
+      },
+      "pending_targets_for_decision_day": null,
+      "valuation_residual_usd": 0.0
+    }
+  },
+  "absent": [],
+  "complete": true,
+  "status": "COMPLETE",
+  "frozen": false,
+  "qualification": "VALIDATED_LEDGER_BASELINE_NOT_STRATEGY_REPLAY_OR_SOURCE_AUTHENTICATION",
+  "note": "Pre-A wallets exclude A-open executions even if already recorded. No account is reset. An exported record is not owner freeze/activation or verified actual fills."
+}
