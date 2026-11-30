@@ -32,6 +32,35 @@ correctable cause, propose the smallest investigation or correction as a queue p
 idea by reusing an assumption never tested for it (a cost level, an exit model, a data source). Never weaken
 risk controls or narrow the symbol universe to make a result pass.
 
+**Result status is not rejection (owner-approved 2026-11-29).** Keep these apart, and never record any of the first
+three as a rejected strategy:
+- an untested hypothesis: never run, or never registered;
+- an invalid experiment: the test could not answer its question (wrong exits or execution, a holding period that cannot
+  clear modelled costs, broken or missing data, thresholds never reached);
+- a failed acceptance criterion: the registered verdict stands, and the record says whether the criterion fitted the
+  mechanism;
+- a valid rejection under a valid test.
+
+A strategy is not rejected for failing a test it never validly received. It is not promoted because a flawed test made
+it look profitable. An execution-policy failure does not establish an underlying edge.
+
+**Historical review (owner-approved 2026-11-29).** Completed experiments and audits remain open to methodological
+review. None is correct merely because it was completed or audited. Rules against repetition, reopening or scope
+expansion are not grounds to avoid legitimate scrutiny.
+
+A review starts from the existing records and states:
+- what the original method did;
+- why it may be wrong or incomplete;
+- which conclusions it affects;
+- whether existing evidence settles it;
+- whether new computation or a new experiment is needed.
+
+Only new execution or a scope expansion needs owner authorisation. Keep original findings, later criticisms,
+independently verified corrections, revised interpretations and new results distinct, and never overwrite them.
+Prioritise issues that could change acceptance, profitability, risk, market selection or priorities. Do not manufacture
+criticism, and do not turn every caveat into an experiment. A review supplies the new evidence that No reopening
+requires only when it identifies a specific, documented gap.
+
 **Evidence and omissions.** For every report, including on an agent's own earlier work:
 - Report material findings, favourable or not, when found. Never wait for the owner to discover one.
 - Label each material claim SHOWN (file or command), CLAIMED (by whom) or UNVERIFIED. Never state an
