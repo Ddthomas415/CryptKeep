@@ -1,37 +1,37 @@
 {
   "artifact_type": "research_only_forward_tracker_v2_derived_view",
   "places_orders": false,
-  "last_completed_day": "2026-11-22",
+  "last_completed_day": "2026-11-29",
   "accounts": {
     "cash": {
       "nav_usd": 1000.0,
-      "as_of": "2026-11-22"
+      "as_of": "2026-11-29"
     },
     "hold_btc": {
-      "nav_usd": 741.75,
-      "as_of": "2026-11-22"
+      "nav_usd": 726.9,
+      "as_of": "2026-11-29"
     },
     "mix_25_25_50": {
-      "nav_usd": 854.99,
-      "as_of": "2026-11-22"
+      "nav_usd": 842.35,
+      "as_of": "2026-11-29"
     },
     "rule": {
       "nav_usd": 982.7,
-      "as_of": "2026-11-22"
+      "as_of": "2026-11-29"
     },
     "rule_band10": {
       "nav_usd": 982.7,
-      "as_of": "2026-11-22"
+      "as_of": "2026-11-29"
     }
   },
   "pending_decisions": [
     {
       "account": "mix_25_25_50",
-      "decision_day": "2026-11-22",
+      "decision_day": "2026-11-29",
       "ledger": "decisions",
       "reconstructed": false,
-      "recorded_lag_hours": 1.84,
-      "recorded_utc": "2026-11-23T01:50:11+00:00",
+      "recorded_lag_hours": 3.45,
+      "recorded_utc": "2026-11-30T03:27:14+00:00",
       "target": {
         "BTC": 0.25,
         "ETH": 0.25
@@ -39,37 +39,37 @@
     },
     {
       "account": "rule",
-      "decision_day": "2026-11-22",
+      "decision_day": "2026-11-29",
       "inputs": {
         "BTC": {
-          "close": 61163.01,
-          "close_28d_ago": 80053.16,
-          "vol30_annual": 0.457143514626
+          "close": 59938.8,
+          "close_28d_ago": 78230.55,
+          "vol30_annual": 0.44865240007
         },
         "ETH": {
-          "close": 1721.29,
-          "close_28d_ago": 2326.75,
-          "vol30_annual": 0.638977999802
+          "close": 1654.54,
+          "close_28d_ago": 2272.23,
+          "vol30_annual": 0.62593919848
         }
       },
       "ledger": "decisions",
       "reconstructed": false,
-      "recorded_lag_hours": 1.84,
-      "recorded_utc": "2026-11-23T01:50:11+00:00",
+      "recorded_lag_hours": 3.45,
+      "recorded_utc": "2026-11-30T03:27:14+00:00",
       "target": {}
     },
     {
       "account": "rule_band10",
-      "decision_day": "2026-11-22",
+      "decision_day": "2026-11-29",
       "inputs_same_as": "rule",
       "ledger": "decisions",
       "reconstructed": false,
-      "recorded_lag_hours": 1.84,
-      "recorded_utc": "2026-11-23T01:50:11+00:00",
+      "recorded_lag_hours": 3.45,
+      "recorded_utc": "2026-11-30T03:27:14+00:00",
       "target": {}
     }
   ],
   "note": "Derived from the append-only ledgers; the .jsonl files are the record.",
   "appended_this_run": 41,
-  "generated_utc": "2026-11-23T01:50:11+00:00"
+  "generated_utc": "2026-11-30T03:27:14+00:00"
 }
