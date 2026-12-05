@@ -60962,3 +60962,10 @@ Owner request, 2026-12-01: one independent review pass on PREREGISTRATION_v4_EUR
 ## 2026-12-05T15:15:19Z - Correction to the 15:14:30Z entry: XSECT-CHAR-1 hash
 - RESEARCH (former research AI). The 15:14:30Z entry recorded XSECT-CHAR-1 as bd9d0a817d818f71...; that was a stale copy written before a final edit (period dates as Monday entries, last exit 2026-10-05; data-read sentence). Re-committed; current SHA-256 d423269e8d12659567186bca9f6a6c6454b0a36e8396a9e700be6c4a2520d74b. No other file affected.
 - Prefix retained: 5037844 bytes, SHA-256 4fd13e79abc896a6ccb01e5963ffd8f1056de00f80dfa9c7feda4239d5a0e235.
+
+## 2026-12-05T15:28:04Z - Git sync at the owner's request: four local commits; push blocked (no credentials reachable)
+- RESEARCH (former research AI). Owner: "please update git so everything is synced"; owner chose to hold back paths containing AI product names until the redaction decision.
+- Commits on backup/2026-10-31 (owner's noreply identity, as all earlier commits; no trailers): 74a810f89 records (34 files), 2edca4d86 research (446), 47a509e23 code and tests (9), 472818b67 review artifacts (783); plus this log entry's commit. Held back, uncommitted: 104 files whose paths contain an AI product name, and 11 SQLite -shm/-wal journal files (transient). Secret-pattern scan of the committed set: one hit, the security audit's scanner source (regex definitions, not a secret).
+- AGENTS.md line 302 says work is independently reviewed before it is pushed; much of this set is not. The owner's explicit request overrides it for this sync; recorded here.
+- Push NOT done: the device shell has no GitHub credentials ("could not read Username"), and this session's GitHub access to the repository is read-only. The owner can push from the laptop: git push origin backup/2026-10-31 (branch is then 12 commits ahead of origin; origin head 870cfec2).
+- Prefix retained: 5038377 bytes, SHA-256 3af4d64e1e7cbb1d71aa5407b5dcc0bf3d0f280253d4c472f9fe6480456816d1.
