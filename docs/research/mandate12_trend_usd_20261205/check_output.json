@@ -1,0 +1,95 @@
+{
+ "pins": {
+  "docs/research/multisymbol_trend_20261015/ms_trend.py": "550dc2ea708c2a37a56f58f41b81b3a25d16f6077a8fa52b0a4bef2b287468cc",
+  "scripts/research/corrected_research_math.py": "d07ae7171e2293cbe60d15ae9bc0973d3ef8bd31b9c7b99105f928c029e29047",
+  "docs/research/mandate12_trend_usd_20261205/PREREGISTRATION.md": "77ca3cbd1299c312fe7fcdcef08492515bc106791bbffe99af9dae0a7bf3e2af"
+ },
+ "archive_package_sha256": "d2054c516dd0d42da31ab41fbed5d250706aee80e75a4c442bc6677b7cd831be",
+ "data_report": {
+  "APT": {
+   "rows": 1454,
+   "first_day": "2022-10-19",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "ARB": {
+   "rows": 1299,
+   "first_day": "2023-03-23",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "BNB": {
+   "rows": 355,
+   "first_day": "2025-10-22",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "BONK": {
+   "rows": 1033,
+   "first_day": "2023-12-14",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "INJ": {
+   "rows": 1483,
+   "first_day": "2022-09-20",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "JTO": {
+   "rows": 1040,
+   "first_day": "2023-12-07",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "MATIC": {
+   "rows": 1679,
+   "first_day": "2021-03-11",
+   "last_day": "2025-10-14",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "delisted"
+  },
+  "OP": {
+   "rows": 1594,
+   "first_day": "2022-06-01",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "PEPE": {
+   "rows": 698,
+   "first_day": "2024-11-13",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "PYTH": {
+   "rows": 599,
+   "first_day": "2025-02-20",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "SUI": {
+   "rows": 1243,
+   "first_day": "2023-05-18",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  },
+  "WIF": {
+   "rows": 698,
+   "first_day": "2024-11-13",
+   "last_day": "2026-10-11",
+   "internal_gaps": 0,
+   "coinbase_status_at_fetch": "online"
+  }
+ },
+ "simulator_check": "reproduced all 20 stored E10 standalone rows (10 coins x D, H; fee 0.50%) exactly"
+}
