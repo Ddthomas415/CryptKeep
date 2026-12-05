@@ -175,7 +175,7 @@ Read-only inventory supports this Mac as the proposed pilot host: foreground
 capture path works, AC idle sleep is0, substantial disk available, no current-user
 crontab and no ED-002/CryptKeep match among557loaded user job labels. These are
 scoped observations, not proof about unrelated labels, system/remote/Claude jobs
-or unattended uptime. Two existing Codex automations remain untouched.
+or unattended uptime. Two existing Lead AI automations remain untouched.
 
 `docs/research/ed002_collection_operating_plan_20261028.md` proposes one direct
 native LaunchAgent, no AI per slot, using the adopted :05/:35 cadence. Initial
@@ -1428,7 +1428,7 @@ equal shared captured fields. Raw full-row/preservation false flags are retained
 and explained by five omitted capture fields and null-versus-empty IPAM values;
 this is not byte-exact restoration proof.
 
-Offline replay demonstrates a defect in Codex's accepted final-pin prediction:
+Offline replay demonstrates a defect in the Lead AI's accepted final-pin prediction:
 all four pins retained blank staged NetworkIDs; substituting the known network
 binding changes preservation hashes despite equal configured projections.
 This is a concrete candidate cause, not a retained runtime per-predicate trace.
@@ -1666,7 +1666,7 @@ obsolete March21-22 audit output. Preserve the lower-value/top-100 objective,
 | --- | --- |
 | Repeated conversation review | Source copy, hashes and coverage checkpoint saved in `docs/review_artifacts/claude_cowork_20261020/research_audit_review_cache/`; read only new/changed material |
 | Shared research-audit corrections | Incorporated as an October20 supplement in `docs/research/RESEARCH_BRIEF.md`; original external document retained |
-| Obsolete audit storage | Deletion completed2026-10-20T12:02:27Z and separately postchecked ACCEPTED_WITH_RISK:74 exact March21-22 top-level targets,5094 files removed;217 other children intact. Inventory/receipt in `docs/review_artifacts/audit_cleanup_20261020/`. lsof device/inode join confirms Claude VM still holds all5094 deleted files (213079770798 logical bytes) open; immediate reported free-space change0. Operator may quit Claude normally when convenient, then recheck free space; no automatic process stop |
+| Obsolete audit storage | Deletion completed2026-10-20T12:02:27Z and separately postchecked ACCEPTED_WITH_RISK:74 exact March21-22 top-level targets,5094 files removed;217 other children intact. Inventory/receipt in `docs/review_artifacts/audit_cleanup_20261020/`. lsof device/inode join confirms the former research AI VM still holds all5094 deleted files (213079770798 logical bytes) open; immediate reported free-space change0. Operator may quit the former research AI normally when convenient, then recheck free space; no automatic process stop |
 | Unlock source feasibility | Bounded public-document pass completed; historical as-of versions, coverage and licence remain UNVERIFIED. See `docs/research/unlock_data_feasibility_20261020.md`. No paid purchase or automatic FUND-1 replacement |
 | E1 execution comparison | Existing draft remains INCOMPLETE for freeze: product-applicable fees, arrival observability/alignment and inference handling. Do not double-charge fees or call fee savings strategy profit |
 | Tracker v2 | TLS source repair already separately reviewed; operator reported30 Mac tests and CA count0/137. Verify actual scheduled delivery when available; do not rebuild the repair or trigger a ledger rewrite merely to repeat proof |
@@ -1942,7 +1942,7 @@ review runtime-policy/source/evidence packet for these exactnewIDs before any
 separately authorized cutover/query. Details companion_s3_preparation_result_20261021.md.
 No service starts/stops, application query or cutover occurred.
 
-### Current state update, 2026-10-19 (Claude Cowork; read first)
+### Current state update, 2026-10-19 (the former research AI; read first)
 
 This adds to the sections below without editing them. Where it conflicts with an older line, this update controls.
 
@@ -1958,7 +1958,7 @@ This adds to the sections below without editing them. Where it conflicts with an
   ACCEPTED_WITH_RISK for offline scope. It does not make VOLFC-1 or any frozen study re-verifiable, and
   `run_volfc1.py` is unchanged. Review packet: `docs/review_artifacts/claude_cowork_20261019/`.
 - **ENTR-CB-1 CLOSED, verdict STOP.** Operator-directed line: new top-100 entrants restricted to Coinbase-tradable coins
-  (prior use of the same data: Codex's `docs/research/low_value_top100_20261018/`, v2). Frozen preregistration
+  (prior use of the same data: the Lead AI's `docs/research/low_value_top100_20261018/`, v2). Frozen preregistration
   `docs/research/coinbase_tradable_entrants_20261019/PREREGISTRATION_DRAFT.md` (sha256 `a7fb3662...`); results in
   `RESULTS_V1.md` in the same folder. Coinbase-tradable entrants +11.45 dollars per USD 1,000 four-week cycle, -30.00
   without the largest cycle (ZEC), -7.17 against the Coinbase-tradable control (fail), so STOP. The identity map (v3)
@@ -1981,15 +1981,15 @@ This adds to the sections below without editing them. Where it conflicts with an
     schedule, permissions and notifications unchanged; the new prompt was re-signed for this computer.
   - "CryptKeep weekly BTC+ETH paper test" (v1), Mondays 00:47 UTC: ran 2026-10-19 00:48 UTC; day 7 paper equity
     955.62 dollars (-4.44%) against BTC buy-and-hold 980.03. It recomputes and overwrites its history each run, so it
-    is a pipeline check, not evidence (`docs/research/research_repair_checklist_20261009.md`). DECISION (Claude,
+    is a pipeline check, not evidence (`docs/research/research_repair_checklist_20261009.md`). DECISION (the former research AI,
     operator-delegated 2026-10-19): keep it for now, because the reviewed append-only tracker v2 has not produced
     any record yet (next bullet); disable (not delete) v1 once v2 shows its first decision records.
-  - Tracker v2 (`docs/research/paper_btc_eth_trend_v2_20261012/`, Codex automation, not in this cloud list): its
+  - Tracker v2 (`docs/research/paper_btc_eth_trend_v2_20261012/`, Lead AI automation, not in this cloud list): its
     first scheduled run left only `state/.lock` (created 2026-10-19 00:49:55 UTC) and no decisions, executions,
     marks or state.json (SHOWN). Per `tracker.py` main(), a run after the Sunday 2026-10-18 close should write them,
-    so that run most likely stopped with an error; the cause is UNVERIFIED and needs the Codex automation's run log.
-    Not rerun by Claude (Codex-owned schedule writing the real ledger).
-  - New forward tracker for Coinbase-tradable new entrants: DECISION (Claude, operator-delegated): not built now.
+    so that run most likely stopped with an error; the cause is UNVERIFIED and needs the Lead AI automation's run log.
+    Not rerun by the former research AI (Lead-AI-owned schedule writing the real ledger).
+  - New forward tracker for Coinbase-tradable new entrants: DECISION (the former research AI, operator-delegated): not built now.
     ENTR-CB-1 history gives about 6.5 funded entrant cycles a year since 2023 (24 of 48 cycles; 34 of 100 overall),
     so its frozen 30-funded-cycle minimum would take roughly 4-5 years forward, and the historical line ended STOP.
     A better-powered successor would be an event study of new Coinbase listings (many per year); it needs its own
@@ -1997,7 +1997,7 @@ This adds to the sections below without editing them. Where it conflicts with an
   - "Score frozen NY Numbers prospective test", one run 2027-04-18 14:00 UTC in the cloud, no computer: data.ny.gov
     answered HTTP 200 to one HEAD request from a cloud session on 2026-10-19; whether that run can download the file
     stays UNVERIFIED until it runs.
-- **Operator decisions still open:** commit of the ENTR-CB-1 work (review or Codex audit first); push of
+- **Operator decisions still open:** commit of the ENTR-CB-1 work (review or Lead AI audit first); push of
   `checkpoint/2026-10-19`; a backup bundle of it; confirmation of the off-machine uploads (still CLAIMED); companion
   install retry (not authorized); the next research line; Module A delisting and missing-day rules.
 - **Untested idea (not rejected):** a diversified entrant basket with Module A weights. The STOP bars testing it on
@@ -2049,7 +2049,7 @@ notification delivery remain unverified; do not reopen the folder setup as pendi
 
 Agent handoff v2, 2026-10-18: read `docs/checkpoints/agent_handoff_20261018_v2.md` first (mistakes to avoid,
 corrected state, ordered queue). It supersedes `docs/checkpoints/claude_cowork_handoff_20261018.md`, kept for the
-diagnosed (not applied) fix for the two stopped-recipe fingerprint failures, Claude's reviews and drafts, and
+diagnosed (not applied) fix for the two stopped-recipe fingerprint failures, the former research AI's reviews and drafts, and
 the operator decisions still open. It grants no authorization; this scope section controls.
 
 Selected-file preservation update: the reviewed recovery helper completed one
@@ -2119,10 +2119,10 @@ The following earlier wording is retained for provenance, not as a new blanket
 approval sequence or current fee blocker. Drafts below live outside the repo in
 `~/Documents/cryptkeep_data_archive/` and are not approved changes.
 
-1. APPROVED, Codex: independent read-only state audit (cross-check). Read-only, report in
+1. APPROVED, the Lead AI: independent read-only state audit (cross-check). Read-only, report in
    chat only, `git --no-optional-locks`, about 15 commands, end with "Comparison values".
    Do not touch `.git/index.lock`.
-2. Operator: compare the audit with the Oct 18 Claude audit before any change.
+2. Operator: compare the audit with the Oct 18 the former research AI audit before any change.
 3. Needs approval: remove the stale 0-byte `.git/index.lock` (dated Oct 4) after confirming
    no git process runs. It blocks every commit.
 4. Needs approval: checkpoint commit on a new branch from
@@ -2242,7 +2242,7 @@ SHOWN:
   - recommendation: `continue_paper_observation`
   - checkpoint:
     `docs/checkpoints/paper_campaign_status_2026_08_31.md`
-- Codex sandboxed Tailscale may report
+- The Lead AI sandboxed Tailscale may report
   `tailscale_cli_preferences_unavailable` or `ssh_operation_not_permitted`; use
   a normal operator terminal or approved out-of-sandbox status check when
   Hetzner status must be verified.
@@ -5936,8 +5936,8 @@ substrate work, but they are concrete enough to keep visible.
     generic read-only check-in sequence (`git status --short --branch`,
     `make operator-status-json`, optional bounded `operator-next-actions`) and
     `docs/GITHUB_AUTH_RUNBOOK.md` documents the local GitHub CLI HTTPS/browser
-    recovery path, token-handling boundary, and separation from the ChatGPT
-    Codex Connector/GitHub app auth surface. Tests pin roadmap linkage,
+    recovery path, token-handling boundary, and separation from the 
+    Lead AI connector/GitHub app auth surface. Tests pin roadmap linkage,
     source-doc counts, token boundaries, and the no-campaign/no-market/no-auth
     repair boundary unless explicitly requested. This is docs/test/status
     alignment only and does not change command behavior, credentials, remotes,

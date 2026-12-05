@@ -22,6 +22,13 @@ update that test and this runbook together.
 - `docs/STRATEGY_REVIEW_RITUAL.md` - weekly paper/shadow strategy review
   ritual using existing diagnostics and loss replay tooling.
 - `docs/research/crypto_edge_source_decision.md` - read-only crypto-edge source
+- `docs/runbooks/continuity_20261115.md` - November 2026 continuity inventory and the six
+  owner decisions; extends `SINGLE_OPERATOR_CONTINUITY.md`, does not replace it.
+- `docs/runbooks/credential_rotation_checklist_20261115.md` - rotation checklist (owner-run).
+- `docs/research/paper_simulation_spec_20261031/commissioning_procedures_f3_f5b_f10_20261116.md` -
+  command checklists for the Group A commissioning tests F3, F4/F4b, F5b, F10, F11.
+- `docs/research/simulation_weekly_replay_ritual_20261115.md` - weekly R6 replay step for the
+  simulation (complements `STRATEGY_REVIEW_RITUAL.md`).
   decision for funding, open-interest, and basis research collection.
 
 ## Severity Matrix

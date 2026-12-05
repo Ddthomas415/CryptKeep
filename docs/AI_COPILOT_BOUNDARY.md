@@ -57,5 +57,5 @@ Copilot runtime config belongs under:
 - Safety auditor: checks live-guard, authority, and fail-closed assumptions
 - Simulation runner: paper/sandbox replay only
 
-Codex, OpenAI, and Anthropic may all participate in these copilot roles, but
-none of them are allowed to become the direct authority for live trading.
+AI tools may participate in these copilot roles, but none may become the
+direct authority for live trading.

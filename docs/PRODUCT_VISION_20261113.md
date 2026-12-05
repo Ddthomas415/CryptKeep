@@ -1,6 +1,6 @@
 # CryptKeep: permanent product vision (owner-forwarded instruction, 2026-11-13)
 
-Recorded by Claude (Cowork) on 2026-11-13. The owner forwarded this text, written by an outside advisor as "the
+Recorded by the former research AI on 2026-11-13. The owner forwarded this text, written by an outside advisor as "the
 instruction I'd give both agents". It is reproduced verbatim below the line.
 
 **Relation to existing documents.** It restates and extends the direction already set in

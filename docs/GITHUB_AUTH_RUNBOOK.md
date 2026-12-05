@@ -50,8 +50,8 @@ gh auth setup-git
 - Do not store tokens in this repository or under `.cbp_state/`.
 - Prefer browser login for local interactive recovery.
 - If a token must be used, paste it only into the GitHub CLI prompt or a local
-  OS credential manager prompt, never into Codex/chat.
-- Treat the ChatGPT Codex Connector/GitHub app and the local `gh` CLI as
+  OS credential manager prompt, never into chat.
+- Treat the GitHub connector in the assistant app and the local `gh` CLI as
   separate auth surfaces. Fixing one does not prove the other is authenticated.
 
 ## Publish Boundary
