@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.948" timestamp="2026-11-21T20:12:17.521625-05:00" hostname="MacBookPro"><testcase classname="tests.test_t3_publisher_failures" name="test_failed_single_preserves_received_batch[available0-RequestTimeout]" time="0.761"><failure message="AssertionError: assert [] == ['ETH/USD', 'SOL/USD']&#10;  &#10;  Right contains 2 more items, first extra item: 'ETH/USD'&#10;  Use -v to get more diff">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102249f70&gt;
+error = 'RequestTimeout', available = ('ETH/USD', 'SOL/USD')
+
+    @pytest.mark.parametrize("error", ["RequestTimeout", "BadSymbol"])
+    @pytest.mark.parametrize("available", [("ETH/USD", "SOL/USD"), ("SOL/USD",)])
+    def test_failed_single_preserves_received_batch(markets, monkeypatch, error, available):
+        from ccxt.base import errors
+        requested, closed = [], []
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                return {s: {"symbol": s, "bid": 2., "ask": 2.01} for s in available}
+            def fetch_ticker(self, symbol):
+                requested.append(symbol)
+                raise getattr(errors, error)()
+            def close(self):
+                closed.append(True)
+        monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+        with publisher.publisher_session():
+            result = publisher.fetch_status()
+            assert closed == [True]
+        assert requested == ["BTC/USD"]
+        output = quotes.project_snapshot(result, now=publisher.time.time())
+&gt;       assert [row["symbol"] for row in output["ticks"]] == list(available)
+E       AssertionError: assert [] == ['ETH/USD', 'SOL/USD']
+E         
+E         Right contains 2 more items, first extra item: 'ETH/USD'
+E         Use -v to get more diff
+
+tests/test_t3_publisher_failures.py:135: AssertionError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_failed_single_preserves_received_batch[available0-BadSymbol]" time="0.001"><failure message="AssertionError: assert [] == ['ETH/USD', 'SOL/USD']&#10;  &#10;  Right contains 2 more items, first extra item: 'ETH/USD'&#10;  Use -v to get more diff">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102249c40&gt;
+error = 'BadSymbol', available = ('ETH/USD', 'SOL/USD')
+
+    @pytest.mark.parametrize("error", ["RequestTimeout", "BadSymbol"])
+    @pytest.mark.parametrize("available", [("ETH/USD", "SOL/USD"), ("SOL/USD",)])
+    def test_failed_single_preserves_received_batch(markets, monkeypatch, error, available):
+        from ccxt.base import errors
+        requested, closed = [], []
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                return {s: {"symbol": s, "bid": 2., "ask": 2.01} for s in available}
+            def fetch_ticker(self, symbol):
+                requested.append(symbol)
+                raise getattr(errors, error)()
+            def close(self):
+                closed.append(True)
+        monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+        with publisher.publisher_session():
+            result = publisher.fetch_status()
+            assert closed == [True]
+        assert requested == ["BTC/USD"]
+        output = quotes.project_snapshot(result, now=publisher.time.time())
+&gt;       assert [row["symbol"] for row in output["ticks"]] == list(available)
+E       AssertionError: assert [] == ['ETH/USD', 'SOL/USD']
+E         
+E         Right contains 2 more items, first extra item: 'ETH/USD'
+E         Use -v to get more diff
+
+tests/test_t3_publisher_failures.py:135: AssertionError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_failed_single_preserves_received_batch[available1-RequestTimeout]" time="0.001"><failure message="AssertionError: assert [] == ['SOL/USD']&#10;  &#10;  Right contains one more item: 'SOL/USD'&#10;  Use -v to get more diff">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x106396f00&gt;
+error = 'RequestTimeout', available = ('SOL/USD',)
+
+    @pytest.mark.parametrize("error", ["RequestTimeout", "BadSymbol"])
+    @pytest.mark.parametrize("available", [("ETH/USD", "SOL/USD"), ("SOL/USD",)])
+    def test_failed_single_preserves_received_batch(markets, monkeypatch, error, available):
+        from ccxt.base import errors
+        requested, closed = [], []
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                return {s: {"symbol": s, "bid": 2., "ask": 2.01} for s in available}
+            def fetch_ticker(self, symbol):
+                requested.append(symbol)
+                raise getattr(errors, error)()
+            def close(self):
+                closed.append(True)
+        monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+        with publisher.publisher_session():
+            result = publisher.fetch_status()
+            assert closed == [True]
+        assert requested == ["BTC/USD"]
+        output = quotes.project_snapshot(result, now=publisher.time.time())
+&gt;       assert [row["symbol"] for row in output["ticks"]] == list(available)
+E       AssertionError: assert [] == ['SOL/USD']
+E         
+E         Right contains one more item: 'SOL/USD'
+E         Use -v to get more diff
+
+tests/test_t3_publisher_failures.py:135: AssertionError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_failed_single_preserves_received_batch[available1-BadSymbol]" time="0.001"><failure message="AssertionError: assert [] == ['SOL/USD']&#10;  &#10;  Right contains one more item: 'SOL/USD'&#10;  Use -v to get more diff">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x106397830&gt;
+error = 'BadSymbol', available = ('SOL/USD',)
+
+    @pytest.mark.parametrize("error", ["RequestTimeout", "BadSymbol"])
+    @pytest.mark.parametrize("available", [("ETH/USD", "SOL/USD"), ("SOL/USD",)])
+    def test_failed_single_preserves_received_batch(markets, monkeypatch, error, available):
+        from ccxt.base import errors
+        requested, closed = [], []
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                return {s: {"symbol": s, "bid": 2., "ask": 2.01} for s in available}
+            def fetch_ticker(self, symbol):
+                requested.append(symbol)
+                raise getattr(errors, error)()
+            def close(self):
+                closed.append(True)
+        monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+        with publisher.publisher_session():
+            result = publisher.fetch_status()
+            assert closed == [True]
+        assert requested == ["BTC/USD"]
+        output = quotes.project_snapshot(result, now=publisher.time.time())
+&gt;       assert [row["symbol"] for row in output["ticks"]] == list(available)
+E       AssertionError: assert [] == ['SOL/USD']
+E         
+E         Right contains one more item: 'SOL/USD'
+E         Use -v to get more diff
+
+tests/test_t3_publisher_failures.py:135: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,131 @@
+{
+  "status": "OFFLINE_DRILL_CANDIDATE_NOT_AUTHORIZED_FOR_INSTALL_OR_START",
+  "base_commit": "109177b0d4f223bcf0fb91dd045df376b135a5c9",
+  "patches": {
+    "smoke.patch": "f4ef67d57637e180662a60a04666c3bb904ea174b66f3f332784f3b6bfb68023",
+    "cutoff.patch": "2b871457e7cb2b7a86ce52edc03d694ee239627e37efcfda81c710706e3d2f2f"
+  },
+  "identity_delta": "same one-line cutoff User change as supervised_cutoff_candidate.json 418efdbeec70facd1897f8a41d1a24e9235126336338b87e10c51fc105bced67",
+  "release": "sm261129d01",
+  "service_user": "cbp-ga-paper",
+  "stop_user": "cbp-smoke-stop",
+  "anchor_utc": "2026-11-29T12:00:00Z",
+  "cutoff_utc": "2026-11-30T11:58:00Z",
+  "outer_limit_utc": "2026-11-30T12:00:00Z",
+  "stop_operands": [
+    "cbp-smoke-sm261129d01-breakout-default-btc-paper.service",
+    "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service",
+    "cbp-smoke-sm261129d01-publisher.service",
+    "cbp-smoke-sm261129d01-rules-refresh.service",
+    "cbp-smoke-sm261129d01-rules-refresh.timer",
+    "cbp-smoke-sm261129d01.target"
+  ],
+  "files": [
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "bff97ed3bf917a38b0596ff8b2aa52dc6c33e2bd0c85d09e3b89d9b3d78b7227",
+      "utf8": "[Unit]\nPartOf=cbp-smoke-sm261129d01.target\nJobTimeoutSec=40s\nDescription=CryptKeep Group A breakout-default-btc paper\nAssertPathIsDirectory=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc\nAssertPathExists=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/config/user.yaml\n\n[Service]\nType=exec\nUser=cbp-ga-paper\nWorkingDirectory=/srv/cryptkeep-smoke/releases/sm261129d01\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nUMask=0077\nReadWritePaths=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc\nReadOnlyPaths=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/config/user.yaml\nUnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR\nBindReadOnlyPaths=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher/runtime/snapshots:/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/snapshots:norbind\nRestart=no\nKillMode=control-group\nTimeoutStopSec=20s\nExecStart=\"/usr/bin/env\" \"-i\" \"PATH=/usr/bin:/bin\" \"CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc\" \"CBP_COMPONENT_VENUE=coinbase\" \"CBP_COMPONENT_SYMBOLS=BTC/USD\" \"CBP_LOG_COMPONENT=paper\" \"/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python\" \"-B\" \"/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_paper_engine.py\" \"run\"\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service.d/80-cutoff.conf",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "d87577f80ffcf00928bed60b0199ca2c39bf471ff094bf27d7007081d8c8def8",
+      "utf8": "[Unit]\nRequisite=cbp-smoke-sm261129d01-cutoff.timer\nAfter=cbp-smoke-sm261129d01-cutoff.timer\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "ab77b1a0b6887184f949363da29befb6e04c5a3e705dba082f86b02dd19ae324",
+      "utf8": "[Unit]\nPartOf=cbp-smoke-sm261129d01.target\nJobTimeoutSec=40s\nDescription=CryptKeep Group A breakout-default-btc strategy\nAssertPathIsDirectory=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc\nAssertPathExists=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/config/user.yaml\n\n[Service]\nType=exec\nUser=cbp-ga-paper\nWorkingDirectory=/srv/cryptkeep-smoke/releases/sm261129d01\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nUMask=0077\nReadWritePaths=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc\nReadOnlyPaths=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/config/user.yaml\nUnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR\nBindReadOnlyPaths=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher/runtime/snapshots:/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/snapshots:norbind\nRestart=no\nKillMode=control-group\nTimeoutStopSec=20s\nExecStart=\"/usr/bin/env\" \"-i\" \"PATH=/usr/bin:/bin\" \"CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc\" \"CBP_COMPONENT_VENUE=coinbase\" \"CBP_COMPONENT_SYMBOLS=BTC/USD\" \"CBP_LOG_COMPONENT=strategy\" \"CBP_STRATEGY_NAME=breakout_donchian\" \"CBP_STRATEGY_ID=breakout_donchian\" \"CBP_STRATEGY_PRESET=breakout_default\" \"CBP_STRATEGY_SIGNAL_SOURCE=public_ohlcv_1h\" \"CBP_CAPTURE_RUNNER_DECISIONS=1\" \"CBP_CAPTURE_GROUP_A_FETCH_HEALTH=1\" \"/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python\" \"-B\" \"/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_strategy_runner.py\" \"run\"\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service.d/80-cutoff.conf",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "d87577f80ffcf00928bed60b0199ca2c39bf471ff094bf27d7007081d8c8def8",
+      "utf8": "[Unit]\nRequisite=cbp-smoke-sm261129d01-cutoff.timer\nAfter=cbp-smoke-sm261129d01-cutoff.timer\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.service",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "865175b93783ebc9e3757a95cf20cb831a77f0066415801bbf9d7d3c1893cde9",
+      "utf8": "[Unit]\nDescription=Stop only this paper smoke release\nRefuseManualStart=yes\n[Service]\nType=oneshot\nUser=cbp-smoke-stop\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nCapabilityBoundingSet=\nRestart=no\nTimeoutStartSec=75s\nStandardOutput=journal\nStandardError=journal\nExecStart=/usr/bin/systemctl --system --no-ask-password stop -- cbp-smoke-sm261129d01-breakout-default-btc-paper.service cbp-smoke-sm261129d01-breakout-default-btc-strategy.service cbp-smoke-sm261129d01-publisher.service cbp-smoke-sm261129d01-rules-refresh.service cbp-smoke-sm261129d01-rules-refresh.timer cbp-smoke-sm261129d01.target\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.timer",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "e7b89932f15138c3d556ecc2fc71b3baefa3808f1c90c53fba4d63a9a6b09449",
+      "utf8": "[Unit]\nDescription=Frozen single-account paper cutoff\n[Timer]\nOnCalendar=2026-11-30 11:58:00 UTC\nAccuracySec=1s\nRandomizedDelaySec=0\nPersistent=true\nRemainAfterElapse=no\nUnit=cbp-smoke-sm261129d01-cutoff.service\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "2f073341fa037af31aba15db39dc5c1f776fa71603086660d11d0c89a58ccb53",
+      "utf8": "[Unit]\nPartOf=cbp-smoke-sm261129d01.target\nJobTimeoutSec=40s\nDescription=CryptKeep Group A public quote publisher\nAssertPathIsDirectory=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher/runtime/snapshots\nAssertPathIsDirectory=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher/runtime/locks\n\n[Service]\nType=exec\nUser=cbp-ga-paper\nWorkingDirectory=/srv/cryptkeep-smoke/releases/sm261129d01\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nUMask=0077\nStandardOutput=null\nReadWritePaths=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher/runtime/snapshots /srv/cryptkeep-smoke/state/sm261129d01/support/publisher/runtime/locks\nUnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR\nRestart=no\nKillMode=control-group\nTimeoutStopSec=20s\nLogRateLimitIntervalSec=30s\nLogRateLimitBurst=50\nExecStart=\"/usr/bin/env\" \"-i\" \"PATH=/usr/bin:/bin\" \"CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher\" \"CBP_COMPONENT_VENUE=coinbase\" \"CBP_COMPONENT_SYMBOLS=BTC/USD,ETH/USD,SOL/USD\" \"/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python\" \"-B\" \"/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_group_a_quote_publisher.py\" \"sm261129d01\" \"--smoke-btc\"\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service.d/80-cutoff.conf",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "d87577f80ffcf00928bed60b0199ca2c39bf471ff094bf27d7007081d8c8def8",
+      "utf8": "[Unit]\nRequisite=cbp-smoke-sm261129d01-cutoff.timer\nAfter=cbp-smoke-sm261129d01-cutoff.timer\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "22a2cf2ba8b5314ef24965a086f180efdc1261230d3c3ed0e1c4636c3925989d",
+      "utf8": "[Unit]\nPartOf=cbp-smoke-sm261129d01.target\nRequisite=cbp-smoke-sm261129d01.target\nAfter=cbp-smoke-sm261129d01.target\nDescription=Group A public market rules refresh\n[Service]\nType=oneshot\nUser=cbp-ga-paper\nWorkingDirectory=/srv/cryptkeep-smoke/releases/sm261129d01\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nUMask=0077\nCapabilityBoundingSet=\nLimitCORE=0\nReadWritePaths=/srv/cryptkeep-smoke/state/sm261129d01/support/rules_refresh.flock /srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/data /srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/status\nUnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR\nTimeoutStartSec=90s\nTimeoutStopSec=20s\nExecStart=\"/usr/bin/env\" \"-i\" \"PATH=/usr/bin:/bin\" \"/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python\" \"-I\" \"-B\" \"/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_group_a_rules_refresh.py\" \"sm261129d01\" \"--smoke-btc\"\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service.d/80-cutoff.conf",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "d87577f80ffcf00928bed60b0199ca2c39bf471ff094bf27d7007081d8c8def8",
+      "utf8": "[Unit]\nRequisite=cbp-smoke-sm261129d01-cutoff.timer\nAfter=cbp-smoke-sm261129d01-cutoff.timer\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "6cef687be983ad474834103ffa932fd9617732fc5245bf614795d168c2b5110d",
+      "utf8": "[Unit]\nPartOf=cbp-smoke-sm261129d01.target\nJobTimeoutSec=40s\n[Timer]\nOnActiveSec=2min\nOnUnitActiveSec=2h\nUnit=cbp-smoke-sm261129d01-rules-refresh.service\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer.d/80-cutoff.conf",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "d87577f80ffcf00928bed60b0199ca2c39bf471ff094bf27d7007081d8c8def8",
+      "utf8": "[Unit]\nRequisite=cbp-smoke-sm261129d01-cutoff.timer\nAfter=cbp-smoke-sm261129d01-cutoff.timer\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01.target",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "da571712505543591b5db1f6d3f9b89ebf5f0e4a24805a67e83c3ad002e2b237",
+      "utf8": "[Unit]\nDescription=Single-account paper smoke\nWants=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service cbp-smoke-sm261129d01-breakout-default-btc-paper.service cbp-smoke-sm261129d01-publisher.service cbp-smoke-sm261129d01-rules-refresh.timer\nJobTimeoutSec=40s\n"
+    },
+    {
+      "path": "/etc/systemd/system/cbp-smoke-sm261129d01.target.d/80-cutoff.conf",
+      "owner": "root:root",
+      "mode": "0644",
+      "sha256": "d87577f80ffcf00928bed60b0199ca2c39bf471ff094bf27d7007081d8c8def8",
+      "utf8": "[Unit]\nRequisite=cbp-smoke-sm261129d01-cutoff.timer\nAfter=cbp-smoke-sm261129d01-cutoff.timer\n"
+    }
+  ],
+  "dropin_directories": [
+    "/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service.d",
+    "/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service.d",
+    "/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service.d",
+    "/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service.d",
+    "/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer.d",
+    "/etc/systemd/system/cbp-smoke-sm261129d01.target.d"
+  ]
+}

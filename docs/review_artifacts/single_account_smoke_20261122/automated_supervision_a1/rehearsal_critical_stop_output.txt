@@ -1,0 +1,24 @@
+### C1 install the four A1 units (2026-11-27T10:33:48Z)
+2026-11-27T10:33:48Z NO_SYSTEMD=1: files installed; reload and permission checks skipped
+### C2 strategy crashed -> critical -> stop request written
+['disk_low', 'rules_not_fresh', 'unit_failed.cbp-smoke-sm261129d01-breakout-default-btc-strategy.service', 'unit_not_active.cbp-smoke-sm261129d01-breakout-default-btc-strategy.service']
+REQUEST-1795775628
+### C3 checked again at once -> no duplicate
+requests: 1
+### C4 critical-stop service: ExecStart as cbp-smoke-stop, then root ExecStopPost
+stop exit 0; stub saw stop: {"stopped": true}
+after ExecStopPost: stop-request=0 stop-done=1
+### C6 after the stop (all units now inactive) -> critical alerts continue, no new stop request
+conditions: ['unit_not_active.cbp-smoke-sm261129d01-breakout-default-btc-paper.service', 'unit_not_active.cbp-smoke-sm261129d01-breakout-default-btc-strategy.service'] ...
+requests now: 0
+### C7 files the checker OPENS under /srv/cryptkeep/state (traced as root, following into the health user process)
+opened:
+"/srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/status/rules_refresh.json"
+stat() only:
+"/srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/flags/paper_engine.status.json"
+"/srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/flags/strategy_runner.status.json"
+"/srv/cryptkeep/state/sm261129d01/support/publisher/runtime/snapshots/system_status.latest.json"
+### C8 rollback
+removed user cbp-smoke-health
+health rollback done
+left: 0 units, user 0

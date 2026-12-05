@@ -1,0 +1,14 @@
+# 2026-11-30T12:32:30Z python 3.12.3 (host version); identical on 3.13.18; drill record against the accepted R4 manifest and the original A1 renderer
+ok   every A1 path is under the R4 smoke root
+ok   no legacy /srv/cryptkeep/ path
+ok   disk check on the smoke root's filesystem
+ok   credential path from the health service name
+ok   frozen_plan on the accepted cutoff unit bytes matches the record
+ok   installed units that differ from the record are refused
+ok   both renderers run
+ok   same four unit files
+ok   rendered bytes = original except the layout root and the pinned record argument
+ok   renderer refuses a cutoff stop list that differs from the record
+ok   checker refuses a record whose bytes do not match the pinned hash (exit 3)
+ok   no release, legacy-path or account literal in any A1 script
+13/13 passed

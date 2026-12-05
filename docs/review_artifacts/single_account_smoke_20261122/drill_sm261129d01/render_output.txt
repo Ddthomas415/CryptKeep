@@ -1,0 +1,2 @@
+files 14 dropin dirs 6 users ['User=cbp-ga-paper', 'User=cbp-smoke-stop']
+operands cbp-smoke-sm261129d01-breakout-default-btc-paper.service cbp-smoke-sm261129d01-breakout-default-btc-strategy.service cbp-smoke-sm261129d01-publisher.service cbp-smoke-sm261129d01-rules-refresh.service cbp-smoke-sm261129d01-rules-refresh.timer cbp-smoke-sm261129d01.target

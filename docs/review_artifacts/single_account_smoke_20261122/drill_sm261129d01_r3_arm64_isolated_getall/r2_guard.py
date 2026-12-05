@@ -1,0 +1,438 @@
+"""Offline-testable R2 receipt and inventory primitives (Linux for host use)."""
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import shutil
+import time
+
+PREFIX = ("cbp-smoke-sm261129d01", "cbp-group-a-sm261129d01")
+NAMES = ("cbp-ga-paper", "cbp-smoke-stop", "cbp-rs-a4653e91113030a802ec")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def record(ledger, kind, path, value):
+    require(not any(c in field for c in "\t\n\r" for field in (kind, path, value)), path)
+    with open(ledger, "a") as f:
+        utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        f.write(f"{utc}\t{kind}\t{path}\t{value}\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def copy_release(src, root, ledger):
+    for p in walk(src):
+        dest = root / p.relative_to(src)
+        mode = p.lstat().st_mode
+        require(not mode & 0o7000, str(p))
+        record(ledger, "intent", str(dest), "copy-dir" if stat.S_ISDIR(mode) else "copy-file")
+        if stat.S_ISDIR(mode):
+            dest.mkdir(mode=0o755)
+            kind = "dir"
+        else:
+            require(stat.S_ISREG(mode), str(p))
+            with p.open("rb") as f, dest.open("xb") as out:
+                shutil.copyfileobj(f, out)
+            dest.chmod(mode & 0o755)
+            kind = "file"
+        record(ledger, kind, str(dest), fingerprint(dest))
+
+
+def fingerprint(path):
+    s = path.lstat()
+    meta = [s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_gid,
+            getattr(s, "st_flags", 0)]
+    if hasattr(os, "listxattr"):
+        meta.append({k: os.getxattr(path, k, follow_symlinks=False).hex()
+                     for k in os.listxattr(path, follow_symlinks=False)})
+    if stat.S_ISREG(s.st_mode):
+        with path.open("rb") as f:
+            require(os.path.samestat(s, os.fstat(f.fileno())), str(path))
+            h = hashlib.sha256()
+            for block in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(block)
+        meta += [s.st_nlink, s.st_ctime_ns, s.st_mtime_ns, h.hexdigest()]
+    elif stat.S_ISLNK(s.st_mode):
+        meta += [s.st_ctime_ns, os.readlink(path)]
+    else:
+        require(stat.S_ISDIR(s.st_mode), f"unexpected object: {path}")
+    return "r2:" + digest(meta)
+
+
+def walk(root):
+    for p in sorted(root.iterdir()):
+        yield p
+        if stat.S_ISDIR(p.lstat().st_mode):
+            yield from walk(p)
+
+
+def entries(root):
+    require(stat.S_ISDIR(root.lstat().st_mode), str(root))
+    return [(str(p.relative_to(root)), fingerprint(p)) for p in [root, *walk(root)]]
+
+
+def tree(root):
+    return "tree2:" + digest(entries(root))
+
+
+def safe_parent(path):
+    require(path.is_absolute() and ".." not in path.parts, str(path))
+    for d in reversed(path.parents):
+        s = d.lstat()
+        require(stat.S_ISDIR(s.st_mode) and s.st_uid == 0 and not s.st_mode & 0o022,
+                f"untrusted parent: {d}")
+
+
+def undo_tree(root, expected):
+    # Refuse nested mounts (including same-device bind mounts).
+    for line in Path("/proc/self/mountinfo").read_text().splitlines():
+        mount = line.split()[4]
+        require(mount != str(root) and not mount.startswith(str(root) + "/"), mount)
+    rows = entries(root)
+    require("tree2:" + digest(rows) == expected, "tree drift; preserving " + str(root))
+    for name, fp in reversed(rows[1:]):
+        p = root / name
+        require(fingerprint(p) == fp, str(p))
+        if stat.S_ISDIR(p.lstat().st_mode):
+            p.rmdir()
+        else:
+            p.unlink()
+
+
+def read_optional(path):
+    try:
+        return path.lstat()
+    except FileNotFoundError:
+        return None
+
+
+def command(*args, timeout=45):
+    r = subprocess.run(args, capture_output=True, timeout=timeout, text=True,
+                       env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"})
+    require(r.returncode == 0 and not r.stderr, f"{args}: {r.returncode}: {r.stderr}")
+    return r.stdout
+
+
+def scan_units(roots):
+    hits = []
+    for root in roots:
+        if read_optional(root) is None:
+            continue
+        for p in walk(root.resolve(strict=True)):
+            if p.is_symlink() and p.is_dir():
+                raise ValueError(f"uninspected directory alias {p}")
+            target = p.resolve(strict=False) if p.is_symlink() else p
+            names = list(p.parts + target.parts)
+            hop = p
+            seen = set()
+            while hop.is_symlink():
+                require(hop not in seen, f"alias cycle: {hop}")
+                seen.add(hop)
+                hop = hop.parent / os.readlink(hop)
+                names.extend(hop.parts)
+            if any(n.startswith(PREFIX) for n in names):
+                hits.append(str(p))
+    return hits
+
+
+def local_nss(config):
+    for db in ("passwd", "group"):
+        rows = [line.partition("#")[0].split(":") for line in config.splitlines()]
+        require([v.split() for k, *vs in rows if k.strip() == db for v in vs] == [["files"]],
+                f"{db}: cannot establish authoritative absence outside files-only NSS")
+
+
+def ids():
+    local_nss(Path("/etc/nsswitch.conf").read_text())
+    for db, width in (("passwd", 7), ("group", 4)):
+        raw = Path("/etc", db).read_text().splitlines()
+        require(raw and sorted(command("/usr/bin/getent", db).splitlines()) == sorted(raw),
+                f"incomplete {db} enumeration")
+        rows = [x.split(":") for x in raw]
+        require(all(len(x) == width and x[0] and not x[0].startswith(("+", "-"))
+                    and x[2].isdigit() for x in rows), f"invalid {db}")
+        require(any(x[0] == "root" and x[2] == "0" for x in rows), db)
+        for x in rows:
+            if x[0] in NAMES:
+                yield db, x
+
+
+def unit_identity(name, deadline):
+    # D-Bus object labels escape bytes; preserve literal backslashes in the unit names.
+    label = "".join(chr(b) if chr(b).isascii() and chr(b).isalnum() else f"_{b:02x}"
+                    for b in name.encode("utf-8"))
+    remaining = deadline - time.monotonic()
+    require(remaining > 0, "manager property deadline")
+    # Separate Get calls could pair stale aliases with a newer activity state.
+    raw = command("/usr/bin/busctl", "--system", "--no-pager", "--json=short", "--timeout=3s",
+                  "call", "org.freedesktop.systemd1", "/org/freedesktop/systemd1/unit/" + label,
+                  "org.freedesktop.DBus.Properties", "GetAll", "s", "org.freedesktop.systemd1.Unit",
+                  timeout=remaining)
+
+    def unique_object(pairs):
+        obj = dict(pairs)
+        require(len(obj) == len(pairs), f"duplicate manager property key for {name}")
+        return obj
+
+    reply = json.loads(raw, object_pairs_hook=unique_object)
+    require(isinstance(reply, dict) and set(reply) == {"type", "data"} and
+            reply["type"] == "a{sv}", f"invalid manager reply for {name}")
+    body = reply["data"]
+    require(isinstance(body, list) and len(body) == 1 and isinstance(body[0], dict),
+            f"invalid manager reply body for {name}")
+    values = []
+    for field, signature in (("Id", "s"), ("Names", "as"), ("ActiveState", "s")):
+        row = body[0].get(field)
+        require(isinstance(row, dict) and set(row) == {"type", "data"} and
+                row["type"] == signature, f"invalid manager property {field} for {name}")
+        values.append(row["data"])
+    unit, aliases, state = values
+    require(isinstance(unit, str) and bool(unit) and isinstance(aliases, list) and
+            all(isinstance(alias, str) and bool(alias) and not any(c.isspace() for c in alias)
+                for alias in aliases) and unit in aliases and name in aliases and
+            isinstance(state, str) and bool(state.strip()), f"incomplete manager names for {name}")
+    return aliases, state
+
+
+def manager(mode):
+    def ctl(*args):
+        return command("/usr/bin/systemctl", "--system", "--no-pager", *args)
+    require(not ctl("list-jobs", "--no-legend").strip(), "jobs pending")
+    for verb in ("list-units", "list-unit-files"):
+        rows = ctl(verb, "--all", "--plain", "--full", "--no-legend").splitlines()
+        require(rows and all(len(x.split()) >= 2 for x in rows), "empty/malformed " + verb)
+        if verb == "list-units":
+            deadline = time.monotonic() + 45
+            for row in rows:
+                name = row.split()[0]
+                aliases, state = unit_identity(name, deadline)
+                if any(n.startswith(PREFIX) for n in aliases):
+                    require(mode == "rollback" and state == "inactive", f"manager collision: {name}")
+        for row in rows:
+            name = row.split()[0]
+            if name.startswith(PREFIX):
+                require(mode == "rollback", row)
+                require(ctl("show", "-P", "ActiveState", name).strip() == "inactive", name)
+
+
+def idle(ledger):
+    uids = {r[2] for db, r in ids() if db == "passwd"}
+    for line in Path(ledger).read_text().splitlines():
+        _, kind, name, value = line.split("\t")
+        if kind == "user":
+            row = value.split(":")
+            require(len(row) == 7 and row[0] == name and row[2].isdigit(), "bad UID receipt")
+            uids.add(row[2])
+    for uid in uids:
+        for option in ("-u", "-U"):
+            r = subprocess.run(["/usr/bin/pgrep", option, uid], capture_output=True, timeout=10)
+            require(r.returncode == 1 and not r.stdout and not r.stderr, f"process/unknown for {uid}")
+
+
+def inventory(mode, dirs):
+    manager(mode)
+    paths = command("/usr/bin/systemd-analyze", "--system", "unit-paths").splitlines()
+    require(paths and all(Path(x).is_absolute() for x in paths), "missing unit search paths")
+    hits = scan_units(map(Path, set(paths + dirs)))
+    if mode != "rollback":
+        require(not hits, str(hits))
+    for d in ("/etc/polkit-1/rules.d", "/usr/share/polkit-1/rules.d", "/etc/sudoers.d"):
+        root = Path(d)
+        if read_optional(root) is None:
+            continue
+        for p in walk(root):
+            require(not p.is_dir() and p.is_file(), f"unexpected policy entry {p}")
+            if any(n.encode() in p.read_bytes() for n in PREFIX + NAMES):
+                hits.append(str(p))
+    p = Path("/etc/sudoers")
+    if read_optional(p) and any(n.encode() in p.read_bytes() for n in PREFIX + NAMES):
+        hits.append(str(p))
+    if mode != "rollback":
+        require(not hits, str(hits))
+    identity = list(ids())
+    if mode in ("stage1", "final"):
+        require(not identity, str(identity))
+    for row in hits + [str(x) for x in identity]:
+        print(row)
+
+
+def undo_object(kind, path, fp):
+    if kind == "tree":
+        undo_tree(path, fp)
+        path.rmdir()
+        return
+    mode = path.lstat().st_mode
+    require((kind == "file" and stat.S_ISREG(mode)) or
+            (kind == "dir" and stat.S_ISDIR(mode)), "type drift")
+    require(fp.startswith("r2:") and fingerprint(path) == fp, "identity/metadata drift")
+    if kind == "file":
+        path.unlink()
+    else:
+        path.rmdir()
+
+
+OPS = {"mkdir": "dir", "copy-dir": "dir", "copy-file": "file", "file": "file",
+       "venv": "tree", "seed": "preserve", "group": "group", "user": "user"}
+
+
+def paired(ledger):
+    raw = Path(ledger).read_bytes()
+    require(raw.endswith(b"\n"), "incomplete ledger line")
+    rows = [line.split("\t") for line in raw[:-1].decode().split("\n")]
+    require(all(len(r) == 4 and all(r) for r in rows) and
+            rows[0][1:] == ["ledger", str(ledger), "R3"], "invalid R3 header/row")
+    intents, receipts, markers = {}, {}, []
+    for _, kind, name, value in rows[1:]:
+        if (kind, name, value) in (("note", "STAGE1_DONE", "-"), ("note", "STAGE2_DONE", "-"),
+                                   ("reload", "daemon-reload", "-"), ("note", "ARMED", "-")):
+            require(name not in markers, "duplicate marker")
+            markers.append(name)
+            continue
+        target = OPS.get(value) if kind == "intent" else kind
+        require(target in OPS.values(), "unknown operation")
+        if target in ("group", "user"):
+            require(name in (NAMES if target == "group" else NAMES[:2]), "unknown identity")
+            key = (target, name)
+        else:
+            p = Path(name)
+            require(p.is_absolute() and not name.startswith("//") and str(p) == name
+                    and ".." not in p.parts, "noncanonical path")
+            key = ("path", name)
+        if kind == "intent":
+            require(key not in intents, "duplicate intent: " + name)
+            intents[key] = value
+        else:
+            require(key not in receipts and OPS.get(intents.get(key)) == kind,
+                    "duplicate or unpaired receipt: " + name)
+            if kind in ("group", "user"):
+                fields = value.split(":")
+                require(len(fields) == (4 if kind == "group" else 7) and fields[0] == name
+                        and fields[2].isascii() and fields[2].isdigit() and int(fields[2]) > 0,
+                        "bad identity receipt")
+            else:
+                require(re.fullmatch(("tree2:" if kind == "tree" else "r2:") + "[0-9a-f]{64}", value),
+                        "bad fingerprint")
+            receipts[key] = value
+    return rows, intents, receipts
+
+
+def rollback(ledger, release, state, policy, manifest):
+    raw = Path(manifest).read_bytes()
+    require(hashlib.sha256(raw).hexdigest() ==
+            "4a729e0cf581febb542b393e9a88a62f545fc855b4c3ef614ef2eee35dbaca4d", "manifest")
+    m = json.loads(raw)
+    allow = {Path(x["path"]) for x in m["files"]} | {Path(x) for x in m["dropin_directories"]}
+    allow.update(map(Path, (policy, "/srv/cryptkeep-smoke", "/srv/cryptkeep-smoke/releases",
+                            "/srv/cryptkeep-smoke/state")))
+    release, state = Path(release), Path(state)
+    unit_files = {x["path"]: x["sha256"] for x in m["files"]}
+    unit_files[policy] = "8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a"
+    rows, operations, _ = paired(ledger)
+    dirs = {}
+    intents = set()
+    planned = []
+    residual = False
+    identity = {(db, x[0]): ":".join(x) for db, x in ids()}
+    for _, kind, name, value in rows:
+        if kind in ("ledger", "note", "reload"):
+            continue
+        if kind in ("user", "group") or (kind == "intent" and name in NAMES):
+            require(name in NAMES, name)
+            if kind != "intent":
+                got = identity.get(("passwd" if kind == "user" else "group", name))
+                print(f"retain {kind} {name}: " + ("receipt matches" if got == value else "identity differs/absent"))
+            else:
+                print("identity intent:", name, value)
+            residual = True
+            continue
+        p = Path(name)
+        require(str(p) == name and ".." not in p.parts and
+                (p in allow or p in (state, release) or state in p.parents or release in p.parents),
+                f"out-of-scope {p}")
+        op = operations["path", name]
+        if release in p.parents:
+            venv = release / ".venv"
+            require(op == "venv" if p == venv else
+                    venv not in p.parents and op in ("copy-file", "copy-dir"), name)
+        elif state in p.parents:
+            require(op in ("mkdir", "file", "seed"), name)
+        else:
+            require(op == ("file" if p == Path(policy) or name in unit_files else "mkdir"), name)
+        if kind == "intent":
+            intents.add(p)
+            continue
+        require(kind in ("dir", "file", "tree", "preserve"), kind)
+        if kind == "tree":
+            require(p == release / ".venv", str(p))
+        if kind == "dir":
+            dirs[p] = value
+        planned.append((kind, p, value))
+        intents.discard(p)
+    # Check all recorded directory identities before touching their descendants.
+    changed = set()
+    for d, value in dirs.items():
+        try:
+            require(fingerprint(d) == value, str(d))
+        except (OSError, ValueError):
+            changed.add(d)
+    mounts = {x.split()[4] for x in Path("/proc/self/mountinfo").read_text().splitlines()}
+    for kind, p, fp in reversed(planned):
+        try:
+            if state == p or state in p.parents or kind == "preserve":
+                print("preserving paper state:", p)
+                residual = True
+                continue
+            safe_parent(p)
+            require(not any(d in changed for d in (p, *p.parents)), "directory drift")
+            require(not any(str(d) in mounts for d in (p, *p.parents) if d in dirs or d == p),
+                    "mount boundary")
+            if read_optional(p) is not None:
+                require(not any(d in intents for d in p.parents), "partial ancestor")
+                if str(p) in unit_files:
+                    require(stat.S_ISREG(p.lstat().st_mode) and
+                            hashlib.sha256(p.read_bytes()).hexdigest() == unit_files[str(p)],
+                            "partial or divergent payload")
+                undo_object(kind, p, fp)
+        except (OSError, ValueError) as exc:
+            print(f"retained {p}: {exc}")
+            residual = True
+    for p in sorted(intents):
+        if read_optional(p) is not None:
+            print("partial/unattributed; retained:", p)
+            residual = True
+    return residual
+
+
+if __name__ == "__main__":
+    action, *args = sys.argv[1:]
+    if action == "inventory":
+        inventory(args[0], args[1:])
+    elif action == "rollback":
+        sys.exit(4 if rollback(*args) else 0)
+    elif action == "record":
+        record(*args)
+    elif action == "idle":
+        idle(args[0])
+    elif action == "copy":
+        copy_release(Path(args[0]), Path(args[1]), args[2])
+    elif action == "safe-parent":
+        safe_parent(Path(args[0]))
+    elif action == "source":
+        for p in [Path(args[0]), *walk(Path(args[0]))]:
+            s = p.lstat()
+            require(stat.S_ISDIR(s.st_mode) or stat.S_ISREG(s.st_mode), str(p))
+            require(not s.st_mode & 0o7000, str(p))
+    else:
+        print({"fp": fingerprint, "tree": tree}[action](Path(args[0])))

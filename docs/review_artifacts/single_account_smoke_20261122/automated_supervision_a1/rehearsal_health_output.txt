@@ -1,0 +1,74 @@
+### H1 health add-on install (files; NO_SYSTEMD in the container)
+2026-11-27T10:04:20Z preflight OK
+installed 2 health units
+2026-11-27T10:04:20Z NO_SYSTEMD=1: files installed; reload and permission checks skipped
+exit 0
+1771 root:cbp-ga-paper /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime
+701 cbp-ga-paper:cbp-ga-paper /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/flags
+701 cbp-ga-paper:cbp-ga-paper /srv/cryptkeep/state/sm261129d01/support/publisher/runtime/snapshots
+750 cbp-smoke-health:cbp-smoke-health /srv/cryptkeep/smoke-health/sm261129d01/log
+uid=994(cbp-smoke-health) gid=992(cbp-smoke-health) groups=992(cbp-smoke-health),993(cbp-rs-a4653e91113030a802ec)
+### H2 one check as cbp-smoke-health, empty network namespace, stub systemctl
+{"phase": "running", "conditions": ["disk_low", "rules_not_fresh"], "alerts_sent": {"disk_low": false, "rules_not_fresh": false}}
+check exit 1
+RUN.jsonl: running ['disk_low', 'rules_not_fresh'] mtimes read: True alerts_sent: {'disk_low': False, 'rules_not_fresh': False}
+### H3 what the health user cannot do
+ok: cannot read paper status contents (0600)
+ok: reads rules status (reader group, by design)
+ok: cannot write account data
+ok: cannot write flags dir
+ok: cannot list flags dir (search-only)
+ok: cannot signal paper processes (different UID, no capabilities)
+BAD: reads the encrypted credential file directly
+### H4 credential readable by others -> install refuses
+2026-11-27T10:04:41Z STOP: cbp-smoke-health exists
+exit 3; ledger: 0
+### H5 credential 0600 root -> installs; health user cannot read it
+2026-11-27T10:04:41Z STOP: cbp-smoke-health exists
+ok: credential not readable by the health user
+### H6 rollback restores modes and removes unchanged files; keeps the non-empty log
+STOP: not root or no ledger
+1770 /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime
+700 /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/flags
+700 /srv/cryptkeep/state/sm261129d01/support/publisher/runtime/snapshots
+0
+### H4 credential readable by others -> install refuses before any write
+2026-11-27T10:04:52Z STOP: credential must be root-owned, mode 0600 or 0400
+exit 3; ledger files: 0; user: 0
+### H5 credential root 0600 -> installs; health user cannot read it
+2026-11-27T10:04:52Z NO_SYSTEMD=1: files installed; reload and permission checks skipped
+ok: credential not readable by the health user
+### H6 rollback with an empty log -> everything removed, modes restored, user removed
+removed dir /srv/cryptkeep/smoke-health
+removed user cbp-smoke-health
+health rollback done
+1770 /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime
+700 /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/flags
+700 /srv/cryptkeep/state/sm261129d01/support/publisher/runtime/snapshots
+health units left: 0; user: 0; dir: 0
+### E-clean
+2026-11-27T10:05:05.919Z systemctl stop exit 0
+2026-11-27T10:05:13.668Z RESULT: QUIESCENT_CLEAN (stop rc 0)
+script exit 0
+### E-stuck
+2026-11-27T10:05:13.740Z systemctl stop exit 0
+2026-11-27T10:05:15.871Z   cbp-smoke-sm261129d01-breakout-default-btc-strategy.service: active procs=[]
+2026-11-27T10:05:21.269Z   cbp-smoke-sm261129d01-breakout-default-btc-strategy.service: active procs=[]
+2026-11-27T10:05:21.545Z RESULT: NOT_QUIESCENT (stop rc 0). Do not restart. Investigate; repeat this script or stop by hand.
+script exit 1
+### E-leftover
+2026-11-27T10:05:21.624Z systemctl stop exit 0
+2026-11-27T10:05:23.686Z   cbp-smoke-sm261129d01-breakout-default-btc-paper.service: inactive procs=[4242]
+2026-11-27T10:05:29.036Z   cbp-smoke-sm261129d01-breakout-default-btc-paper.service: inactive procs=[4242]
+2026-11-27T10:05:29.427Z RESULT: NOT_QUIESCENT (stop rc 0). Do not restart. Investigate; repeat this script or stop by hand.
+script exit 1
+### R-after-rename: install, one check as the health user, rollback (2026-11-27T10:16:52Z)
+2026-11-27T10:16:53Z NO_SYSTEMD=1: files installed; reload and permission checks skipped
+cbp-health-sm261129d01.service
+cbp-health-sm261129d01.timer
+R3-pattern units now: 8
+{"phase": "running", "conditions": ["disk_low", "rules_not_fresh", "stale.paper_status", "stale.publisher_snapshot", "stale.strategy_status"], "alerts_sent": {"disk_low": false, "rules_not_fresh": false, "stale.paper_status": false, "stale.publisher_snapshot": false, "stale.strategy_status": false}}
+check exit 1
+removed user cbp-smoke-health
+health rollback done
+left: units 0, user 0, dir 0

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.177" timestamp="2026-11-21T12:13:26.746358-05:00" hostname="MacBookPro"><testcase classname="tests.test_t3_publisher_failures" name="test_delayed_response_not_fresh[True]" time="0.001"><failure message="AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102fd3b90&gt;
+batch = True
+
+    @pytest.mark.parametrize("batch", [True, False])
+    def test_delayed_response_not_fresh(markets, monkeypatch, batch):
+        clock = [1700000000.]
+        calls = []
+        class Exchange:
+            has = {"fetchTickers": batch}
+            def fetch_tickers(self, symbols):
+                clock[0] += 6
+                return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
+            def fetch_ticker(self, symbol):
+                if symbol == quotes.MARKETS[-1]:
+                    clock[0] += 6
+                return {"symbol": symbol, "bid": 1., "ask": 1.01}
+            def close(self):
+                calls.append("close")
+        def make(*args, timeout, **kwargs):
+            calls.append(timeout)
+            return Exchange()
+        monkeypatch.setattr(publisher, "make_exchange", make)
+        monkeypatch.setattr(publisher.time, "time", lambda: clock[0])
+&gt;       with publisher.publisher_session(quiet=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'
+
+../cryptkeep-t3-20261121/tests/test_t3_publisher_failures.py:34: AttributeError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_delayed_response_not_fresh[False]" time="0.001"><failure message="AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102de41a0&gt;
+batch = False
+
+    @pytest.mark.parametrize("batch", [True, False])
+    def test_delayed_response_not_fresh(markets, monkeypatch, batch):
+        clock = [1700000000.]
+        calls = []
+        class Exchange:
+            has = {"fetchTickers": batch}
+            def fetch_tickers(self, symbols):
+                clock[0] += 6
+                return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
+            def fetch_ticker(self, symbol):
+                if symbol == quotes.MARKETS[-1]:
+                    clock[0] += 6
+                return {"symbol": symbol, "bid": 1., "ask": 1.01}
+            def close(self):
+                calls.append("close")
+        def make(*args, timeout, **kwargs):
+            calls.append(timeout)
+            return Exchange()
+        monkeypatch.setattr(publisher, "make_exchange", make)
+        monkeypatch.setattr(publisher.time, "time", lambda: clock[0])
+&gt;       with publisher.publisher_session(quiet=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'
+
+../cryptkeep-t3-20261121/tests/test_t3_publisher_failures.py:34: AttributeError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_constructor_and_rate_limit_recover_without_request_fanout" time="0.000"><failure message="AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102de7a40&gt;
+
+    def test_constructor_and_rate_limit_recover_without_request_fanout(markets, monkeypatch):
+        attempts, closed = [], []
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                if len(attempts) == 2:
+                    raise RuntimeError("429")
+                return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
+            def fetch_ticker(self, symbol):
+                pytest.fail("rate-limited batch must not fan out")
+            def close(self):
+                closed.append(True)
+        def make(*args, **kwargs):
+            attempts.append(True)
+            if len(attempts) == 1:
+                raise OSError("constructor failed")
+            return Exchange()
+        monkeypatch.setattr(publisher, "make_exchange", make)
+&gt;       with publisher.publisher_session():
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'
+
+../cryptkeep-t3-20261121/tests/test_t3_publisher_failures.py:60: AttributeError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_four_io_failures_reset_then_five_exit" time="0.009"><failure message="assert 1 == 10&#10; +  where 1 = len([1])">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-164/test_four_io_failures_reset_th0')
+markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102fd3350&gt;
+
+    def test_four_io_failures_reset_then_five_exit(tmp_path, markets, monkeypatch):
+        from scripts import run_group_a_quote_publisher as cli
+        root = tmp_path / "publisher"
+        for name in ("locks", "snapshots"):
+            (root / "runtime" / name).mkdir(parents=True)
+        monkeypatch.setenv("CBP_STATE_DIR", str(root))
+        monkeypatch.setattr(cli, "Path", lambda unused: root)
+        calls = []
+        def publish(*args, **kwargs):
+            calls.append(1)
+            if len(calls) != 5:
+                raise PermissionError("read-only")
+        monkeypatch.setattr(cli, "publish_once", publish)
+        monkeypatch.setattr(cli.time, "sleep", lambda _: None)
+        assert cli.main(["frozen42"]) == 1
+&gt;       assert len(calls) == 10
+E       assert 1 == 10
+E        +  where 1 = len([1])
+
+../cryptkeep-t3-20261121/tests/test_t3_publisher_failures.py:82: AssertionError</failure></testcase></testsuite></testsuites>

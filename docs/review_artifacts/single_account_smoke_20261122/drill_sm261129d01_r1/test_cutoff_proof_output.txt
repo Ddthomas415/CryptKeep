@@ -1,0 +1,15 @@
+ok  S0 good drill: PASS
+ok  S1 strategy exited at 11:57:00, before the cutoff: FAIL via ['E4', 'E5', 'E6', 'E11', 'E12']
+ok  S2 last sample 10 s before cutoff: FAIL via ['E3']
+ok  S3 paper engine restarted (new PID): FAIL via ['E5']
+ok  S4 cutoff ran as root: FAIL via ['E7']
+ok  S5 stops done by someone else at 11:57:55: FAIL via ['E11']
+ok  S6 publisher active again after stop: FAIL via ['E14']
+ok  S7 cutoff started at 11:50 (not by timer): FAIL via ['E9']
+ok  S8 cutoff systemctl failed (e.g. polkit denied): FAIL via ['E8']
+ok  S9 timer journal missing: FAIL via ['E10']
+ok  S10 cutoff took 80 s: FAIL via ['E13']
+ok  S11 strategy failed instead of stopping: FAIL via ['E14']
+ok  S12 operator acted: FAIL via ['E16']
+ok  S13 baseline PID still alive: FAIL via ['E15']
+14/14 cases as expected

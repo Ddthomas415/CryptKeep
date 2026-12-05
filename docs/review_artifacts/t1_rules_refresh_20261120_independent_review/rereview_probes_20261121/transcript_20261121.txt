@@ -1,0 +1,52 @@
+## S1 R1: status dirs 0750 (no setgid)
+group=cbp-rs-68a3b32773e18469f3bc status_mode=0750 traversal=0750
+{"ok": false, "reason": "ValueError"}
+EXIT 1
+files created by S1: 0
+## S2 R1: publication error after preflight
+{"ok": false, "accounts": {"breakout-default-btc": "status_write_failed", "breakout-default-eth": "ok", "breakout-default-sol": "ok", "ema-cross-default-btc": "ok", "ema-cross-default-eth": "ok", "ema-cross-default-sol": "ok", "mean-reversi
+EXIT 1
+regular status files: 8/9; receipts: 9/9
+breakout-default-eth/runtime/status cbpwriter:cbp-rs-68a3b32773e18469f3bc 2750
+breakout-default-eth/runtime/status/rules_refresh.json cbpwriter:cbp-rs-68a3b32773e18469f3bc 640
+breakout-default-eth/data cbpwriter:cbpwriter 700
+breakout-default-eth/data/execution.sqlite cbpwriter:cbpwriter 600
+watcher reads status: yes
+bash: line 1: /srv/cryptkeep/state/rereview42/breakout-default-eth/runtime/status/rules_refresh.json: Permission denied
+watcher writes status: denied
+watcher creates: denied
+watcher reads DB: denied
+watcher lists data/: denied
+## S3 R2: thresholds (fresh tree)
+before any status: ALERTS [] | failing scopes: 0 | UNKNOWN ['rules_refresh_failing', 'rules_refresh_stale'] 18
+- success
+{"ok": true, "accounts": {"breakout-default-btc": "ok", "breakout-default-eth": "ok", "breakout-default-sol": "ok", "ema-cross-default-btc": "ok", "ema-cross-default-eth": "ok", "ema-cross-default-sol": "ok", "mean-reversion-default-btc": "
+EXIT 0
+ALERTS [] | failing scopes: 0 | UNKNOWN [] 0
+- failure 1 (real ccxt, no network)
+{"ok": false, "accounts": {"breakout-default-btc": "recorded_failure", "breakout-default-eth": "recorded_failure", "breakout-default-sol": "recorded_failure", "ema-cross-default-btc": "recorded_failure", "ema-cross-default-eth": "recorded_f
+EXIT 0
+ALERTS [] | failing scopes: 0 | UNKNOWN [] 0
+- failure 2
+{"ok": false, "accounts": {"breakout-default-btc": "recorded_failure", "breakout-default-eth": "recorded_failure", "breakout-default-sol": "recorded_failure", "ema-cross-default-btc": "recorded_failure", "ema-cross-default-eth": "recorded_f
+EXIT 0
+ALERTS ['rules_refresh_failing'] | failing scopes: 9 | UNKNOWN [] 0
+eth status: ok False failures 2
+- recovery
+{"ok": true, "accounts": {"breakout-default-btc": "ok", "breakout-default-eth": "ok", "breakout-default-sol": "ok", "ema-cross-default-btc": "ok", "ema-cross-default-eth": "ok", "ema-cross-default-sol": "ok", "mean-reversion-default-btc": "
+EXIT 0
+ALERTS [] | failing scopes: 0 | UNKNOWN [] 0
+## S4 R2: missing receipt
+{"ok": false, "accounts": {"breakout-default-btc": "receipt_failed", "breakout-default-eth": "recorded_failure", "breakout-default-sol": "recorded_failure", "ema-cross-default-btc": "recorded_failure", "ema-cross-default-eth": "recorded_fai
+EXIT 1
+{"ok": false, "accounts": {"breakout-default-btc": "receipt_failed", "breakout-default-eth": "ok", "breakout-default-sol": "ok", "ema-cross-default-btc": "ok", "ema-cross-default-eth": "ok", "ema-cross-default-sol": "ok", "mean-reversion-de
+EXIT 1
+btc status after receipt failure: ok False failures None last_success_ts None
+## S5 residual: symlinked per-account lock
+{"ok": false, "reason": "ValueError"}
+EXIT 1
+## S6 N3: non-transport per-symbol error on BTC accounts
+{"ok": false, "accounts": {"breakout-default-btc": "recorded_failure", "breakout-default-eth": "ok", "breakout-default-sol": "ok", "ema-cross-default-btc": "recorded_failure", "ema-cross-default-eth": "ok", "ema-cross-default-sol": "ok", "m
+EXIT 0
+breakout-default-btc cached rules active: False | refresh status: (0, 'refresh_or_usability_failed', 1)
+breakout-default-eth cached rules active: True | refresh status: (1, 'usable', 0)

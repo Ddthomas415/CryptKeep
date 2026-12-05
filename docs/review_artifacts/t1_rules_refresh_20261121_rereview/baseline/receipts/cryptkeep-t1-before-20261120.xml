@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="7" time="0.236" timestamp="2026-11-20T18:37:17.408197-05:00" hostname="MacBookPro"><testcase classname="" name="test_t1_transport_failure_keeps_valid_row" time="0.023"><failure message="Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'">/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:36: in test_t1_transport_failure_keeps_valid_row
+    rules.fetch_and_cache(str(db), "coinbase", "BTC-USD", paper_coinbase_precision=True, keep_valid_on_failure=True)
+E   TypeError: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+
+During handling of the above exception, another exception occurred:
+/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:38: in test_t1_transport_failure_keeps_valid_row
+    pytest.fail(f"T1 not implemented: {exc}")
+E   Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'</failure></testcase><testcase classname="" name="test_t1_product_inactive_is_written_fail_closed" time="0.002"><failure message="Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'">/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:53: in test_t1_product_inactive_is_written_fail_closed
+    rules.fetch_and_cache(str(db), "coinbase", "BTC-USD", paper_coinbase_precision=True, keep_valid_on_failure=True)
+E   TypeError: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+
+During handling of the above exception, another exception occurred:
+/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:55: in test_t1_product_inactive_is_written_fail_closed
+    pytest.fail(f"T1 not implemented: {exc}")
+E   Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'</failure></testcase><testcase classname="" name="test_t2_stop_everything_step_uses_rendered_stop_argv" time="0.002"><failure message="Failed: T2 not implemented: scripts/run_group_a_ctl.py missing">/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:66: in test_t2_stop_everything_step_uses_rendered_stop_argv
+    ctl = importlib.import_module("scripts.run_group_a_ctl")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'scripts.run_group_a_ctl'
+
+During handling of the above exception, another exception occurred:
+/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:68: in test_t2_stop_everything_step_uses_rendered_stop_argv
+    pytest.fail("T2 not implemented: scripts/run_group_a_ctl.py missing")
+E   Failed: T2 not implemented: scripts/run_group_a_ctl.py missing</failure></testcase><testcase classname="" name="test_t3_publish_once_writes_no_stdout_under_group_a_entrypoint" time="0.021"><failure message="AssertionError: publisher printed 274 bytes in one poll&#10;assert '\n=== Fetchi...ange closed\n' == ''&#10;  &#10;  + &#10;  + === Fetching from coinbase ===&#10;  +   Exchange loaded: coinbase&#10;  +   Mapped symbol: BTC/USD -&gt; BTC/USD&#10;  +   Raw ticker response (BTC/USD): {&#10;  +   &quot;symbol&quot;: &quot;BTC/USD&quot;,...&#10;  &#10;  ...Full output truncated (7 lines hidden), use '-vv' to show">/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:90: in test_t3_publish_once_writes_no_stdout_under_group_a_entrypoint
+    assert out == "", f"publisher printed {len(out)} bytes in one poll"
+E   AssertionError: publisher printed 274 bytes in one poll
+E   assert '\n=== Fetchi...ange closed\n' == ''
+E     
+E     + 
+E     + === Fetching from coinbase ===
+E     +   Exchange loaded: coinbase
+E     +   Mapped symbol: BTC/USD -&gt; BTC/USD
+E     +   Raw ticker response (BTC/USD): {
+E     +   "symbol": "BTC/USD",...
+E     
+E     ...Full output truncated (7 lines hidden), use '-vv' to show</failure></testcase><testcase classname="" name="test_t3_snapshot_marks_stale_when_one_fetch_is_slow" time="0.001"><failure message="AssertionError: no bounded ccxt timeout passed (got None)&#10;assert (False)&#10; +  where False = isinstance(None, (&lt;class 'int'&gt;, &lt;class 'float'&gt;))">/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:110: in test_t3_snapshot_marks_stale_when_one_fetch_is_slow
+    assert isinstance(timeout_ms, (int, float)) and timeout_ms &lt;= 1500, f"no bounded ccxt timeout passed (got {timeout_ms!r})"
+E   AssertionError: no bounded ccxt timeout passed (got None)
+E   assert (False)
+E    +  where False = isinstance(None, (&lt;class 'int'&gt;, &lt;class 'float'&gt;))</failure></testcase><testcase classname="" name="test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger" time="0.041"><failure message="Failed: DID NOT RAISE ConfigLoadError">/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:128: in test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger
+    with pytest.raises(ConfigLoadError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfigLoadError</failure></testcase><testcase classname="" name="test_t5_prefix_reference_record_replays_and_is_small" time="0.010"><failure message="AssertionError: record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)&#10;assert (False)&#10; +  where False = isinstance([{'complete': True, 'index': 0, 'timestamp': 1793664000000}, {'complete': True, 'index': 1, 'timestamp': 1793667600000...plete': True, 'index': 4, 'timestamp': 1793678400000}, {'complete': True, 'index': 5, 'timestamp': 1793682000000}, ...], dict)">/Users/baitus/Downloads/crypto-bot-pro/docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:147: in test_t5_prefix_reference_record_replays_and_is_small
+    assert isinstance(layout, dict) and layout.get("v") == 3 and {"completed_count", "first_timestamp", "bar_step_ms", "forming"} &lt;= set(layout), \
+E   AssertionError: record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)
+E   assert (False)
+E    +  where False = isinstance([{'complete': True, 'index': 0, 'timestamp': 1793664000000}, {'complete': True, 'index': 1, 'timestamp': 1793667600000...plete': True, 'index': 4, 'timestamp': 1793678400000}, {'complete': True, 'index': 5, 'timestamp': 1793682000000}, ...], dict)</failure></testcase></testsuite></testsuites>

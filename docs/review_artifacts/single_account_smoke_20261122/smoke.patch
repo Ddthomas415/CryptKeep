@@ -1,0 +1,206 @@
+diff --git a/scripts/run_group_a_rules_refresh.py b/scripts/run_group_a_rules_refresh.py
+index cbc2d6c68..7f213287c 100644
+--- a/scripts/run_group_a_rules_refresh.py
++++ b/scripts/run_group_a_rules_refresh.py
+@@ -69,7 +69,7 @@ def write_status(directory, row, *, status_gid):
+                 pass
+ 
+ 
+-def run(release, root, *, catalog=public_catalog, status_gid=None):
++def run(release, root, *, catalog=public_catalog, status_gid=None, smoke_btc=False):
+     policy = render_group_a_policy(release)
+     if root.name != release or ".." in root.parts:
+         raise ValueError("invalid_release_root")
+@@ -81,6 +81,8 @@ def run(release, root, *, catalog=public_catalog, status_gid=None):
+         if not unit.endswith("-strategy.service"):
+             continue
+         account = unit.removeprefix(prefix).removesuffix("-strategy.service")
++        if smoke_btc and account != "breakout-default-btc":
++            continue
+         state = root / account
+         symbol = account.rsplit("-", 1)[1].upper() + "-USD"
+         db, symbols = _paper_target(state, "coinbase", symbol)
+@@ -88,6 +90,8 @@ def run(release, root, *, catalog=public_catalog, status_gid=None):
+         with status_directory(directory, status_gid):
+             pass
+         targets.append((account, db, symbols, directory))
++    if smoke_btc and [entry[0] for entry in targets] != ["breakout-default-btc"]:
++        raise ValueError("invalid_smoke_account_roster")
+     support = root / "support"
+     _existing_path(support, directory=True)
+     with refresh_lock(support / "rules_refresh.flock") as acquired:
+@@ -123,9 +127,12 @@ def run(release, root, *, catalog=public_catalog, status_gid=None):
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("release")
+-    release = parser.parse_args().release
++    parser.add_argument("--smoke-btc", action="store_true")
++    args = parser.parse_args()
++    release = args.release
+     try:
+-        result = run(release, Path("/srv/cryptkeep/state") / release)
++        scope = {"smoke_btc": True} if args.smoke_btc else {}
++        result = run(release, Path("/srv/cryptkeep/state") / release, **scope)
+     except Exception as exc:
+         result = {"ok": False, "reason": type(exc).__name__}
+     print(json.dumps(result))
+diff --git a/services/control/group_a_smoke_units.py b/services/control/group_a_smoke_units.py
+new file mode 100644
+index 000000000..35f7376f4
+--- /dev/null
++++ b/services/control/group_a_smoke_units.py
+@@ -0,0 +1,35 @@
++"""Offline step 1b unit text. Use a fresh isolated release/state root, never a full-group release."""
++from services.control.group_a_quote_routing import render_group_a_quote_routing
++from services.control.group_a_unit_composition import _refresh_fragment, _with_start
++
++
++def render_smoke(release, *, service_user):
++    """Return six unit definitions in memory. Does not install, start or authorize them."""
++    routing = render_group_a_quote_routing(release, service_user=service_user)
++    old = routing.target_name.removesuffix(".target")
++    prefix = f"cbp-smoke-{release}"
++    target = prefix + ".target"
++    account = "breakout-default-btc"
++    roles = (account + "-strategy", account + "-paper", "publisher")
++    names = [f"{prefix}-{role}.service" for role in roles]
++    timer = prefix + "-rules-refresh.timer"
++    refresh = prefix + "-rules-refresh.service"
++    fragments, launches = dict(routing.fragments), dict(routing.launch_args)
++    lifecycle = f"PartOf={target}\nJobTimeoutSec=40s\n"
++    files = {target: "[Unit]\nDescription=Single-account paper smoke\n"
++             + f"Wants={' '.join([*names, timer])}\nJobTimeoutSec=40s\n"}
++    for role, name in zip(roles, names, strict=True):
++        key = f"{old}-{role}.service"
++        fragment = fragments[key].replace("[Unit]\n", "[Unit]\n" + lifecycle, 1)
++        # No autonomous restart: a stopped or failed smoke component is evidence.
++        fragment += "Restart=no\nKillMode=control-group\nTimeoutStopSec=20s\n"
++        if role == "publisher":
++            fragment += "LogRateLimitIntervalSec=30s\nLogRateLimitBurst=50\n"
++        files[name] = _with_start(fragment, launches[key])
++    files[timer] = ("[Unit]\n" + lifecycle + "[Timer]\nOnActiveSec=2min\n"
++                    f"OnUnitActiveSec=2h\nUnit={refresh}\n")
++    fragment, argv = _refresh_fragment(release, service_user, [account])
++    fragment = fragment.replace("[Unit]\n", f"[Unit]\nPartOf={target}\nRequisite={target}\nAfter={target}\n", 1)
++    files[refresh] = _with_start(fragment + "TimeoutStartSec=90s\nTimeoutStopSec=20s\n",
++                                 (*argv, "--smoke-btc"))
++    return files
+diff --git a/services/control/group_a_unit_composition.py b/services/control/group_a_unit_composition.py
+index cb14eaf26..88de974bf 100644
+--- a/services/control/group_a_unit_composition.py
++++ b/services/control/group_a_unit_composition.py
+@@ -124,6 +124,21 @@ def _backup_fragment(release, service_user):
+     return fragment, argv
+ 
+ 
++def _refresh_fragment(release, service_user, accounts):
++    state = f'/srv/cryptkeep/state/{release}'
++    source = f'/srv/cryptkeep/releases/{release}'
++    writable = [f'{state}/support/rules_refresh.flock',
++                *(f'{state}/{a}/{d}' for a in accounts for d in ('data','runtime/status'))]
++    refresh_text = ('[Unit]\nDescription=Group A public market rules refresh\n'
++                    '[Service]\nType=oneshot\n' + f'User={service_user}\nWorkingDirectory={source}\n'
++                    'NoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\n'
++                    'UMask=0077\nCapabilityBoundingSet=\nLimitCORE=0\n'
++                    + f'ReadWritePaths={" ".join(writable)}\nUnsetEnvironment={_STARTUP_ENV}\n')
++    refresh_args = ('/usr/bin/env','-i','PATH=/usr/bin:/bin',f'{source}/.venv/bin/python','-I','-B',
++                    f'{source}/scripts/run_group_a_rules_refresh.py',release)
++    return refresh_text, refresh_args
++
++
+ def compose_group_a_units(release, *, service_user, alert_user, runtime_sources):
+     """Return in-memory unit text only, with no target if source refs are missing.
+ 
+@@ -156,19 +171,9 @@ def compose_group_a_units(release, *, service_user, alert_user, runtime_sources)
+     backup_name = prefix+'-backup.service'
+     backup_text, backup_args = _backup_fragment(release, service_user)
+     refresh = prefix+'-rules-refresh.service'
+-    state = f'/srv/cryptkeep/state/{release}'
+-    source = f'/srv/cryptkeep/releases/{release}'
+     accounts = [u.removeprefix(prefix+'-').removesuffix('-strategy.service')
+                 for u in policy.services if u.endswith('-strategy.service')]
+-    writable = [f'{state}/support/rules_refresh.flock',
+-                *(f'{state}/{a}/{d}' for a in accounts for d in ('data','runtime/status'))]
+-    refresh_text = ('[Unit]\nDescription=Group A public market rules refresh\n'
+-                    '[Service]\nType=oneshot\n' + f'User={service_user}\nWorkingDirectory={source}\n'
+-                    'NoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\n'
+-                    'UMask=0077\nCapabilityBoundingSet=\nLimitCORE=0\n'
+-                    + f'ReadWritePaths={" ".join(writable)}\nUnsetEnvironment={_STARTUP_ENV}\n')
+-    refresh_args = ('/usr/bin/env','-i','PATH=/usr/bin:/bin',f'{source}/.venv/bin/python','-I','-B',
+-                    f'{source}/scripts/run_group_a_rules_refresh.py',release)
++    refresh_text, refresh_args = _refresh_fragment(release, service_user, accounts)
+     # Routing already replaces all eighteen account fragments; never merge the
+     # earlier unbound account copies over them.
+     fragments = _indexed((*quote.fragments, *alert.fragments, (backup_name, backup_text), (refresh,refresh_text)))
+diff --git a/tests/test_group_a_smoke_units.py b/tests/test_group_a_smoke_units.py
+new file mode 100644
+index 000000000..1e7c68c95
+--- /dev/null
++++ b/tests/test_group_a_smoke_units.py
+@@ -0,0 +1,66 @@
++from contextlib import contextmanager
++import json
++import os
++
++import pytest
++
++from tests.test_paper_cash_entry import rules
++from tests.test_refresh_paper_market_rules import config
++
++
++def test_smoke_graph_and_write_scope():
++    from services.control.group_a_smoke_units import render_smoke
++    files = render_smoke("smoke001", service_user="cbp-ga-paper")
++    prefix = "cbp-smoke-smoke001"
++    services = [prefix + "-" + role + ".service" for role in
++                ("breakout-default-btc-strategy", "breakout-default-btc-paper", "publisher", "rules-refresh")]
++    target, timer = prefix + ".target", prefix + "-rules-refresh.timer"
++    assert set(files) == {target, timer, *services}
++    edges = {}
++    for name, body in files.items():
++        assert "[Install]" not in body and "cbp-group-a-" not in body
++        for line in body.splitlines():
++            key, _, value = line.partition("=")
++            if key in {"Wants", "Requires", "Requisite", "PartOf", "After", "Unit", "OnFailure", "BindsTo"}:
++                assert set(value.split()) <= set(files)
++                edges[name, key] = value.split()
++    assert set(edges[target, "Wants"]) == {*services[:3], timer}
++    assert edges[timer, "Unit"] == [services[3]]
++    assert edges[services[3], "Requisite"] == [target]
++    assert all(edges[unit, "PartOf"] == [target] for unit in [timer, *services])
++    assert '"--smoke-btc"' in files[services[3]]
++    for other in ("breakout-default-eth", "breakout-default-sol", "ema-cross-", "mean-reversion-"):
++        assert all(other not in body for body in files.values())
++    assert all('"CBP_COMPONENT_SYMBOLS=BTC/USD"' in files[name] for name in services[:2])
++
++
++def test_smoke_refresh_reads_only_btc(tmp_path):
++    from scripts.run_group_a_rules_refresh import run
++    root = tmp_path / "smoke001"
++    state = root / "breakout-default-btc"
++    (root / "support").mkdir(parents=True)
++    for path in ("runtime/config", "runtime/status", "data"):
++        (state/path).mkdir(parents=True)
++    (state/"runtime/status").chmod(0o2750)
++    cfg = config()
++    cfg["strategy_runner"]["symbols"] = ["BTC/USD"]
++    (state/"runtime/config/user.yaml").write_text(json.dumps(cfg))
++    calls = []
++    @contextmanager
++    def catalog():
++        def fetch(symbol):
++            calls.append(symbol)
++            return rules(symbol)
++        yield fetch
++    result = run(root.name, root, catalog=catalog, status_gid=os.getegid(), smoke_btc=True)
++    assert result["accounts"] == {"breakout-default-btc": "ok"}
++    assert calls == ["BTC-USD"]
++    assert {p.name for p in root.iterdir()} == {"breakout-default-btc", "support"}
++
++
++def test_invalid_identity_refused():
++    from services.control.group_a_smoke_units import render_smoke
++    with pytest.raises(ValueError):
++        render_smoke("../release", service_user="cbp-ga-paper")
++    with pytest.raises(ValueError):
++        render_smoke("smoke001", service_user="root")

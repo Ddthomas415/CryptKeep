@@ -1,0 +1,90 @@
+### R1 happy path: stage1 (seed) + stage2 with systemctl/pkcheck stubs
+2026-11-26T13:47:43Z preflight OK (paths, users/groups, unit dirs both prefixes, polkit/sudo, loaded units, jobs)
+2026-11-26T13:47:43Z identities: cbp-ga-paper:x:996:995::/nonexistent:/usr/sbin/nologin | cbp-smoke-stop:x:995:994::/nonexistent:/usr/sbin/nologin | cbp-rs-a4653e91113030a802ec:x:993:
+2026-11-26T13:47:59Z release staged: full digest 1f9d4f7762918fc7b9b16e60e809a3052c659a91053057279d653b4ec0603d46; venv pip-freeze sha256 771857087ee26c78fa3c4fbd33ae4352d45e5443b08852b6ddceb1e85f73afa9 (83 packages)
+{'venue': 'coinbase', 'symbol': 'BTC/USD', 'base': 'BTC', 'quote': 'USD', 'qty': 0.0, 'status': 'flat', 'note': 'fresh paper account sm261129d01 seeded flat at staging', 'raw': {'release': 'sm261129d01', 'seeded_by': 'stage_drill'}, 'updated_ts': '2026-11-26T13:47:59.792299+00:00'}
+2026-11-26T13:47:59Z STAGE1 COMPLETE; ledger /root/cbp-drill-sm261129d01-ledger.tsv sha256 0befff8e138f16f847e743aeb0004cfc5547b2d8bc9bd28aa917dc32ab402ebf (28 writes). No units, policy, reload or start.
+stage1 exit 0
+installed 14 unit files + 6 drop-in dirs; on-disk digests match manifest
+2026-11-26T13:48:04Z permission matrix: 27 queries, 0 wrong (policy query only; the cutoff stop itself is the proof)
+2026-11-26T13:48:04Z STAGE2 COMPLETE: 8 units loaded+inactive with expected User/ExecStart/drop-ins, no jobs, nothing armed, stop-only grant verified
+stage2 exit 0
+existing parent dirs: owner/mode unchanged
+ledger: 51 writes
+     23 dir      18 file       3 group       1 ledger       2 note       1 reload       1 tree       2 user 
+### R2 missing cache: stage3 in an empty network namespace (provisioning cannot reach Coinbase)
+2026-11-26T13:48:23Z STOP: rules provisioning failed
+stage3 exit 3
+### R3 check_rules_cache directly: missing -> fake fresh usable -> fake stale -> fake inactive
+{"exec_db": "/srv/cryptkeep/state/sm261129d01/breakout-default-btc/data/execution.sqlite", "symbols": ["BTC-USD"], "checked_at": 1795700903.6397767, "fresh": false, "present": false, "ok": false}
+missing: exit 1
+{"exec_db": "/srv/cryptkeep/state/sm261129d01/breakout-default-btc/data/execution.sqlite", "symbols": ["BTC-USD"], "checked_at": 1795700903.9321988, "fresh": true, "present": true, "active": true, "min_notional": 1.0, "min_qty": 1e-08, "qty_step": 1e-08, "price_tick": 0.01, "ok": true}
+fresh fake: exit 0
+{"exec_db": "/srv/cryptkeep/state/sm261129d01/breakout-default-btc/data/execution.sqlite", "symbols": ["BTC-USD"], "checked_at": 1795700904.1565757, "fresh": false, "present": true, "active": true, "min_notional": 1.0, "min_qty": 1e-08, "qty_step": 1e-08, "price_tick": 0.01, "ok": false}
+stale (7 h) fake: exit 1
+{"exec_db": "/srv/cryptkeep/state/sm261129d01/breakout-default-btc/data/execution.sqlite", "symbols": ["BTC-USD"], "checked_at": 1795700904.3316264, "fresh": true, "present": true, "active": false, "min_notional": 1.0, "min_qty": 1e-08, "qty_step": 1e-08, "price_tick": 0.01, "ok": false}
+inactive fake: exit 1
+### R4 rollback after R1-R3 (state data changed by the cache tests)
+2026-11-26T13:48:34Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/data not empty: execution.sqlite 
+2026-11-26T13:48:34Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc not empty: data 
+2026-11-26T13:48:34Z KEPT: /srv/cryptkeep/state/sm261129d01 not empty: breakout-default-btc 
+2026-11-26T13:48:47Z KEPT: user cbp-ga-paper still owns files: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/data
+2026-11-26T13:48:47Z KEPT: group cbp-ga-paper still owns files: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/data
+2026-11-26T13:48:48Z ROLLBACK DONE. Residual vs pre-attempt baseline:
+2026-11-26T13:48:48Z   present: /srv/cryptkeep/state/sm261129d01
+2026-11-26T13:48:48Z   present identity: cbp-ga-paper
+  residual: release=no state=yes units=0 rule=0 users=1 groups=1
+### R5 foreign pre-existing polkit rule at the drill path (appears after stage 1) -> stage 2 must stop; rollback must not touch it
+stage1 exit 0
+2026-11-26T13:49:25Z STOP: polkit rule path exists: /etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules
+stage2 exit 3
+2026-11-26T13:49:30Z ROLLBACK DONE. Residual vs pre-attempt baseline:
+2026-11-26T13:49:30Z   present: /etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules
+  residual: release=no state=no units=0 rule=1 foreign_rule=ceccbe1ca5db users=0 groups=0 ledger=0
+### R6 indeterminate permission query (pkcheck exits 127) -> stage 2 must stop, never count it as a denial
+stage1 exit 0
+2026-11-26T13:51:33Z STOP: INDETERMINATE pkcheck rc=127 for stop cbp-smoke-sm261129d01-breakout-default-btc-paper.service as cbp-smoke-stop: Error checking for authorization: GDBus.Error
+stage2 exit 3
+2026-11-26T13:51:37Z ROLLBACK DONE. Residual vs pre-attempt baseline:
+  residual: release=no state=no units=0 rule=0 users=0 groups=0 ledger=0
+### R7 policy that denies everything (rule not effective) -> positive controls fail -> stage 2 must stop
+stage1 exit 0
+2026-11-26T13:52:04Z permission matrix: 27 queries, 6 wrong (policy query only; the cutoff stop itself is the proof)
+2026-11-26T13:52:04Z STOP: permission matrix failed; run rollback_all.sh
+stage2 exit 3
+2026-11-26T13:52:09Z ROLLBACK DONE. Residual vs pre-attempt baseline:
+  residual: release=no state=no units=0 rule=0 users=0 groups=0 ledger=0
+### R8 connection lost mid-stage-1 (SIGKILL 6 s in, during the release copy/venv) -> rollback undoes only ledgered writes and reports the rest
+  ledger at kill: group:cbp-rs-a4653e91113030a802ec dir:/srv/cryptkeep/releases/sm261129d01 
+2026-11-26T13:52:17Z KEPT: /srv/cryptkeep/releases/sm261129d01 not empty: .env.docker .github .gitignore .pre-commit-config.yaml .streamlit 
+2026-11-26T13:52:17Z ROLLBACK DONE. Residual vs pre-attempt baseline:
+2026-11-26T13:52:17Z   present: /srv/cryptkeep/releases/sm261129d01
+  residual: release=yes state=no units=0 rule=0 users=0 groups=0 ledger=0
+### R9 tampered release (one byte) -> refused before any write
+2026-11-26T13:52:24Z STOP: release full digest mismatch
+  residual: release=no state=no units=0 rule=0 users=0 groups=0 ledger=0
+### R10 services start on the hashed-wheel venv (stage1 + stage2 files, emulated sandbox, empty network namespace)
+stage1 exit 0
+2026-11-26T13:52:58Z NO_SYSTEMD=1: files installed; reload and live checks skipped
+unit=cbp-smoke-sm261129d01-publisher.service rc=124 stdout:  
+unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service rc=124 stdout:  
+unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service rc=124 stdout:  
+unit=cbp-smoke-sm261129d01-rules-refresh.service rc=0 stdout: {"ok": false, "accounts": {"breakout-default-btc": "recorded_failure"}, "cycle_complete": true} 
+decisions: 1, reasons "reason":"missing_quote" "reason":"no_candles" "reason":"no_public_ohlcv" 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/support/publisher/runtime/locks not empty: publisher.flock 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/support/publisher/runtime/snapshots not empty: system_status.latest.json 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/support/publisher/runtime not empty: locks snapshots 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/support/publisher not empty: runtime 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/support not empty: publisher 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/data not empty: control execution.sqlite intent_queue.sqlit
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/status not empty: rules_refresh.json 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/logs not empty: strategy.bounded.log 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/locks not empty: paper_engine.lock strategy_runner.
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime/flags not empty: group_a_candle_health.json paper_e
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime not empty: flags locks logs status 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01/breakout-default-btc not empty: data runtime 
+2026-11-26T13:53:44Z KEPT: /srv/cryptkeep/state/sm261129d01 not empty: breakout-default-btc support 
+2026-11-26T13:53:49Z KEPT: user cbp-ga-paper still owns files: /srv/cryptkeep/state/sm261129d01/support/publisher/runtime/snapshots
+2026-11-26T13:53:49Z KEPT: group cbp-ga-paper still owns files: /srv/cryptkeep/state/sm261129d01/support/publisher/runtime/snapshots
+2026-11-26T13:53:49Z KEPT: group cbp-rs-a4653e91113030a802ec still owns files: /srv/cryptkeep/state/sm261129d01/breakout-default-btc/runtime
+2026-11-26T13:53:49Z ROLLBACK DONE. Residual vs pre-attempt baseline:

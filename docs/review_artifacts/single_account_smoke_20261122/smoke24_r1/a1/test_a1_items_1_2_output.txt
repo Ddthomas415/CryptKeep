@@ -1,0 +1,24 @@
+# 2026-11-30T12:32:30Z python 3.12.3 (host version); identical on 3.13.18; root; real size-limited tmpfs mounts
+ok   item1: healthy running release, target without Result -> no conditions
+ok   item1: a failed service is still critical
+ok   item1: target not loaded is still critical
+ok   item1: target inactive while running is still critical
+ok   item1: a service missing Result is still judged (critical_stop_failed)
+ok   item2: ordinary disk, critical -> one stop request
+ok   item2: ordinary disk, evidence written (RUN.jsonl, state.json)
+ok   item2: ordinary disk, critical alert sent
+ok   item2: corrupt state.json -> request still made
+ok   item2: corrupt state.json -> reported as state_unreadable
+ok   item2: free space unknown -> request made and disk_critical alerted in the same run
+ok   item2: tmpfs is really full (data write -> ENOSPC)
+ok   item2: full disk -> exactly one REQUEST-* entry, no leftover temporary file
+ok   item2: full disk -> request is a zero-byte entry
+ok   item2: full disk -> evidence failure reported (ENOSPC), not raised
+ok   item2: full disk -> nonzero exit so the journal shows the failed check
+ok   item2: full disk -> critical alert and evidence warning both sent
+ok   item2: full disk -> previous state file not corrupted
+ok   item2: no inode -> no request could be created
+ok   item2: no inode -> failure is critical and alerted as manual stop needed
+ok   item2: no inode -> request error recorded in output
+ok   alert payloads accepted by the reviewed sender's validator
+22/22 passed

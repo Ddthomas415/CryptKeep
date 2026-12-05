@@ -1,0 +1,45 @@
+### negative: tampered release tree
+2026-11-26T13:31:58Z STOP: release code digest mismatch: 5efbb6375a53f47975da33f562c6aa2382cd83007d8f69464c61ed0d75aebb71
+exit 3
+ls: cannot access '/srv/cryptkeep/releases/sm261129d01': No such file or directory
+no user created
+### stage 1
+drwx------ cbp-ga-paper:cbp-ga-paper state/sm261129d01/breakout-default-btc/data
+2026-11-26T13:32:04Z release code digest re-check (outside docs/, .venv): 853be4e2c7b0791c95e2fe9a1280706dc3b3179c41aa95bbdf9b1e3f8f4977f6
+{'venue': 'coinbase', 'symbol': 'BTC/USD', 'base': 'BTC', 'quote': 'USD', 'qty': 0.0, 'status': 'flat', 'note': 'fresh paper account sm261129d01 seeded flat at staging', 'raw': {'release': 'sm261129d01', 'seeded_by': 'stage_drill'}, 'updated_ts': '2026-11-26T13:32:04.822500+00:00'}
+2026-11-26T13:32:04Z STAGE1 COMPLETE (no units, no policy, no reload, nothing started)
+exit 0
+### stage 2 (files only; no systemd in this container)
+installed 14 unit files and 6 drop-in dirs; on-disk digests match manifest
+2026-11-26T13:32:04Z polkit rule installed: /etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules 8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a
+2026-11-26T13:32:04Z NO_SYSTEMD=1 (rehearsal): skipped reload and live checks
+exit 0
+14
+total 12
+drwxr-x--- 2 root polkitd 4096 Nov 26 13:32 .
+drwxr-xr-x 3 root root    4096 Nov 16 18:41 ..
+-rw-r--r-- 1 root root     905 Nov 26 13:32 49-cbp-smoke-sm261129d01-stop.rules
+### emulated unit starts (network namespace empty: no market data)
+unit=cbp-smoke-sm261129d01-publisher.service rc=124
+stdout: 
+stderr: 
+unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service rc=124
+stdout: 
+stderr: 
+unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service rc=124
+stdout: 
+stderr: 
+unit=cbp-smoke-sm261129d01-rules-refresh.service rc=0
+stdout: {"ok": false, "accounts": {"breakout-default-btc": "recorded_failure"}, "cycle_complete": true}
+
+decision records: 1; reasons:       1 "reason":"missing_quote"       1 "reason":"no_candles"       1 "reason":"no_public_ohlcv" 
+status: {"account": "breakout-default-btc", "release": "sm261129d01", "symbols": ["BTC-USD"], "last_attempt_ts": 1795699967.3123696, "ok": false, "last_success_ts": null, "consecutive_failures": 1}
+### rollback stage 2
+removed dir /etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer.d
+removed dir /etc/systemd/system/cbp-smoke-sm261129d01.target.d
+stage 2 rolled back; compare against the stage-1 receipt baseline
+0
+0
+### stage 1 re-run must refuse
+2026-11-26T13:33:02Z STOP: path exists: /srv/cryptkeep/releases/sm261129d01
+exit 3

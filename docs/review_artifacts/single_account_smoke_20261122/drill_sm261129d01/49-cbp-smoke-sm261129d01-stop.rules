@@ -1,0 +1,16 @@
+// CryptKeep drill sm261129d01: cbp-smoke-stop may STOP exactly these six units, nothing else.
+// Install root:root 0644 in /etc/polkit-1/rules.d/. Remove at rollback.
+polkit.addRule(function(action, subject) {
+    if (action.id !== "org.freedesktop.systemd1.manage-units") { return polkit.Result.NOT_HANDLED; }
+    if (subject.user !== "cbp-smoke-stop") { return polkit.Result.NOT_HANDLED; }
+    var units = [
+        "cbp-smoke-sm261129d01-breakout-default-btc-paper.service",
+        "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service",
+        "cbp-smoke-sm261129d01-publisher.service",
+        "cbp-smoke-sm261129d01-rules-refresh.service",
+        "cbp-smoke-sm261129d01-rules-refresh.timer",
+        "cbp-smoke-sm261129d01.target"
+    ];
+    if (action.lookup("verb") === "stop" && units.indexOf(action.lookup("unit")) >= 0) { return polkit.Result.YES; }
+    return polkit.Result.NO;
+});

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.250" timestamp="2026-11-20T18:39:11.937674-05:00" hostname="MacBookPro"><testcase classname="tests.test_refresh_paper_market_rules" name="test_paper_refresh_expiry_and_recovery" time="0.042"><failure message="KeyError: 'consecutive_failures'">tests/test_refresh_paper_market_rules.py:295: in test_paper_refresh_expiry_and_recovery
+    assert row["consecutive_failures"] == count and row["last_success_ts"] == first["last_success_ts"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'consecutive_failures'</failure></testcase></testsuite></testsuites>

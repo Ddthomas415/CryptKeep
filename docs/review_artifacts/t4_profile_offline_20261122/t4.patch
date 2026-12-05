@@ -1,0 +1,192 @@
+diff --git a/scripts/run_strategy_runner.py b/scripts/run_strategy_runner.py
+index 7da706601..5998a8abd 100644
+--- a/scripts/run_strategy_runner.py
++++ b/scripts/run_strategy_runner.py
+@@ -36,8 +36,9 @@ def _kernel_pre_check(strategy_id: str) -> tuple[bool, str]:
+             return False, f"stage:safe_degraded — strategy {strategy_id} is in safe_degraded mode; promote before running"
+         return True, f"stage:{stage.value}"
+     except Exception as exc:
+-        _LOG.warning("kernel pre-check unavailable: %s — allowing runner start", exc)
+-        return True, "kernel_unavailable:fail_open"
++        reason = f"kernel_check_failed:{type(exc).__name__}"
++        _LOG.warning("%s; runner start denied", reason)
++        return False, reason
+ 
+ 
+ def main() -> int:
+diff --git a/services/admin/config_editor.py b/services/admin/config_editor.py
+index c4d0939dd..28570ef01 100644
+--- a/services/admin/config_editor.py
++++ b/services/admin/config_editor.py
+@@ -19,9 +19,7 @@ def _config_load_error(path: Path, reason: str) -> ConfigLoadError:
+     return ConfigLoadError(f"config_load_failed:{path}:{reason}")
+ 
+ 
+-def load_user_yaml(*, strict: bool = False) -> Dict[str, Any]:
+-    if not CONFIG_PATH.exists():
+-        return {}
++def load_user_yaml(*, strict: bool = False, require_file: bool = False) -> Dict[str, Any]:
+     try:
+         with CONFIG_PATH.open("r", encoding="utf-8") as f:
+             data = yaml.safe_load(f)
+@@ -32,13 +30,24 @@ def load_user_yaml(*, strict: bool = False) -> Dict[str, Any]:
+             return {}
+     except ConfigLoadError:
+         raise
++    except FileNotFoundError:
++        if require_file:
++            raise _config_load_error(CONFIG_PATH, "missing") from None
++        return {}
+     except Exception as e:
++        if require_file:
++            raise _config_load_error(CONFIG_PATH, type(e).__name__) from None
+         if strict:
+             raise _config_load_error(CONFIG_PATH, f"{type(e).__name__}:{e}") from e
+         print(f"Error loading config: {type(e).__name__}: {e}")
+         return {}
+ 
+ 
++def load_required_paper_profile() -> Dict[str, Any]:
++    """Paper startup must not certify a new ledger from an absent profile."""
++    return load_user_yaml(strict=True, require_file=True)
++
++
+ def _config_shape(cfg: Any) -> dict[str, Any]:
+     if not isinstance(cfg, dict):
+         return {"mapping": False, "section_count": 0, "section_names": []}
+diff --git a/services/execution/paper_engine.py b/services/execution/paper_engine.py
+index 70c373374..6009b1413 100644
+--- a/services/execution/paper_engine.py
++++ b/services/execution/paper_engine.py
+@@ -7,7 +7,7 @@ import uuid
+ from dataclasses import dataclass
+ from datetime import datetime, timezone
+ from typing import Optional
+-from services.admin.config_editor import load_user_yaml
++from services.admin.config_editor import load_required_paper_profile as load_user_yaml
+ from services.admin.master_read_only import is_master_read_only
+ from services.execution.safety import load_gates, should_allow_order
+ from services.market_data.tick_reader import get_best_bid_ask_last, mid_price
+@@ -110,8 +110,8 @@ def _cfg() -> dict:
+ 
+ class PaperEngine:
+     def __init__(self, *, clock=None) -> None:
+-        self.db = PaperTradingSQLite()
+         self.cfg = _cfg()
++        self.db = PaperTradingSQLite()
+         # D05: injectable clock for deterministic replay. Default: wall clock.
+         self._clock = clock or (lambda: datetime.now(timezone.utc).isoformat())
+         self._ensure_cash_initialized()
+diff --git a/services/execution/paper_runner.py b/services/execution/paper_runner.py
+index 8211aba69..650297f16 100644
+--- a/services/execution/paper_runner.py
++++ b/services/execution/paper_runner.py
+@@ -5,7 +5,7 @@ import logging
+ import os
+ import time
+ from datetime import datetime, timezone
+-from services.admin.config_editor import load_user_yaml
++from services.admin.config_editor import load_required_paper_profile as load_user_yaml
+ from services.os.app_paths import runtime_dir, ensure_dirs
+ from services.execution.intent_reconciler import reconcile_once
+ from services.execution.state_authority import LiveStateContext, paper_queue_status
+@@ -344,6 +344,7 @@ def _consume_queued_intents_once(*, qdb: IntentQueueSQLite, eng: PaperEngine, li
+     }
+ 
+ def run_forever() -> None:
++    cfg = load_user_yaml()
+     ensure_dirs()
+     try:
+         if STOP_FILE.exists():
+@@ -353,10 +354,13 @@ def run_forever() -> None:
+     if not _acquire_lock():
+         _write_status({"ok": False, "reason": "lock_exists", "lock_file": str(LOCK_FILE), "ts": _now()})
+         return
+-    eng = PaperEngine()
++    try:
++        eng = PaperEngine()
++    except Exception:
++        _release_lock()
++        raise
+     qdb = IntentQueueSQLite()
+     jdb = TradeJournalSQLite()
+-    cfg = load_user_yaml()
+     p = cfg.get("paper_trading") if isinstance(cfg.get("paper_trading"), dict) else {}
+     venue = str(
+         (
+diff --git a/tests/test_paper_engine_limit_and_status.py b/tests/test_paper_engine_limit_and_status.py
+index 274eda548..05f7da2b2 100644
+--- a/tests/test_paper_engine_limit_and_status.py
++++ b/tests/test_paper_engine_limit_and_status.py
+@@ -23,6 +23,9 @@ def _reload_paper_modules(tmp_path: Path):
+ 
+     importlib.reload(app_paths)
+     importlib.reload(config_editor)
++    assert config_editor.CONFIG_PATH.is_relative_to(tmp_path)
++    config_editor.CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
++    config_editor.CONFIG_PATH.write_text("paper_trading: {}\n")
+     importlib.reload(paper_store)
+     importlib.reload(paper_engine)
+     return paper_store, paper_engine
+diff --git a/tests/test_paper_reconciler_recovery.py b/tests/test_paper_reconciler_recovery.py
+index d791c3d2a..2ed2f8218 100644
+--- a/tests/test_paper_reconciler_recovery.py
++++ b/tests/test_paper_reconciler_recovery.py
+@@ -32,6 +32,9 @@ def _reload_modules(tmp_path: Path):
+ 
+     importlib.reload(app_paths)
+     importlib.reload(config_editor)
++    assert config_editor.CONFIG_PATH.is_relative_to(tmp_path)
++    config_editor.CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
++    config_editor.CONFIG_PATH.write_text("paper_trading: {}\n")
+     importlib.reload(paper_store)
+     importlib.reload(intent_queue)
+     importlib.reload(trade_journal)
+diff --git a/tests/test_t4_required_profile.py b/tests/test_t4_required_profile.py
+new file mode 100644
+index 000000000..d6dd95e5a
+--- /dev/null
++++ b/tests/test_t4_required_profile.py
+@@ -0,0 +1,42 @@
++import pytest
++
++
++
++@pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
++@pytest.mark.parametrize("entry", ["engine", "runner"])
++def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
++    import services.admin.config_editor as config_editor
++    import services.execution.paper_engine as paper_engine
++    import services.execution.paper_runner as paper_runner
++    path = tmp_path / "user.yaml"
++    if payload is not None:
++        path.write_text(payload)
++    monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
++    monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
++    monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
++    with pytest.raises(config_editor.ConfigLoadError):
++        (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
++
++
++def test_valid_profile_initializes_configured_account(tmp_path, monkeypatch):
++    import services.admin.config_editor as config_editor
++    import services.execution.paper_engine as paper_engine
++    path = tmp_path / "user.yaml"
++    path.write_text("paper_trading: {quote_currency: USD, starting_cash_quote: 1234}")
++    monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
++    calls = []
++    class DB:
++        def initialize_account(self, cash, currency):
++            calls.append((cash, currency))
++    monkeypatch.setattr(paper_engine, "PaperTradingSQLite", DB)
++    paper_engine.PaperEngine()
++    assert calls == [(1234, "USD")]
++
++
++def test_stage_exception_denies_without_exception_payload(monkeypatch):
++    from scripts import run_strategy_runner
++    from services.control import deployment_stage
++    def broken(_):
++        raise OSError("untrusted diagnostic")
++    monkeypatch.setattr(deployment_stage, "get_current_stage", broken)
++    assert run_strategy_runner._kernel_pre_check("example") == (False, "kernel_check_failed:OSError")

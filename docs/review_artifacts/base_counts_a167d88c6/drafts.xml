@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="1" tests="21" time="0.320" timestamp="2026-11-16T15:29:02.873597+00:00" hostname="vm"><testcase classname="docs.research.integration_test_drafts_20261115.test_ba65_alternatives_simulated" name="test_ba65_alternative_properties[whole_target]" time="0.001" /><testcase classname="docs.research.integration_test_drafts_20261115.test_ba65_alternatives_simulated" name="test_ba65_alternative_properties[exempt]" time="0.001" /><testcase classname="docs.research.integration_test_drafts_20261115.test_group_a_integration_draft" name="test_blocker1_group_a_roster_has_a_market_rules_refresh_role" time="0.001"><failure message="AssertionError: no unit or timer refreshes market_rules_cache within the 6 h TTL&#10;assert (set() or [])">def test_blocker1_group_a_roster_has_a_market_rules_refresh_role():
+        """Readiness audit blocker #1 / commissioning test F11: `_cached_rules` refuses after DEFAULT_TTL_S (6 h) and
+        nothing in the Group A roster refreshes `market_rules_cache`, so every sized BUY refuses from hour seven."""
+        policy = render_group_a_policy(RELEASE)
+        units = render_group_a_account_units(RELEASE, service_user="cbp-ga-test")
+        roster = set(policy.services) | set(units.missing_base_units)
+        refresh_units = {name for name in roster if "rules" in name or "refresh" in name}
+        refresh_argv = [name for name, argv in units.launch_args if any("refresh_market_rules" in a for a in argv)]
+&gt;       assert refresh_units or refresh_argv, "no unit or timer refreshes market_rules_cache within the 6 h TTL"
+E       AssertionError: no unit or timer refreshes market_rules_cache within the 6 h TTL
+E       assert (set() or [])
+
+docs/research/integration_test_drafts_20261115/test_group_a_integration_draft.py:27: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_group_a_integration_draft" name="test_ba57_publisher_loop_survives_one_publish_io_error" time="0.009"><failure message="AssertionError: publisher exited on the first I/O error instead of retrying&#10;assert 1 &gt;= 2&#10; +  where 1 = len([1])">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_ba57_publisher_loop_survi0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4772766b70&gt;
+
+    def test_ba57_publisher_loop_survives_one_publish_io_error(tmp_path, monkeypatch):
+        """BA-57 (corrected O-191): HTTP errors are swallowed inside fetch_status; a file-I/O error in publish_once ends the
+        process. Injecting OSError at the fetch boundary stands in for the I/O class (same except path)."""
+        import scripts.run_group_a_quote_publisher as mod
+    
+        root = tmp_path / "state" / RELEASE / "support" / "publisher"
+        (root / "runtime" / "locks").mkdir(parents=True)
+        (root / "runtime" / "snapshots").mkdir(parents=True)
+        real_path = mod.Path
+        monkeypatch.setattr(mod, "Path", lambda p: real_path(str(p).replace("/srv/cryptkeep", str(tmp_path), 1)))
+        monkeypatch.setenv("CBP_STATE_DIR", str(root))
+        monkeypatch.setenv("CBP_COMPONENT_VENUE", "coinbase")
+        monkeypatch.setenv("CBP_COMPONENT_SYMBOLS", ",".join(mod.MARKETS))
+        monkeypatch.delenv("CBP_USE_SAMPLE_OHLCV", raising=False)
+        calls = []
+    
+        def fetch():
+            calls.append(1)
+            if len(calls) == 1:
+                raise OSError("transient")
+            return []
+    
+        monkeypatch.setattr("services.market_data.system_status_publisher.fetch_status", fetch)
+    
+        def sleep(_):
+            if len(calls) &gt;= 2:
+                raise KeyboardInterrupt  # the operator stops it; the loop reached a second iteration
+        monkeypatch.setattr(mod.time, "sleep", sleep)
+        rc = mod.main([RELEASE])
+&gt;       assert len(calls) &gt;= 2, "publisher exited on the first I/O error instead of retrying"
+E       AssertionError: publisher exited on the first I/O error instead of retrying
+E       assert 1 &gt;= 2
+E        +  where 1 = len([1])
+
+docs/research/integration_test_drafts_20261115/test_group_a_integration_draft.py:59: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_group_a_integration_draft" name="test_ba58_operator_stop_everything_names_the_group_a_target" time="0.001"><failure message="AssertionError: stop-everything has no Group A step; account runners keep trading after an operator stop&#10;assert ('group_a' in 'def _stop_everything() -&gt; dict:\n    # Precedence: raise shared halt state first, then stop bot, then service workers..._flag&quot;: stop_flag,\n        &quot;watchdog&quot;: watchdog,\n        &quot;clean&quot;: clean,\n        &quot;ts&quot;: int(time.time()),\n    }\n\n' or 'cbp-group-a' in 'def _stop_everything() -&gt; dict:\n    # Precedence: raise shared halt state first, then stop bot, then service workers..._flag&quot;: stop_flag,\n        &quot;watchdog&quot;: watchdog,\n        &quot;clean&quot;: clean,\n        &quot;ts&quot;: int(time.time()),\n    }\n\n' or 'group-a' in 'def _stop_everything() -&gt; dict:\n    # Precedence: raise shared halt state first, then stop bot, then service workers..._flag&quot;: stop_flag,\n        &quot;watchdog&quot;: watchdog,\n        &quot;clean&quot;: clean,\n        &quot;ts&quot;: int(time.time()),\n    }\n\n')">def test_ba58_operator_stop_everything_names_the_group_a_target():
+        """BA-58: `op.py stop-everything` must reach the simulation accounts, not only the six legacy services."""
+        source = Path("scripts/op.py").read_text(encoding="utf-8")
+        start = source.index("def _stop_everything")
+        body = source[start:source.index("\ndef ", start + 1)]
+&gt;       assert "group_a" in body or "cbp-group-a" in body or "group-a" in body, \
+            "stop-everything has no Group A step; account runners keep trading after an operator stop"
+E       AssertionError: stop-everything has no Group A step; account runners keep trading after an operator stop
+E       assert ('group_a' in 'def _stop_everything() -&gt; dict:\n    # Precedence: raise shared halt state first, then stop bot, then service workers..._flag": stop_flag,\n        "watchdog": watchdog,\n        "clean": clean,\n        "ts": int(time.time()),\n    }\n\n' or 'cbp-group-a' in 'def _stop_everything() -&gt; dict:\n    # Precedence: raise shared halt state first, then stop bot, then service workers..._flag": stop_flag,\n        "watchdog": watchdog,\n        "clean": clean,\n        "ts": int(time.time()),\n    }\n\n' or 'group-a' in 'def _stop_everything() -&gt; dict:\n    # Precedence: raise shared halt state first, then stop bot, then service workers..._flag": stop_flag,\n        "watchdog": watchdog,\n        "clean": clean,\n        "ts": int(time.time()),\n    }\n\n')
+
+docs/research/integration_test_drafts_20261115/test_group_a_integration_draft.py:68: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_group_a_integration_draft" name="test_ba54_group_b_rotation_end_to_end" time="0.000"><skipped type="pytest.skip" message="BA-54 driver design only; needs the real engine, accounting and consumer wired in one run (see README section 3); not runnable until Codex supplies the fee-free driver fixture">/tmp/claude-0/-home-claude/81d74672-3e95-58a2-a3c6-4138159ec2a3/scratchpad/base/docs/research/integration_test_drafts_20261115/test_group_a_integration_draft.py:72: BA-54 driver design only; needs the real engine, accounting and consumer wired in one run (see README section 3); not runnable until Codex supplies the fee-free driver fixture</skipped></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_controls_unit_graph_draft" name="test_every_service_is_partof_target_with_failure_hook" time="0.000" /><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_controls_unit_graph_draft" name="test_stop_argv_names_target_every_service_and_every_failure_instance" time="0.000" /><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_controls_unit_graph_draft" name="test_restart_policy_is_bounded_and_documented" time="0.000" /><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_controls_unit_graph_draft" name="test_stop_time_budget_fits_the_60s_criterion" time="0.001"><failure message="AssertionError: worst-case stop 70s exceeds the 60 s criterion&#10;assert (50 + 20) &lt;= 60">def test_stop_time_budget_fits_the_60s_criterion():
+        """Spec R2: one stop command stops everything in 1 minute. Target JobTimeoutSec + per-unit TimeoutStopSec must be
+        &lt;= 60 s in the worst case. FAIL on HEAD: 50 s + 20 s = 70 s."""
+        p = render_group_a_policy(RELEASE)
+        target_text = dict(p.files)[p.target]
+        job = int(re.search(r"JobTimeoutSec=(\d+)s", target_text).group(1))
+        stop = int(re.search(r"TimeoutStopSec=(\d+)s", _dropins(p)[f"{p.services[0]}.d/50-group-a-lifecycle.conf"]).group(1))
+&gt;       assert job + stop &lt;= 60, f"worst-case stop {job + stop}s exceeds the 60 s criterion"
+E       AssertionError: worst-case stop 70s exceeds the 60 s criterion
+E       assert (50 + 20) &lt;= 60
+
+docs/research/integration_test_drafts_20261115/test_stop_controls_unit_graph_draft.py:51: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_controls_unit_graph_draft" name="test_target_is_not_auto_enabled_on_boot" time="0.001"><failure message="AssertionError: target has an [Install] section; a reboot after a stop can restart the group&#10;assert '[Install]' not in '[Unit]\nDes...ser.target\n'&#10;  &#10;  '[Install]' is contained here:&#10;    tSec=50s&#10;    &#10;    [Install]&#10;    WantedBy=multi-user.target">def test_target_is_not_auto_enabled_on_boot():
+        """A stopped target must not come back on reboot unless the operator re-enables it. FAIL on HEAD: the target text
+        carries [Install] WantedBy=multi-user.target, so an `enable`d target restarts after a reboot that follows a stop."""
+        p = render_group_a_policy(RELEASE)
+        target_text = dict(p.files)[p.target]
+&gt;       assert "[Install]" not in target_text, "target has an [Install] section; a reboot after a stop can restart the group"
+E       AssertionError: target has an [Install] section; a reboot after a stop can restart the group
+E       assert '[Install]' not in '[Unit]\nDes...ser.target\n'
+E         
+E         '[Install]' is contained here:
+E           tSec=50s
+E           
+E           [Install]
+E           WantedBy=multi-user.target
+
+docs/research/integration_test_drafts_20261115/test_stop_controls_unit_graph_draft.py:59: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_semantics_and_group_b_draft" name="test_a8_support_unit_failure_semantics[exempt]" time="0.001"><failure message="AssertionError: publisher: OnFailure still targets the propagating failure template&#10;assert ('OnFailure=' in '[Unit]\nPartOf=cbp-group-a-frozen42.target\nJobTimeoutSec=50s\nOnFailure=cbp-group-a-frozen42-failed@cbp-group-a-froz...\nRestartSec=2s\nRestartSteps=3\nRestartMaxDelaySec=12s\nKillMode=control-group\nTimeoutStopSec=20s\nSendSIGKILL=yes\n' and 'cbp-group-a...en42-failed@' not in 'cbp-group-a...sher.service'&#10;  &#10;  'cbp-group-a-frozen42-failed@' is contained here:&#10;    cbp-group-a-frozen42-failed@cbp-group-a-frozen42-publisher.service)">semantics = 'exempt'
+
+    @pytest.mark.parametrize("semantics", ["exempt", "whole_target"])
+    def test_a8_support_unit_failure_semantics(semantics):
+        """exempt: a support unit's failure instance must NOT be PartOf the target (its failure logs/alerts only);
+        whole_target: as composed today (hook PartOf target). Exactly one of the two must hold after the decision."""
+        p = gap.render_group_a_policy(RELEASE)
+        prefix = p.target.removesuffix(".target")
+        hook = dict(p.files)[f"{prefix}-failed@.service.d/50-group-a-lifecycle.conf"]
+        for comp in SUPPORT:
+            unit = f"{prefix}-{comp}.service"
+            text = _dropin(p, unit)
+            assert f"PartOf={p.target}" in text, "support units must still stop with the target"
+            if semantics == "exempt":
+                # Expected shape after T2 (owner default): support units point at a non-propagating failure instance.
+&gt;               assert "OnFailure=" in text and f"{prefix}-failed@" not in text.split("OnFailure=")[1].split("\n")[0], \
+                    f"{comp}: OnFailure still targets the propagating failure template"
+E               AssertionError: publisher: OnFailure still targets the propagating failure template
+E               assert ('OnFailure=' in '[Unit]\nPartOf=cbp-group-a-frozen42.target\nJobTimeoutSec=50s\nOnFailure=cbp-group-a-frozen42-failed@cbp-group-a-froz...\nRestartSec=2s\nRestartSteps=3\nRestartMaxDelaySec=12s\nKillMode=control-group\nTimeoutStopSec=20s\nSendSIGKILL=yes\n' and 'cbp-group-a...en42-failed@' not in 'cbp-group-a...sher.service'
+E                 
+E                 'cbp-group-a-frozen42-failed@' is contained here:
+E                   cbp-group-a-frozen42-failed@cbp-group-a-frozen42-publisher.service)
+
+docs/research/integration_test_drafts_20261115/test_stop_semantics_and_group_b_draft.py:30: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_semantics_and_group_b_draft" name="test_a8_support_unit_failure_semantics[whole_target]" time="0.000" /><testcase classname="docs.research.integration_test_drafts_20261115.test_stop_semantics_and_group_b_draft" name="test_a9_group_b_roster_exists_with_its_own_target_and_stop_argv" time="0.000"><failure message="AssertionError: no render_group_b_policy (BA-66)&#10;assert None is not None">def test_a9_group_b_roster_exists_with_its_own_target_and_stop_argv():
+        """BA-66 / T8: a Group B renderer with nine slot accounts, a selection support unit, failure instances and a
+        stop_argv of the same shape as Group A."""
+        render = getattr(gap, "render_group_b_policy", None)
+&gt;       assert render is not None, "no render_group_b_policy (BA-66)"
+E       AssertionError: no render_group_b_policy (BA-66)
+E       assert None is not None
+
+docs/research/integration_test_drafts_20261115/test_stop_semantics_and_group_b_draft.py:41: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_t1_t5_verification_draft" name="test_t1_transport_failure_keeps_valid_row" time="0.025"><failure message="Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_t1_transport_failure_keep0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4772eaede0&gt;
+
+    def test_t1_transport_failure_keeps_valid_row(tmp_path, monkeypatch):
+        """T1 / spec test (a): a fetch exception must not overwrite a still-valid market_rules_cache row (paper mode)."""
+        from services.markets import rules
+        from services.markets.models import MarketRules
+        db = tmp_path / "execution.sqlite"
+        good = MarketRules("coinbase", "BTC-USD", "BTC-USD", True, min_notional=1, min_qty=.01, qty_step=.01,
+                           meta={"coinbase_product": {"status": "online", "trading_disabled": False}})
+        rules.cache_upsert(str(db), good)
+        before = sqlite3.connect(db).execute("SELECT updated_ts, rules_json FROM market_rules_cache").fetchone()
+    
+        def boom(cs, strict_precision=True):
+            raise OSError("transport")
+        import services.markets.fetch_coinbase_ccxt as fc
+        monkeypatch.setattr(fc, "fetch_rules", boom)
+        time.sleep(0.01)
+        try:
+&gt;           rules.fetch_and_cache(str(db), "coinbase", "BTC-USD", paper_coinbase_precision=True, keep_valid_on_failure=True)
+E           TypeError: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:36: TypeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_t1_transport_failure_keep0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4772eaede0&gt;
+
+    def test_t1_transport_failure_keeps_valid_row(tmp_path, monkeypatch):
+        """T1 / spec test (a): a fetch exception must not overwrite a still-valid market_rules_cache row (paper mode)."""
+        from services.markets import rules
+        from services.markets.models import MarketRules
+        db = tmp_path / "execution.sqlite"
+        good = MarketRules("coinbase", "BTC-USD", "BTC-USD", True, min_notional=1, min_qty=.01, qty_step=.01,
+                           meta={"coinbase_product": {"status": "online", "trading_disabled": False}})
+        rules.cache_upsert(str(db), good)
+        before = sqlite3.connect(db).execute("SELECT updated_ts, rules_json FROM market_rules_cache").fetchone()
+    
+        def boom(cs, strict_precision=True):
+            raise OSError("transport")
+        import services.markets.fetch_coinbase_ccxt as fc
+        monkeypatch.setattr(fc, "fetch_rules", boom)
+        time.sleep(0.01)
+        try:
+            rules.fetch_and_cache(str(db), "coinbase", "BTC-USD", paper_coinbase_precision=True, keep_valid_on_failure=True)
+        except TypeError as exc:
+&gt;           pytest.fail(f"T1 not implemented: {exc}")
+E           Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:38: Failed</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_t1_t5_verification_draft" name="test_t1_product_inactive_is_written_fail_closed" time="0.004"><failure message="Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_t1_product_inactive_is_wr0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4772eac950&gt;
+
+    def test_t1_product_inactive_is_written_fail_closed(tmp_path, monkeypatch):
+        """T1: a RETURNED inactive record (Coinbase says trading_disabled) must still replace the row (fail closed)."""
+        from services.markets import rules
+        from services.markets.models import MarketRules
+        db = tmp_path / "execution.sqlite"
+        rules.cache_upsert(str(db), MarketRules("coinbase", "BTC-USD", "BTC-USD", True, qty_step=.01))
+        import services.markets.fetch_coinbase_ccxt as fc
+        monkeypatch.setattr(fc, "fetch_rules", lambda cs, strict_precision=True: MarketRules(
+            "coinbase", "BTC-USD", "BTC-USD", False, meta={"coinbase_product": {"trading_disabled": True}}))
+        try:
+&gt;           rules.fetch_and_cache(str(db), "coinbase", "BTC-USD", paper_coinbase_precision=True, keep_valid_on_failure=True)
+E           TypeError: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:53: TypeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_t1_product_inactive_is_wr0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4772eac950&gt;
+
+    def test_t1_product_inactive_is_written_fail_closed(tmp_path, monkeypatch):
+        """T1: a RETURNED inactive record (Coinbase says trading_disabled) must still replace the row (fail closed)."""
+        from services.markets import rules
+        from services.markets.models import MarketRules
+        db = tmp_path / "execution.sqlite"
+        rules.cache_upsert(str(db), MarketRules("coinbase", "BTC-USD", "BTC-USD", True, qty_step=.01))
+        import services.markets.fetch_coinbase_ccxt as fc
+        monkeypatch.setattr(fc, "fetch_rules", lambda cs, strict_precision=True: MarketRules(
+            "coinbase", "BTC-USD", "BTC-USD", False, meta={"coinbase_product": {"trading_disabled": True}}))
+        try:
+            rules.fetch_and_cache(str(db), "coinbase", "BTC-USD", paper_coinbase_precision=True, keep_valid_on_failure=True)
+        except TypeError as exc:
+&gt;           pytest.fail(f"T1 not implemented: {exc}")
+E           Failed: T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:55: Failed</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_t1_t5_verification_draft" name="test_t2_stop_everything_step_uses_rendered_stop_argv" time="0.001"><failure message="Failed: T2 not implemented: scripts/run_group_a_ctl.py missing">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4773384e60&gt;
+
+    def test_t2_stop_everything_step_uses_rendered_stop_argv(monkeypatch):
+        """T2: op.py's Group A stop step must execute exactly render_group_a_policy(release).stop_argv."""
+        from services.control.group_a_systemd_policy import render_group_a_policy
+        import importlib
+        try:
+&gt;           ctl = importlib.import_module("scripts.run_group_a_ctl")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'scripts.run_group_a_ctl'
+import_ = &lt;function _gcd_import at 0x7f47741240e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'scripts.run_group_a_ctl'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4773384e60&gt;
+
+    def test_t2_stop_everything_step_uses_rendered_stop_argv(monkeypatch):
+        """T2: op.py's Group A stop step must execute exactly render_group_a_policy(release).stop_argv."""
+        from services.control.group_a_systemd_policy import render_group_a_policy
+        import importlib
+        try:
+            ctl = importlib.import_module("scripts.run_group_a_ctl")
+        except ModuleNotFoundError:
+&gt;           pytest.fail("T2 not implemented: scripts/run_group_a_ctl.py missing")
+E           Failed: T2 not implemented: scripts/run_group_a_ctl.py missing
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:68: Failed</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_t1_t5_verification_draft" name="test_t3_publish_once_writes_no_stdout_under_group_a_entrypoint" time="0.018"><failure message="AssertionError: publisher printed 274 bytes in one poll&#10;assert '\n=== Fetchi...ange closed\n' == ''&#10;  &#10;  + &#10;  + === Fetching from coinbase ===&#10;  +   Exchange loaded: coinbase&#10;  +   Mapped symbol: BTC/USD -&gt; BTC/USD&#10;  +   Raw ticker response (BTC/USD): {&#10;  +   &quot;symbol&quot;: &quot;BTC/USD&quot;,...&#10;  &#10;  ...Full output truncated (7 lines hidden), use '-vv' to show">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_t3_publish_once_writes_no0')
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x7f47727f5070&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f47727f6a20&gt;
+
+    def test_t3_publish_once_writes_no_stdout_under_group_a_entrypoint(tmp_path, capsys, monkeypatch):
+        """T3 / BA-67: one publish cycle under the Group A entrypoint prints nothing (journald volume)."""
+        from services.market_data import system_status_publisher as ssp
+        monkeypatch.setenv("CBP_COMPONENT_VENUE", "coinbase")
+        monkeypatch.setenv("CBP_COMPONENT_SYMBOLS", "BTC/USD")
+        monkeypatch.setenv("CBP_GROUP_A_QUIET", "1")   # the flag T3 introduces; name is the proposal, not a requirement
+        class Ex:
+            id = "coinbase"
+            def fetch_ticker(self, s): return {"symbol": "BTC/USD", "bid": 1.0, "ask": 1.1, "last": 1.05, "timestamp": 0}
+            def fetch_tickers(self, syms): return {s: self.fetch_ticker(s) for s in syms}
+            def close(self): pass
+        monkeypatch.setattr(ssp, "make_exchange", lambda *a, **k: Ex())
+        ssp.fetch_status()
+        out = capsys.readouterr().out
+&gt;       assert out == "", f"publisher printed {len(out)} bytes in one poll"
+E       AssertionError: publisher printed 274 bytes in one poll
+E       assert '\n=== Fetchi...ange closed\n' == ''
+E         
+E         + 
+E         + === Fetching from coinbase ===
+E         +   Exchange loaded: coinbase
+E         +   Mapped symbol: BTC/USD -&gt; BTC/USD
+E         +   Raw ticker response (BTC/USD): {
+E         +   "symbol": "BTC/USD",...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:90: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_t1_t5_verification_draft" name="test_t3_snapshot_marks_stale_when_one_fetch_is_slow" time="0.001"><failure message="AssertionError: no bounded ccxt timeout passed (got None)&#10;assert (False)&#10; +  where False = isinstance(None, (&lt;class 'int'&gt;, &lt;class 'float'&gt;))">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_t3_snapshot_marks_stale_w0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4772617680&gt;
+
+    def test_t3_snapshot_marks_stale_when_one_fetch_is_slow(tmp_path, monkeypatch):
+        """T3 / BA-68: with one ticker call taking 6 s, the published snapshot must not present a fresh-looking
+        ts_ms that is older than the per-tick fetch; either the call is bounded (&lt; 1.5 s timeout) or the snapshot
+        carries a stale marker. The draft asserts the bounded-call route."""
+        from services.market_data import system_status_publisher as ssp
+        monkeypatch.setenv("CBP_COMPONENT_VENUE", "coinbase")
+        monkeypatch.setenv("CBP_COMPONENT_SYMBOLS", "BTC/USD,ETH/USD,SOL/USD")
+        captured = {}
+        class Ex:
+            id = "coinbase"
+            def __init__(self, cfg): captured.update(cfg or {})
+            def fetch_ticker(self, s): return {"symbol": s, "bid": 1.0, "ask": 1.1, "last": 1.05, "timestamp": 0}
+            def fetch_tickers(self, syms): return {s: self.fetch_ticker(s) for s in syms}
+            def close(self): pass
+        monkeypatch.setattr(ssp, "make_exchange", lambda venue, creds, **kw: Ex(kw.get("options") or kw))
+        ssp.fetch_status()
+        timeout_ms = captured.get("timeout")
+&gt;       assert isinstance(timeout_ms, (int, float)) and timeout_ms &lt;= 1500, f"no bounded ccxt timeout passed (got {timeout_ms!r})"
+E       AssertionError: no bounded ccxt timeout passed (got None)
+E       assert (False)
+E        +  where False = isinstance(None, (&lt;class 'int'&gt;, &lt;class 'float'&gt;))
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:110: AssertionError</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_t1_t5_verification_draft" name="test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger" time="0.023"><failure message="Failed: DID NOT RAISE ConfigLoadError">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-102/test_t4_paper_engine_refuses_c0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f47726156a0&gt;
+
+    def test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger(tmp_path, monkeypatch):
+        """T4 / BA-60: a corrupt user.yaml must raise ConfigLoadError before initialize_account runs."""
+        monkeypatch.setenv("CBP_STATE_DIR", str(tmp_path))
+        cfg_dir = tmp_path / "runtime" / "config"; cfg_dir.mkdir(parents=True)
+        (cfg_dir / "user.yaml").write_text("paper_trading: [unclosed\n")
+        (tmp_path / "data").mkdir()
+        from services.admin.config_editor import ConfigLoadError
+        import importlib
+        import services.os.app_paths as ap
+        importlib.reload(ap)
+        import services.admin.config_editor as ce
+        importlib.reload(ce)
+        import services.execution.paper_engine as pe
+        importlib.reload(pe)
+&gt;       with pytest.raises(ConfigLoadError):
+E       Failed: DID NOT RAISE ConfigLoadError
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:128: Failed</failure></testcase><testcase classname="docs.research.integration_test_drafts_20261115.test_t1_t5_verification_draft" name="test_t5_prefix_reference_record_replays_and_is_small" time="0.004"><failure message="AssertionError: record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)&#10;assert (False)&#10; +  where False = isinstance([{'complete': True, 'index': 0, 'timestamp': 1793664000000}, {'complete': True, 'index': 1, 'timestamp': 1793667600000...plete': True, 'index': 4, 'timestamp': 1793678400000}, {'complete': True, 'index': 5, 'timestamp': 1793682000000}, ...], dict)">def test_t5_prefix_reference_record_replays_and_is_small():
+        """T5 / BA-59 option C: the demo stream's records, re-encoded with the prefix reference, must replay 100% and be
+        &lt;= 2,900 bytes each. Fails on HEAD because the reader expects the full layout."""
+        from services.strategies.signal_input_capture import iter_runner_records, replay_runner_decision
+        demo = Path("docs/review_artifacts/paper_simulation_r6r9_20261103/offline_cli_demo_corrected")
+        journal = next((demo / "runner_decisions").rglob("*.jsonl"))
+        matched = total = 0
+        for envelope in iter_runner_records(journal, object_directory=demo / "signal_inputs"):
+            payload = envelope["payload"]
+            layout = payload["ohlcv"]
+&gt;           assert isinstance(layout, dict) and layout.get("v") == 3 and {"completed_count", "first_timestamp", "bar_step_ms", "forming"} &lt;= set(layout), \
+                "record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)"
+E           AssertionError: record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)
+E           assert (False)
+E            +  where False = isinstance([{'complete': True, 'index': 0, 'timestamp': 1793664000000}, {'complete': True, 'index': 1, 'timestamp': 1793667600000...plete': True, 'index': 4, 'timestamp': 1793678400000}, {'complete': True, 'index': 5, 'timestamp': 1793682000000}, ...], dict)
+
+docs/research/integration_test_drafts_20261115/test_t1_t5_verification_draft.py:147: AssertionError</failure></testcase></testsuite></testsuites>

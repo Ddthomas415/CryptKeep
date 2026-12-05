@@ -1,0 +1,208 @@
+--- a167d88c65c4c56e018afbf462a68771d940b815
++++ isolated-T2
+@@ -2,14 +2,11 @@
+ [Unit]
+ Description=CryptKeep Group A paper simulation
+ Wants=cbp-group-a-frozen42-breakout-default-btc-strategy.service cbp-group-a-frozen42-breakout-default-btc-paper.service cbp-group-a-frozen42-breakout-default-eth-strategy.service cbp-group-a-frozen42-breakout-default-eth-paper.service cbp-group-a-frozen42-breakout-default-sol-strategy.service cbp-group-a-frozen42-breakout-default-sol-paper.service cbp-group-a-frozen42-ema-cross-default-btc-strategy.service cbp-group-a-frozen42-ema-cross-default-btc-paper.service cbp-group-a-frozen42-ema-cross-default-eth-strategy.service cbp-group-a-frozen42-ema-cross-default-eth-paper.service cbp-group-a-frozen42-ema-cross-default-sol-strategy.service cbp-group-a-frozen42-ema-cross-default-sol-paper.service cbp-group-a-frozen42-mean-reversion-default-btc-strategy.service cbp-group-a-frozen42-mean-reversion-default-btc-paper.service cbp-group-a-frozen42-mean-reversion-default-eth-strategy.service cbp-group-a-frozen42-mean-reversion-default-eth-paper.service cbp-group-a-frozen42-mean-reversion-default-sol-strategy.service cbp-group-a-frozen42-mean-reversion-default-sol-paper.service cbp-group-a-frozen42-publisher.service cbp-group-a-frozen42-watcher.service cbp-group-a-frozen42-backup.service
+-JobTimeoutSec=50s
+-
+-[Install]
+-WantedBy=multi-user.target
++JobTimeoutSec=40s
+ ### cbp-group-a-frozen42-failed@.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ Requisite=cbp-group-a-frozen42.target
+ After=cbp-group-a-frozen42.target
+ 
+@@ -20,7 +17,7 @@
+ ### cbp-group-a-frozen42-breakout-default-btc-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-breakout-default-btc-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -38,7 +35,7 @@
+ ### cbp-group-a-frozen42-breakout-default-btc-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-breakout-default-btc-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -56,7 +53,7 @@
+ ### cbp-group-a-frozen42-breakout-default-eth-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-breakout-default-eth-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -74,7 +71,7 @@
+ ### cbp-group-a-frozen42-breakout-default-eth-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-breakout-default-eth-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -92,7 +89,7 @@
+ ### cbp-group-a-frozen42-breakout-default-sol-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-breakout-default-sol-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -110,7 +107,7 @@
+ ### cbp-group-a-frozen42-breakout-default-sol-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-breakout-default-sol-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -128,7 +125,7 @@
+ ### cbp-group-a-frozen42-ema-cross-default-btc-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-ema-cross-default-btc-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -146,7 +143,7 @@
+ ### cbp-group-a-frozen42-ema-cross-default-btc-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-ema-cross-default-btc-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -164,7 +161,7 @@
+ ### cbp-group-a-frozen42-ema-cross-default-eth-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-ema-cross-default-eth-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -182,7 +179,7 @@
+ ### cbp-group-a-frozen42-ema-cross-default-eth-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-ema-cross-default-eth-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -200,7 +197,7 @@
+ ### cbp-group-a-frozen42-ema-cross-default-sol-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-ema-cross-default-sol-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -218,7 +215,7 @@
+ ### cbp-group-a-frozen42-ema-cross-default-sol-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-ema-cross-default-sol-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -236,7 +233,7 @@
+ ### cbp-group-a-frozen42-mean-reversion-default-btc-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-mean-reversion-default-btc-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -254,7 +251,7 @@
+ ### cbp-group-a-frozen42-mean-reversion-default-btc-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-mean-reversion-default-btc-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -272,7 +269,7 @@
+ ### cbp-group-a-frozen42-mean-reversion-default-eth-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-mean-reversion-default-eth-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -290,7 +287,7 @@
+ ### cbp-group-a-frozen42-mean-reversion-default-eth-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-mean-reversion-default-eth-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -308,7 +305,7 @@
+ ### cbp-group-a-frozen42-mean-reversion-default-sol-strategy.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-mean-reversion-default-sol-strategy.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -326,7 +323,7 @@
+ ### cbp-group-a-frozen42-mean-reversion-default-sol-paper.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-mean-reversion-default-sol-paper.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -344,7 +341,7 @@
+ ### cbp-group-a-frozen42-publisher.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-publisher.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -362,7 +359,7 @@
+ ### cbp-group-a-frozen42-watcher.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-watcher.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s
+@@ -380,7 +377,7 @@
+ ### cbp-group-a-frozen42-backup.service.d/50-group-a-lifecycle.conf
+ [Unit]
+ PartOf=cbp-group-a-frozen42.target
+-JobTimeoutSec=50s
++JobTimeoutSec=40s
+ OnFailure=cbp-group-a-frozen42-failed@cbp-group-a-frozen42-backup.service
+ OnFailureJobMode=fail
+ StartLimitIntervalSec=300s

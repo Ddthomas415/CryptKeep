@@ -1,0 +1,33 @@
+{
+ "accounts": {
+  "health": "cbp-smoke-health",
+  "paper": "cbp-ga-paper",
+  "stop": "cbp-smoke-stop"
+ },
+ "artifacts": {
+  "manifest": {
+   "file": "drill_unit_manifest_sm261129d01.json",
+   "sha256": "4a729e0cf581febb542b393e9a88a62f545fc855b4c3ef614ef2eee35dbaca4d"
+  },
+  "rule": {
+   "file": "49-cbp-smoke-sm261129d01-stop.rules",
+   "sha256": "8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a"
+  }
+ },
+ "journal": {
+  "ledger": "/root/cbp-drill-sm261129d01-recovery-r1-ledger.tsv",
+  "receipt": "/root/cbp-drill-sm261129d01-recovery-r1-receipt.log"
+ },
+ "kind": "drill",
+ "release": "sm261129d01",
+ "schema": "cryptkeep_smoke_run_record_v1",
+ "smoke_root": "/srv/cryptkeep-smoke",
+ "times": {
+  "anchor": 1795953600,
+  "arm_from": 1796038380,
+  "arm_until": 1796039280,
+  "cutoff": 1796039880,
+  "prearm_check_from": 1796037900,
+  "staging_cutoff": 1796036400
+ }
+}

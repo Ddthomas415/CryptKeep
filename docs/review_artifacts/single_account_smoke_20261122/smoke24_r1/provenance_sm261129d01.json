@@ -1,0 +1,8 @@
+{
+ "base_commit": "109177b0d4f223bcf0fb91dd045df376b135a5c9",
+ "patches": {
+  "smoke.patch": "f4ef67d57637e180662a60a04666c3bb904ea174b66f3f332784f3b6bfb68023",
+  "cutoff.patch": "2b871457e7cb2b7a86ce52edc03d694ee239627e37efcfda81c710706e3d2f2f"
+ },
+ "identity_delta": "same one-line cutoff User change as supervised_cutoff_candidate.json 418efdbeec70facd1897f8a41d1a24e9235126336338b87e10c51fc105bced67"
+}

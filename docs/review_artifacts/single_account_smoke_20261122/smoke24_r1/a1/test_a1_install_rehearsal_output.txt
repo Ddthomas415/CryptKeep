@@ -1,0 +1,34 @@
+# 2026-11-30T12:32:30Z root in a disposable container without systemd (NO_SYSTEMD=1); Stage 1 identities scaffolded with real groupadd/useradd and R3 ledger receipts; scaffolding removed afterwards
+ok   install refuses a health account that differs from its Stage 1 receipt, writing nothing
+   | 2026-11-30T12:32:32Z preflight OK
+   | installed 4 A1 units
+   | 2026-11-30T12:32:32Z NO_SYSTEMD=1: files installed; reload and permission checks skipped
+ok   health account (from Stage 1) unchanged, locked, only in its own group and the reader group
+ok   tree modes and owners
+ok   checker, record module and pinned record installed root 0644 with matching hashes
+ok   A1 emergency_stop.sh not installed (item E r2 is the emergency stop)
+ok   four units installed root 0644; health service runs the pinned record
+ok   installed checker accepts its installed record
+ok   search-only modes on the three state dirs
+ok   ledger root 0600 with every write
+ok   a second install refuses (ledger exists)
+ok   install with a mismatched record hash refuses
+   | removed /etc/systemd/system/cbp-health-sm261129d01-critical-stop.service
+   | removed /etc/systemd/system/cbp-health-sm261129d01-critical-stop.path
+   | removed /etc/systemd/system/cbp-health-sm261129d01.timer
+   | removed /etc/systemd/system/cbp-health-sm261129d01.service
+   | restored mode 700 on /srv/cryptkeep-smoke/state/sm261129d01/support/publisher/runtime/snapshots
+   | restored mode 700 on /srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime/flags
+   | restored mode 1770 on /srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc/runtime
+   | removed /srv/cryptkeep-smoke/smoke-health/sm261129d01/bin/run_record.json
+   | removed /srv/cryptkeep-smoke/smoke-health/sm261129d01/bin/run_record.py
+   | removed /srv/cryptkeep-smoke/smoke-health/sm261129d01/bin/smoke_health.py
+   | removed dir /srv/cryptkeep-smoke/smoke-health/sm261129d01/stop-done
+   | removed dir /srv/cryptkeep-smoke/smoke-health/sm261129d01/stop-request
+   | removed dir /srv/cryptkeep-smoke/smoke-health/sm261129d01/log
+   | removed dir /srv/cryptkeep-smoke/smoke-health/sm261129d01/bin
+   | removed dir /srv/cryptkeep-smoke/smoke-health/sm261129d01
+   | removed dir /srv/cryptkeep-smoke/smoke-health
+   | health rollback done
+ok   rollback restores files, dirs and modes exactly and keeps the Stage 1 identities (only the rolled-back ledger remains)
+12/12 passed

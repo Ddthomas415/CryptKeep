@@ -1,0 +1,331 @@
+{
+  "schema": "tracker-decision-timeliness-v2",
+  "baseline_A": "2026-10-19T00:00:00+00:00",
+  "checked_at": "2026-11-15T13:50:37.946594+00:00",
+  "state_dir": "/Users/baitus/Downloads/crypto-bot-pro/docs/research/paper_btc_eth_trend_v2_20261012/state",
+  "files": {
+    "decisions.jsonl": {
+      "sha256": "13f8d6c97a45ebcc8f9abab17b041ab583f86d0bc1e8af986d8e5692f4f03d31",
+      "bytes": 1824,
+      "mtime_utc": "2026-10-26T00:52:27.374023+00:00"
+    },
+    "marks.jsonl": {
+      "sha256": "02367a5aba4f0b3c682f92dc8bc5189e29b645bfe063f9cec6927b3e56489880",
+      "bytes": 6423,
+      "mtime_utc": "2026-10-26T00:52:27.375273+00:00"
+    },
+    "executions.jsonl": {
+      "sha256": "e2e2d6741c13eb9cbdcd03b928f8500d091fafc8d9abdf9b7bad1a9f638303dd",
+      "bytes": 1799,
+      "mtime_utc": "2026-10-26T00:52:27.374554+00:00"
+    },
+    "state.json": {
+      "sha256": "3d413787533a899684240d463b11e9d286ee2cfd15d5b2233d34c6d90b5b48d6",
+      "bytes": 1831,
+      "mtime_utc": "2026-10-26T00:52:27.376068+00:00"
+    }
+  },
+  "capture": "shared_tracker_lock",
+  "counts": {
+    "ON_TIME": 1,
+    "RECONSTRUCTED": 0,
+    "MISSING": 3,
+    "PENDING": 0,
+    "FUTURE": 22
+  },
+  "first_window_data_quality": "INVALID",
+  "weeks": [
+    {
+      "n": 1,
+      "decision_day": "2026-10-18",
+      "execution_boundary": "2026-10-19T00:00:00+00:00",
+      "deadline_48h": "2026-10-21T00:00:00+00:00",
+      "status": "MISSING",
+      "worst_lag_hours": 168.8738888888889,
+      "missing_accounts": [],
+      "recorded_utc": {
+        "rule": "2026-10-26T00:52:26+00:00",
+        "rule_band10": "2026-10-26T00:52:26+00:00",
+        "mix_25_25_50": "2026-10-26T00:52:26+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "decision_day": "2026-10-25",
+      "execution_boundary": "2026-10-26T00:00:00+00:00",
+      "deadline_48h": "2026-10-28T00:00:00+00:00",
+      "status": "ON_TIME",
+      "worst_lag_hours": 0.8738888888888889,
+      "missing_accounts": [],
+      "recorded_utc": {
+        "rule": "2026-10-26T00:52:26+00:00",
+        "rule_band10": "2026-10-26T00:52:26+00:00",
+        "mix_25_25_50": "2026-10-26T00:52:26+00:00"
+      }
+    },
+    {
+      "n": 3,
+      "decision_day": "2026-11-01",
+      "execution_boundary": "2026-11-02T00:00:00+00:00",
+      "deadline_48h": "2026-11-04T00:00:00+00:00",
+      "status": "MISSING",
+      "worst_lag_hours": null,
+      "missing_accounts": [
+        "rule",
+        "rule_band10",
+        "mix_25_25_50"
+      ],
+      "recorded_utc": {
+        "rule": null,
+        "rule_band10": null,
+        "mix_25_25_50": null
+      }
+    },
+    {
+      "n": 4,
+      "decision_day": "2026-11-08",
+      "execution_boundary": "2026-11-09T00:00:00+00:00",
+      "deadline_48h": "2026-11-11T00:00:00+00:00",
+      "status": "MISSING",
+      "worst_lag_hours": null,
+      "missing_accounts": [
+        "rule",
+        "rule_band10",
+        "mix_25_25_50"
+      ],
+      "recorded_utc": {
+        "rule": null,
+        "rule_band10": null,
+        "mix_25_25_50": null
+      }
+    },
+    {
+      "n": 5,
+      "decision_day": "2026-11-15",
+      "execution_boundary": "2026-11-16T00:00:00+00:00",
+      "deadline_48h": "2026-11-18T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 6,
+      "decision_day": "2026-11-22",
+      "execution_boundary": "2026-11-23T00:00:00+00:00",
+      "deadline_48h": "2026-11-25T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 7,
+      "decision_day": "2026-11-29",
+      "execution_boundary": "2026-11-30T00:00:00+00:00",
+      "deadline_48h": "2026-12-02T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 8,
+      "decision_day": "2026-12-06",
+      "execution_boundary": "2026-12-07T00:00:00+00:00",
+      "deadline_48h": "2026-12-09T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 9,
+      "decision_day": "2026-12-13",
+      "execution_boundary": "2026-12-14T00:00:00+00:00",
+      "deadline_48h": "2026-12-16T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 10,
+      "decision_day": "2026-12-20",
+      "execution_boundary": "2026-12-21T00:00:00+00:00",
+      "deadline_48h": "2026-12-23T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 11,
+      "decision_day": "2026-12-27",
+      "execution_boundary": "2026-12-28T00:00:00+00:00",
+      "deadline_48h": "2026-12-30T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 12,
+      "decision_day": "2027-01-03",
+      "execution_boundary": "2027-01-04T00:00:00+00:00",
+      "deadline_48h": "2027-01-06T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 13,
+      "decision_day": "2027-01-10",
+      "execution_boundary": "2027-01-11T00:00:00+00:00",
+      "deadline_48h": "2027-01-13T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 14,
+      "decision_day": "2027-01-17",
+      "execution_boundary": "2027-01-18T00:00:00+00:00",
+      "deadline_48h": "2027-01-20T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 15,
+      "decision_day": "2027-01-24",
+      "execution_boundary": "2027-01-25T00:00:00+00:00",
+      "deadline_48h": "2027-01-27T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 16,
+      "decision_day": "2027-01-31",
+      "execution_boundary": "2027-02-01T00:00:00+00:00",
+      "deadline_48h": "2027-02-03T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 17,
+      "decision_day": "2027-02-07",
+      "execution_boundary": "2027-02-08T00:00:00+00:00",
+      "deadline_48h": "2027-02-10T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 18,
+      "decision_day": "2027-02-14",
+      "execution_boundary": "2027-02-15T00:00:00+00:00",
+      "deadline_48h": "2027-02-17T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 19,
+      "decision_day": "2027-02-21",
+      "execution_boundary": "2027-02-22T00:00:00+00:00",
+      "deadline_48h": "2027-02-24T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 20,
+      "decision_day": "2027-02-28",
+      "execution_boundary": "2027-03-01T00:00:00+00:00",
+      "deadline_48h": "2027-03-03T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 21,
+      "decision_day": "2027-03-07",
+      "execution_boundary": "2027-03-08T00:00:00+00:00",
+      "deadline_48h": "2027-03-10T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 22,
+      "decision_day": "2027-03-14",
+      "execution_boundary": "2027-03-15T00:00:00+00:00",
+      "deadline_48h": "2027-03-17T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 23,
+      "decision_day": "2027-03-21",
+      "execution_boundary": "2027-03-22T00:00:00+00:00",
+      "deadline_48h": "2027-03-24T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 24,
+      "decision_day": "2027-03-28",
+      "execution_boundary": "2027-03-29T00:00:00+00:00",
+      "deadline_48h": "2027-03-31T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 25,
+      "decision_day": "2027-04-04",
+      "execution_boundary": "2027-04-05T00:00:00+00:00",
+      "deadline_48h": "2027-04-07T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    },
+    {
+      "n": 26,
+      "decision_day": "2027-04-11",
+      "execution_boundary": "2027-04-12T00:00:00+00:00",
+      "deadline_48h": "2027-04-14T00:00:00+00:00",
+      "status": "FUTURE",
+      "worst_lag_hours": null,
+      "missing_accounts": null,
+      "recorded_utc": null
+    }
+  ],
+  "source_identities": {
+    "docs/research/paper_btc_eth_trend_v2_20261012/tracker.py": "572118ad9e829e3df7f508814ee79697d273e3b988e571a33eef87ed9761e0e2",
+    "scripts/research/corrected_research_math.py": "d07ae7171e2293cbe60d15ae9bc0973d3ef8bd31b9c7b99105f928c029e29047",
+    "docs/research/btc_eth_forward_experiment_20261112/CRITERIA_DRAFT_V3_3.md": "8414bbcf00883f74e1cfa49c4c3161e4a742e19282b28235dc48a4a2ac1aaad6"
+  },
+  "scope": "section6_decision_timeliness_only",
+  "overall_study_validity": null,
+  "note": "Not baseline/marks/execution qualification, Q1/Q2 pass, actual scheduler or profitability proof."
+}

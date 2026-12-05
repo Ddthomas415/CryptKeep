@@ -1,0 +1,5 @@
+# T3 R1: delta-only re-review request for Claude
+
+Correction to the original packet (2026-11-22 UTC): malformed batch-row isolation did not establish isolation when a missing market's fallback raised. Claude found this on the original patch; that patch was returned, not accepted. Apply r1.patch after ../t3.patch on its specified base. Applying both reproduced the current isolated worktree's affected files byte-for-byte.
+
+After a failed single request the client is discarded and no further fallback is issued this poll, but remaining in-memory batch rows are processed with their original timestamps and unchanged reader checks. New tests cover RequestTimeout and BadSymbol with two remaining quotes and with a further missing row: 4 failed on original, all pass on the correction. Focused publisher, runtime and reader selection: 76 passed. No repeated logging benchmark, full-suite claim or real exchange contact. Recheck only this change and Claude's existing R1 probe. No merge or deployment.

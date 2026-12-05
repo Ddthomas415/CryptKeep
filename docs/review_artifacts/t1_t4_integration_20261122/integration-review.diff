@@ -1,0 +1,251 @@
+diff --git a/services/alerts/group_a_summary_delivery.py b/services/alerts/group_a_summary_delivery.py
+index 0848d0b70..412af69c8 100644
+--- a/services/alerts/group_a_summary_delivery.py
++++ b/services/alerts/group_a_summary_delivery.py
+@@ -1,6 +1,8 @@
+ """Image-backed summary delivery; never discard pending evidence to make room."""
+ 
+ import sqlite3
++import re
++from services.alerts import group_a_stop_inbox as inbox
+ 
+ from services.alerts import group_a_cursor_image as image
+ from services.alerts import group_a_delivery as legacy
+@@ -36,8 +38,8 @@ def _source_health(release, coverage):
+ 
+ def _pending(connection, allowed, observed_ms):
+     rows = connection.execute("""SELECT scope, code, active, pending, first_seen_ms, last_attempt_ms
+-        FROM delivery_finding ORDER BY scope, code LIMIT 94""").fetchall()
+-    if len(rows) > 93:
++        FROM delivery_finding ORDER BY scope, code LIMIT ?""", (len(allowed) + 1,)).fetchall()
++    if len(rows) > len(allowed):
+         raise ValueError("invalid_group_a_pending_snapshot")
+     pending = []
+     for scope, code, active, needed, first, last in rows:
+@@ -67,7 +69,8 @@ def _acknowledge(connection, findings):
+     connection.commit()
+ 
+ 
+-def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=send_summary):
++def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=send_summary,
++                    stop_token=None, inbox_unavailable=False):
+     encode_control(request)
+     release = request["release"]
+     if (type(observation) is not WatchCycleResult or type(observation.queue_events) is not QueueEventEvidence):
+@@ -82,6 +85,12 @@ def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=s
+     allowed.update((policy.target, rule[1]) for rule in _HOST_RULES)
+     active = legacy._findings(observation.report.alerts, allowed)
+     unknown = legacy._findings(observation.report.missing, allowed)
++    unavailable_key = (policy.target, "stop_inbox_unavailable")
++    allowed.add(unavailable_key)
++    if inbox_unavailable:
++        active.add(unavailable_key)
++    if stop_token is not None and not re.fullmatch("[0-9a-f]{32}", stop_token):
++        raise ValueError("invalid_stop_token")
+     if active & unknown:
+         raise ValueError("contradictory_group_a_summary_report")
+     # Validate a bounded producer batch even when it cannot fit the durable
+@@ -92,17 +101,25 @@ def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=s
+     # Validate the clock/roster before attempting either the cursor or network.
+     summary_body(release, stamp, (), health, 0)
+ 
++    stop_pending = False
++
+     def transmit(pending, current, fatal=False, acknowledge=None):
+         eligible = current.present & ~request["suppressed"]
+         outcome, ack = "idle", 0
+-        if pending or eligible:
+-            summary_body(release, stamp, pending, current, eligible)
+-            accepted = send(release, stamp, pending, current, eligible, cfg=cfg, deadline=deadline)
++        outgoing = pending
++        send_stop = stop_pending and acknowledge is not None and not fatal
++        if send_stop:
++            outgoing += ((policy.target, "stop_failed", stamp),)
++        if outgoing or eligible:
++            summary_body(release, stamp, outgoing, current, eligible)
++            accepted = send(release, stamp, outgoing, current, eligible, cfg=cfg, deadline=deadline)
+             outcome = "unconfirmed"
+             if accepted is True:
+                 try:
+                     if acknowledge is not None and pending:
+                         acknowledge(pending)
++                    if send_stop:
++                        inbox.acknowledge(directory_fd, stop_token)
+                     if not pending or acknowledge is not None:
+                         outcome, ack = "slack_accepted", eligible
+                 except (OSError, ValueError, sqlite3.Error):
+@@ -128,6 +145,11 @@ def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=s
+                 health = health.with_state(bit_for(release, "cursor_unavailable"), "present")
+                 return transmit((), health, fatal=True)
+             health = health.with_state(bit_for(release, "cursor_unavailable"), "known_clear")
++            if stop_token is not None:
++                try:
++                    stop_pending = inbox.acknowledged(directory_fd) != stop_token
++                except (OSError, ValueError):
++                    active.add(unavailable_key)
+             fatal = False
+             try:
+                 legacy._stage(connection, release, stamp, active, unknown, events)
+diff --git a/services/alerts/group_a_summary_protocol.py b/services/alerts/group_a_summary_protocol.py
+index fd6940463..3d8d6d3f2 100644
+--- a/services/alerts/group_a_summary_protocol.py
++++ b/services/alerts/group_a_summary_protocol.py
+@@ -173,7 +173,7 @@ class Suppression:
+ 
+ def summary_body(release, observed_ms, findings, health, health_mask):
+     policy = _policy(release)
+-    if (not _epoch(observed_ms) or type(findings) is not tuple or len(findings) > 93
++    if (not _epoch(observed_ms) or type(findings) is not tuple
+             or type(health) is not Health or not _mask(health_mask)):
+         raise ValueError("invalid_group_a_summary")
+     health.validate()
+@@ -182,6 +182,9 @@ def summary_body(release, observed_ms, findings, health, health_mask):
+     names = _account_names(policy)
+     allowed = {(name, rule[1]) for name in names for rule in _ACCOUNT_RULES}
+     allowed.update((policy.target, rule[1]) for rule in _HOST_RULES)
++    allowed.update((policy.target, code) for code in ("stop_failed", "stop_inbox_unavailable"))
++    if len(findings) > len(allowed):
++        raise ValueError("invalid_group_a_summary")
+     seen, rows = set(), []
+     for row in findings:
+         if type(row) is not tuple or len(row) != 3:
+diff --git a/services/control/group_a_systemd_policy.py b/services/control/group_a_systemd_policy.py
+index d333c9010..8ca0f65f0 100644
+--- a/services/control/group_a_systemd_policy.py
++++ b/services/control/group_a_systemd_policy.py
+@@ -1,13 +1,19 @@
+ """Render offline R2 lifecycle policy; never install or operate units."""
+ 
+ from dataclasses import dataclass
++import hashlib
+ import re
+ 
+ 
+ _STRATEGIES = ("breakout-default", "ema-cross-default", "mean-reversion-default")
+ _ASSETS = ("btc", "eth", "sol")
+ _ACCOUNT_COMPONENTS = ("strategy", "paper")
+-_SUPPORT_COMPONENTS = ("publisher", "watcher", "backup")
++_SUPPORT_COMPONENTS = ("publisher", "watcher", "backup", "rules-refresh")
++
++
++def refresh_reader_group(release):
++    """Release-specific status-only group; provisioning is not a renderer action."""
++    return "cbp-rs-" + hashlib.sha256(release.encode("ascii")).hexdigest()[:20]
+ 
+ 
+ @dataclass(frozen=True)
+@@ -40,21 +46,21 @@ def render_group_a_policy(release: str) -> GroupAPolicy:
+     ) + tuple(f"{prefix}-{component}.service" for component in _SUPPORT_COMPONENTS)
+ 
+     failure_template = f"{prefix}-failed@.service"
++    refresh = f"{prefix}-rules-refresh.service"
++    timer = f"{prefix}-rules-refresh.timer"
+     failure_services = tuple(
+         f"{prefix}-failed@{unit.removesuffix('.service')}.service" for unit in services
+     )
+     target_text = (
+         "[Unit]\n"
+         "Description=CryptKeep Group A paper simulation\n"
+-        f"Wants={' '.join(services)}\n"
+-        "JobTimeoutSec=50s\n"
+-        "\n[Install]\n"
+-        "WantedBy=multi-user.target\n"
++        f"Wants={' '.join(u for u in services if u != refresh)} {timer}\n"
++        "JobTimeoutSec=40s\n"
+     )
+     stop_policy = (
+         "[Unit]\n"
+         f"PartOf={target}\n"
+-        "JobTimeoutSec=50s\n"
++        "JobTimeoutSec=40s\n"
+     )
+     restart_policy = (
+         "StartLimitIntervalSec=300s\n"
+@@ -78,16 +84,22 @@ def render_group_a_policy(release: str) -> GroupAPolicy:
+     )
+     files = (
+         (target, target_text),
++        (timer, f"[Unit]\nPartOf={target}\n[Timer]\nOnBootSec=2min\nOnUnitActiveSec=2h\n"
++                f"RandomizedDelaySec=5min\nPersistent=true\nUnit={refresh}\n"),
+         (f"{failure_template}.d/50-group-a-lifecycle.conf", hook_policy),
+     ) + tuple(
+         (f"{unit}.d/50-group-a-lifecycle.conf",
+-         stop_policy + f"OnFailure={failure}\nOnFailureJobMode=fail\n" + restart_policy)
++         stop_policy + f"OnFailure={failure}\nOnFailureJobMode=fail\n" +
++         (f"Requisite={target}\nAfter={target}\n[Service]\nTimeoutStartSec=90s\nTimeoutStopSec=20s\n"
++          if unit == refresh else restart_policy)
++         + ("LogRateLimitIntervalSec=30s\nLogRateLimitBurst=50\n"
++            if unit in (f"{prefix}-publisher.service", f"{prefix}-watcher.service") else ""))
+         for unit, failure in zip(services, failure_services, strict=True)
+     )
+     return GroupAPolicy(
+         target=target,
+         services=services,
+         failure_services=failure_services,
+-        stop_argv=("systemctl", "--system", "stop", "--", target, *services, *failure_services),
++        stop_argv=("systemctl", "--system", "stop", "--", target, timer, *services, *failure_services),
+         files=files,
+     )
+diff --git a/tests/test_group_a_systemd_policy.py b/tests/test_group_a_systemd_policy.py
+index 7284bb836..0e2492551 100644
+--- a/tests/test_group_a_systemd_policy.py
++++ b/tests/test_group_a_systemd_policy.py
+@@ -24,17 +24,19 @@ def test_frozen_membership_is_reused_for_boot_and_stop():
+     } | {f"cbp-group-a-frozen42-{role}.service" for role in ("publisher", "watcher", "backup")}
+     target = _parse(dict(policy.files)[policy.target])
+     assert policy.target == "cbp-group-a-frozen42.target"
+-    assert set(target["Unit"]["Wants"].split()) == expected
++    timer = "cbp-group-a-frozen42-rules-refresh.timer"
++    assert set(target["Unit"]["Wants"].split()) == expected | {timer}
++    expected.add(timer.replace(".timer",".service"))
+     assert set(target["Unit"]) == {"description", "wants", "jobtimeoutsec"}
+-    assert target["Unit"]["JobTimeoutSec"] == "50s"
+-    assert target["Install"]["WantedBy"] == "multi-user.target"
+-    assert len(policy.services) == len(expected) == 21
++    assert target["Unit"]["JobTimeoutSec"] == "40s"
++    assert "Install" not in target
++    assert len(policy.services) == len(expected) == 22
+     assert set(policy.services) == expected
+     assert policy.stop_argv == (
+         "systemctl", "--system", "stop", "--", policy.target,
+-        *policy.services, *policy.failure_services,
++        timer, *policy.services, *policy.failure_services,
+     )
+-    assert len(set(policy.stop_argv[4:])) == 43
++    assert len(set(policy.stop_argv[4:])) == 46
+     assert render_group_a_policy("frozen42") == policy
+ 
+ 
+@@ -45,22 +47,29 @@ def test_every_member_has_bounded_restart_stop_and_its_own_failure_route():
+     for unit, hook in zip(policy.services, policy.failure_services, strict=True):
+         assert hook == f"cbp-group-a-frozen42-failed@{unit[:-8]}.service"
+         drop_in = _parse(files[f"{unit}.d/50-group-a-lifecycle.conf"])
++        if unit.endswith("-rules-refresh.service"):
++            assert drop_in["Unit"]["PartOf"] == drop_in["Unit"]["Requisite"] == policy.target
++            assert drop_in["Unit"]["OnFailure"] == hook
++            assert dict(drop_in["Service"]) == {"timeoutstartsec":"90s","timeoutstopsec":"20s"}
++            continue
+         assert dict(drop_in["Unit"]) == {
+-            "partof": policy.target, "jobtimeoutsec": "50s", "onfailure": hook,
++            "partof": policy.target, "jobtimeoutsec": "40s", "onfailure": hook,
+             "onfailurejobmode": "fail",
+             "startlimitintervalsec": "300s", "startlimitburst": "4",
+         }
+         assert dict(drop_in["Service"]) == {
++            **({"logratelimitintervalsec": "30s", "logratelimitburst": "50"}
++               if unit.endswith(("-publisher.service", "-watcher.service")) else {}),
+             **stop, "restart": "on-failure", "restartmode": "direct", "restartsec": "2s",
+             "restartsteps": "3", "restartmaxdelaysec": "12s",
+         }
+     failure = _parse(files["cbp-group-a-frozen42-failed@.service.d/50-group-a-lifecycle.conf"])
+     assert dict(failure["Unit"]) == {
+-        "partof": policy.target, "jobtimeoutsec": "50s",
++        "partof": policy.target, "jobtimeoutsec": "40s",
+         "requisite": policy.target, "after": policy.target,
+     }
+     assert dict(failure["Service"]) == stop
+-    assert len(files) == len(policy.files) == 23
++    assert len(files) == len(policy.files) == 25
+ 
+ 
+ def test_other_release_and_legacy_units_are_not_in_stop_scope():

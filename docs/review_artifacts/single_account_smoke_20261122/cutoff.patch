@@ -1,0 +1,90 @@
+diff --git a/services/control/group_a_smoke_cutoff.py b/services/control/group_a_smoke_cutoff.py
+new file mode 100644
+index 000000000..c0b5677e1
+--- /dev/null
++++ b/services/control/group_a_smoke_cutoff.py
+@@ -0,0 +1,33 @@
++"""Render a release-specific smoke cutoff. No unit installation or manager calls."""
++from datetime import datetime, timedelta, timezone
++
++from services.control.group_a_smoke_units import render_smoke
++
++
++def render_cutoff(release, *, service_user, anchor):
++    """Overlay for a fresh release. Anchor is the frozen earliest permitted start."""
++    if (not isinstance(anchor, datetime) or anchor.tzinfo is not timezone.utc
++            or anchor.microsecond or not 1970 <= anchor.year <= 9998):
++        raise ValueError("require_whole_second_utc_anchor")
++    roster = sorted(render_smoke(release, service_user=service_user))
++    timer = f"cbp-smoke-{release}-cutoff.timer"
++    action = f"cbp-smoke-{release}-cutoff.service"
++    # Start the stop two minutes before the outer limit; do not move the deadline
++    # if the target starts late or a timer is reloaded.
++    fire = anchor + timedelta(hours=24, minutes=-2)
++    files = {u + ".d/80-cutoff.conf": f"[Unit]\nRequisite={timer}\nAfter={timer}\n"
++             for u in roster}
++    files[timer] = ("[Unit]\nDescription=Frozen single-account paper cutoff\n"
++                    f"[Timer]\nOnCalendar={fire:%Y-%m-%d %H:%M:%S} UTC\n"
++                    f"AccuracySec=1s\nRandomizedDelaySec=0\nPersistent=true\n"
++                    f"RemainAfterElapse=no\nUnit={action}\n")
++    # No PartOf relationship to a unit being stopped. Let systemd retain and
++    # journal the actual exit status; never reset failures or retry automatically.
++    files[action] = ("[Unit]\nDescription=Stop only this paper smoke release\n"
++                     "RefuseManualStart=yes\n[Service]\nType=oneshot\n"
++                     f"User={service_user}\nNoNewPrivileges=yes\nProtectSystem=strict\n"
++                     "ProtectHome=yes\nPrivateTmp=yes\nCapabilityBoundingSet=\n"
++                     "Restart=no\nTimeoutStartSec=75s\n"
++                     "StandardOutput=journal\nStandardError=journal\n"
++                     "ExecStart=/usr/bin/systemctl --system --no-ask-password stop -- " + " ".join(roster) + "\n")
++    return files
+diff --git a/tests/test_smoke_cutoff.py b/tests/test_smoke_cutoff.py
+new file mode 100644
+index 000000000..c213b21bc
+--- /dev/null
++++ b/tests/test_smoke_cutoff.py
+@@ -0,0 +1,45 @@
++from datetime import datetime, timedelta, timezone
++import shlex
++
++import pytest
++
++
++def render(release="smoke001", anchor=datetime(2026, 12, 31, 23, 59, tzinfo=timezone.utc)):
++    from services.control.group_a_smoke_cutoff import render_cutoff
++    return render_cutoff(release, service_user="cbp-ga-paper", anchor=anchor)
++
++
++def test_stop_scope_and_evidence():
++    from services.control.group_a_smoke_units import render_smoke
++    base = render_smoke("smoke001", service_user="cbp-ga-paper")
++    files = render()
++    timer, action = ("cbp-smoke-smoke001-cutoff." + ext for ext in ("timer", "service"))
++    assert set(files) == {timer, action, *(u + ".d/80-cutoff.conf" for u in base)}
++    cmd, = [line.split("=", 1)[1] for line in files[action].splitlines() if line.startswith("ExecStart=")]
++    assert shlex.split(cmd)[:5] == ["/usr/bin/systemctl", "--system", "--no-ask-password", "stop", "--"]
++    assert sorted(shlex.split(cmd)[5:]) == sorted(base)
++    assert "Restart=no" in files[action] and "reset-failed" not in cmd
++    assert "[Install]" not in "".join(files.values())
++    for u in base:
++        assert files[u + ".d/80-cutoff.conf"] == f"[Unit]\nRequisite={timer}\nAfter={timer}\n"
++
++
++def test_deadline_is_absolute_and_not_extended_by_rearming():
++    timer = render()["cbp-smoke-smoke001-cutoff.timer"]
++    assert "OnCalendar=2027-01-01 23:57:00 UTC\n" in timer
++    assert "AccuracySec=1s" in timer and "RandomizedDelaySec=0" in timer
++    assert "OnActiveSec" not in timer and "OnBootSec" not in timer
++    assert "Unit=cbp-smoke-smoke001-cutoff.service" in timer
++
++
++@pytest.mark.parametrize("anchor", [datetime(2026, 1, 1),
++    datetime(2026, 1, 1, tzinfo=timezone(timedelta(hours=1))),
++    datetime(2026, 1, 1, microsecond=1, tzinfo=timezone.utc)])
++def test_ambiguous_anchor_refused(anchor):
++    with pytest.raises(ValueError):
++        render(anchor=anchor)
++
++
++def test_invalid_release_refused():
++    with pytest.raises(ValueError):
++        render(release="../another")

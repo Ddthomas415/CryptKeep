@@ -1,0 +1,24 @@
+# 2026-11-30T01:38:08Z python 3.12.3; the same test against the ORIGINAL A1 smoke_health.py (f1e2b9d7...), showing the defects before the change
+FAIL item1: healthy running release, target without Result -> no conditions  [['unit_failed.cbp-smoke-sm261129d01.target']]
+ok   item1: a failed service is still critical
+ok   item1: target not loaded is still critical
+ok   item1: target inactive while running is still critical
+ok   item1: a service missing Result is still judged (critical_stop_failed)
+ok   item2: ordinary disk, critical -> one stop request
+ok   item2: ordinary disk, evidence written (RUN.jsonl, state.json)
+ok   item2: ordinary disk, critical alert sent
+FAIL item2: corrupt state.json -> request still made  [rc=raised JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 26 (char 25) reqs=[]]
+FAIL item2: corrupt state.json -> reported as state_unreadable
+FAIL item2: free space unknown -> request made and disk_critical alerted in the same run  [rc=0 sends=[] reqs=[PosixPath('/tmp/tmp53qdg47j/nodisk_fs/stop-request/REQUEST-1796036880')]]
+ok   item2: tmpfs is really full (data write -> ENOSPC)
+FAIL item2: full disk -> exactly one REQUEST-* entry, no leftover temporary file  [rc=raised OSError: [Errno 28] No space left on device reqs=['.tmp-1796036280']]
+ok   item2: full disk -> request is a zero-byte entry
+FAIL item2: full disk -> evidence failure reported (ENOSPC), not raised  [rc=raised OSError: [Errno 28] No space left on device summary={}]
+FAIL item2: full disk -> nonzero exit so the journal shows the failed check  [raised OSError: [Errno 28] No space left on device]
+FAIL item2: full disk -> critical alert and evidence warning both sent
+ok   item2: full disk -> previous state file not corrupted
+ok   item2: no inode -> no request could be created
+FAIL item2: no inode -> failure is critical and alerted as manual stop needed
+FAIL item2: no inode -> request error recorded in output
+ok   alert payloads accepted by the reviewed sender's validator
+12/22 passed

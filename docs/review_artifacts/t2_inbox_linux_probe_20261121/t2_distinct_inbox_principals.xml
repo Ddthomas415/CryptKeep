@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.308" timestamp="2026-11-21T10:13:48.913617+00:00" hostname="vm"><testcase classname="tests.test_t2_stop_linux_and_roster" name="test_distinct_inbox_principals" time="0.094" /></testsuite></testsuites>

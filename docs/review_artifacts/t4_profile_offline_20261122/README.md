@@ -1,0 +1,11 @@
+# T4 independent source review request
+
+Base a167d88c65c4c56e018afbf462a68771d940b815; patch dcbc36c2cba3fd868360341b110c9b110bf9f6eef6509c4a14439069f485a53e. Review the T4 card against the exact patch. No host, accounts, provisioning, merges or trading. T3 source acceptance is separate.
+
+Task disposition: the two paper entrypoints use a required, strict profile loader before opening the ledger or taking the runner lock. Engine failure after acquiring the runner lock releases it. Missing-file handling is explicit because strict=True alone previously allowed absence. Legacy callers do not opt into the new requirement. Kernel lookup exceptions deny startup with an exception-type-only reason rather than treating the stage machine as advisory. Existing explicit skip option unchanged. No new provisioning or validation of individual paper profile fields; a valid mapping can intentionally use existing defaults.
+
+Self-check matrix: missing, corrupt, list and empty YAML through both engine and runner: 8 fail-before/pass-after, asserting no DB open or runner state initialization. Stage exception: 1 fail-before/pass-after. Valid configured USD/cash: positive control passed both times. Two accounting fixture helpers now provide a real empty paper mapping inside the temporary test directory; their accounting assertions remain unchanged.
+
+Registered regression selection (grep from Stream B regression map), plus ten new cases and the unchanged T4 independent draft: 872 passed, 3 failed. Two are the same test identities as the archived base result in base_counts_a167d88c6/t4.xml. The independent draft imports ConfigLoadError before reloading its defining module; the new class raised correctly does not match the pre-reload class. Temporary diagnostic preserves both identities, checks they differ and catches the reloaded class; that probe plus the ten new cases passed 11/11. The original draft was not edited. Please independently verify this distinction, real temporary DB state and positive startup/lock behavior; add your source-only disposition separately. Not a green full suite or a boot test.
+
+What do I know that could change the owner's decision that I have not yet said? This rejects absent or unreadable profiles; it does not reject a syntactically valid mapping merely because the operator intended different cash, currency or risk settings.

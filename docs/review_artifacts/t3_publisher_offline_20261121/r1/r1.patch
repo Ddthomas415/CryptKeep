@@ -1,0 +1,59 @@
+--- a/services/market_data/system_status_publisher.py
++++ b/services/market_data/system_status_publisher.py
+@@ -221,13 +221,18 @@
+                         raise ValueError("invalid_ticker_batch")
+             venue_ok = False
+             venue_error = ""
++            # After a failed fallback, consume already-received rows without more I/O.
++            # The discarded client will be rebuilt on the next poll.
++            allow_fallback = True
+             for symbol, s in zip(symbols, mapped):
+                 try:
+                     if batch is not None and s in batch:
+                         t, fetch_ts_ms = batch[s], started
+-                    else:
++                    elif allow_fallback:
+                         fetch_ts_ms = int(time.time() * 1000)
+                         t = ex.fetch_ticker(s)
++                    else:
++                        continue
+                     if not isinstance(t, dict):
+                         venue_error = "invalid_ticker"
+                         continue
+@@ -267,7 +272,7 @@
+                 except Exception as e:
+                     venue_error = type(e).__name__
+                     _discard(clients, v)
+-                    break
++                    allow_fallback = False
+             if not venue_ok:
+                 status["venues"][v] = {"ok": False, "error": venue_error or "no_symbol_tickers"}
+         except Exception as e:
+--- a/tests/test_t3_publisher_failures.py
++++ b/tests/test_t3_publisher_failures.py
+@@ -111,3 +111,25 @@
+     monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+     result = publisher.fetch_status()
+     assert [r["symbol"] for r in result["ticks"]] == list(quotes.MARKETS[1:])
++
++
++@pytest.mark.parametrize("error", ["RequestTimeout", "BadSymbol"])
++@pytest.mark.parametrize("available", [("ETH/USD", "SOL/USD"), ("SOL/USD",)])
++def test_failed_single_preserves_received_batch(markets, monkeypatch, error, available):
++    from ccxt.base import errors
++    requested, closed = [], []
++    class Exchange:
++        def fetch_tickers(self, symbols):
++            return {s: {"symbol": s, "bid": 2., "ask": 2.01} for s in available}
++        def fetch_ticker(self, symbol):
++            requested.append(symbol)
++            raise getattr(errors, error)()
++        def close(self):
++            closed.append(True)
++    monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
++    with publisher.publisher_session():
++        result = publisher.fetch_status()
++        assert closed == [True]
++    assert requested == ["BTC/USD"]
++    output = quotes.project_snapshot(result, now=publisher.time.time())
++    assert [row["symbol"] for row in output["ticks"]] == list(available)

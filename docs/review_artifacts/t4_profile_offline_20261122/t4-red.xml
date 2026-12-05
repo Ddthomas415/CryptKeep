@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="10" time="0.401" timestamp="2026-11-21T20:27:01.383375-05:00" hostname="MacBookPro"><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[engine-None]" time="0.005"><failure message="Failed: database opened">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102afa030&gt;
+payload = None, entry = 'engine'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_engine.py:113: in __init__
+    self.db = PaperTradingSQLite()
+              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: database opened
+
+tests/test_t4_required_profile.py:14: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[engine-paper_trading: []" time="0.001"><failure message="Failed: database opened">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102af83e0&gt;
+payload = 'paper_trading: [', entry = 'engine'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_engine.py:113: in __init__
+    self.db = PaperTradingSQLite()
+              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: database opened
+
+tests/test_t4_required_profile.py:14: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[engine-[one, two]]" time="0.001"><failure message="Failed: database opened">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102afcc20&gt;
+payload = '[one, two]', entry = 'engine'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_engine.py:113: in __init__
+    self.db = PaperTradingSQLite()
+              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: database opened
+
+tests/test_t4_required_profile.py:14: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[engine-]" time="0.001"><failure message="Failed: database opened">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102affd10&gt;
+payload = '', entry = 'engine'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_engine.py:113: in __init__
+    self.db = PaperTradingSQLite()
+              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: database opened
+
+tests/test_t4_required_profile.py:14: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[runner-None]" time="0.001"><failure message="Failed: runner touched state">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102afc410&gt;
+payload = None, entry = 'runner'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_runner.py:347: in run_forever
+    ensure_dirs()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: runner touched state
+
+tests/test_t4_required_profile.py:15: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[runner-paper_trading: []" time="0.001"><failure message="Failed: runner touched state">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st5')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102afdf10&gt;
+payload = 'paper_trading: [', entry = 'runner'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_runner.py:347: in run_forever
+    ensure_dirs()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: runner touched state
+
+tests/test_t4_required_profile.py:15: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[runner-[one, two]]" time="0.001"><failure message="Failed: runner touched state">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st6')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102afedb0&gt;
+payload = '[one, two]', entry = 'runner'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_runner.py:347: in run_forever
+    ensure_dirs()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: runner touched state
+
+tests/test_t4_required_profile.py:15: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_invalid_profile_has_no_startup_side_effects[runner-]" time="0.001"><failure message="Failed: runner touched state">tmp_path = PosixPath('/private/var/folders/5_/yh9bwg0j1cqb4d_mt5j84grc0000gn/T/pytest-of-baitus/pytest-169/test_invalid_profile_has_no_st7')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102b03c80&gt;
+payload = '', entry = 'runner'
+
+    @pytest.mark.parametrize("payload", [None, "paper_trading: [", "[one, two]", ""])
+    @pytest.mark.parametrize("entry", ["engine", "runner"])
+    def test_invalid_profile_has_no_startup_side_effects(tmp_path, monkeypatch, payload, entry):
+        path = tmp_path / "user.yaml"
+        if payload is not None:
+            path.write_text(payload)
+        monkeypatch.setattr(config_editor, "CONFIG_PATH", path)
+        monkeypatch.setattr(paper_engine, "PaperTradingSQLite", lambda: pytest.fail("database opened"))
+        monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+        with pytest.raises(config_editor.ConfigLoadError):
+&gt;           (paper_engine.PaperEngine if entry == "engine" else paper_runner.run_forever)()
+
+tests/test_t4_required_profile.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_runner.py:347: in run_forever
+    ensure_dirs()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;   monkeypatch.setattr(paper_runner, "ensure_dirs", lambda: pytest.fail("runner touched state"))
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: runner touched state
+
+tests/test_t4_required_profile.py:15: Failed</failure></testcase><testcase classname="tests.test_t4_required_profile" name="test_valid_profile_initializes_configured_account" time="0.001" /><testcase classname="tests.test_t4_required_profile" name="test_stage_exception_denies_without_exception_payload" time="0.103"><failure message="AssertionError: assert (True, 'kerne...le:fail_open') == (False, 'kern...iled:OSError')&#10;  &#10;  At index 0 diff: True != False&#10;  Use -v to get more diff">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x102b02960&gt;
+
+    def test_stage_exception_denies_without_exception_payload(monkeypatch):
+        from scripts import run_strategy_runner
+        from services.control import deployment_stage
+        def broken(_):
+            raise OSError("untrusted diagnostic")
+        monkeypatch.setattr(deployment_stage, "get_current_stage", broken)
+&gt;       assert run_strategy_runner._kernel_pre_check("example") == (False, "kernel_check_failed:OSError")
+E       AssertionError: assert (True, 'kerne...le:fail_open') == (False, 'kern...iled:OSError')
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_t4_required_profile.py:39: AssertionError</failure></testcase></testsuite></testsuites>

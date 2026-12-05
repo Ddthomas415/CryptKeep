@@ -1,0 +1,172 @@
+{
+ "results": [
+  {
+   "profile": "breakout-default-btc",
+   "sha256": "a7a7daeefa540a833fcc0259a4bb4d8aa7605390e11d9bd214fb712cc774a382",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "breakout-default-eth",
+   "sha256": "56229c7f525e6cd64392294c5ccdf5b5b175bf766b0f8afd6419184f22dab61a",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "breakout-default-sol",
+   "sha256": "90fd6efb10289a886f53ccb25001ee91125559db77f679728a676e3612931e0d",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "ema-cross-default-btc",
+   "sha256": "e3a9ade4fd6ffb903544e509023091d20b29d35517dbb9597782f4d1512a50da",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "ema-cross-default-eth",
+   "sha256": "d35a0a78f82e1d197c9189b7fda637c5383664e7afefb02b2fdc8c7d3092fe4b",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "ema-cross-default-sol",
+   "sha256": "42ef78bc80cc5b8592930f5189ef22912e02d39b0b8c770c927459600635dcf5",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "mean-reversion-default-btc",
+   "sha256": "0ed9c9afeb55e2a0c2b9538ef596ecf79a98d978b91918c2253f2679768d2fac",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "mean-reversion-default-eth",
+   "sha256": "a7ae8eab54129d6152196dd1b6ce41c1abb7565e7b8e64df3d670cbd9f574cb1",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  },
+  {
+   "profile": "mean-reversion-default-sol",
+   "sha256": "71c28669cfa8191e9bbc0e813c764ff48c21bc93c3e1b73d239223ed55dd616e",
+   "accept_own_symbol": true,
+   "refuse_other_symbol": "symbol_outside_account_scope",
+   "no_db_created": true
+  }
+ ],
+ "differing_keys_vs_breakout_btc": {
+  "breakout-default-btc": [],
+  "breakout-default-eth": [
+   "strategy_runner.symbols"
+  ],
+  "breakout-default-sol": [
+   "strategy_runner.symbols"
+  ],
+  "ema-cross-default-btc": [
+   "paper_trading.strategy_id",
+   "strategy_runner.strategy_id",
+   "strategy_runner.strategy_name",
+   "strategy_runner.strategy_preset"
+  ],
+  "ema-cross-default-eth": [
+   "paper_trading.strategy_id",
+   "strategy_runner.strategy_id",
+   "strategy_runner.strategy_name",
+   "strategy_runner.strategy_preset",
+   "strategy_runner.symbols"
+  ],
+  "ema-cross-default-sol": [
+   "paper_trading.strategy_id",
+   "strategy_runner.strategy_id",
+   "strategy_runner.strategy_name",
+   "strategy_runner.strategy_preset",
+   "strategy_runner.symbols"
+  ],
+  "mean-reversion-default-btc": [
+   "paper_trading.strategy_id",
+   "strategy_runner.strategy_id",
+   "strategy_runner.strategy_name",
+   "strategy_runner.strategy_preset"
+  ],
+  "mean-reversion-default-eth": [
+   "paper_trading.strategy_id",
+   "strategy_runner.strategy_id",
+   "strategy_runner.strategy_name",
+   "strategy_runner.strategy_preset",
+   "strategy_runner.symbols"
+  ],
+  "mean-reversion-default-sol": [
+   "paper_trading.strategy_id",
+   "strategy_runner.strategy_id",
+   "strategy_runner.strategy_name",
+   "strategy_runner.strategy_preset",
+   "strategy_runner.symbols"
+  ]
+ },
+ "live_and_secret_keys": {
+  "breakout-default-btc": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "breakout-default-eth": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "breakout-default-sol": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "ema-cross-default-btc": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "ema-cross-default-eth": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "ema-cross-default-sol": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "mean-reversion-default-btc": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "mean-reversion-default-eth": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  },
+  "mean-reversion-default-sol": {
+   "execution.live_enabled": false,
+   "live_execution.armed": false,
+   "paper_trading.use_ccxt_fallback": false,
+   "strategy_runner.use_ccxt_fallback": false
+  }
+ }
+}

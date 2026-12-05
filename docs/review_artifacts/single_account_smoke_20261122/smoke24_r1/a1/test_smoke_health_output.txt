@@ -1,0 +1,40 @@
+# 2026-11-30T12:32:30Z python 3.12.3 (host version); identical on 3.13.18
+ok  healthy running: running []
+ok  before start, timer armed: pre []
+ok  strategy crashed: running ['unit_failed.cbp-smoke-sm261129d01-breakout-default-btc-strategy.service', 'unit_not_active.cbp-smoke-sm261129d01-breakout-default-btc-strategy.service']
+ok  paper restarted: running ['unit_restarted.cbp-smoke-sm261129d01-breakout-default-btc-paper.service']
+ok  paper status stale (16 min): running ['stale.paper_status']
+ok  publisher snapshot missing: running ['missing.publisher_snapshot']
+ok  rules never succeeded: running ['rules_not_fresh', 'rules_refresh_failing']
+ok  rules from the future: running ['rules_not_fresh']
+ok  rules status unreadable: running ['rules_status_unreadable']
+ok  disk 5% free: running ['disk_low']
+ok  cutoff timer disarmed: running ['cutoff_timer_not_armed']
+ok  cutoff moved: running ['cutoff_time_changed']
+ok  checks missed (last 20 min ago): running ['health_checks_missed']
+ok  after cutoff +60 s, still stopping: no alert yet: post []
+ok  after cutoff +80 s, still running: post ['cutoff_late.unit_still_running.cbp-smoke-sm261129d01-breakout-default-btc-paper.service', 'cutoff_late.unit_still_running.cbp-smoke-sm261129d01-breakout-default-btc-strategy.service', 'cutoff_late.unit_still_running.cbp-smoke-sm261129d01-publisher.service', 'cutoff_late.unit_still_running.cbp-smoke-sm261129d01-rules-refresh.timer', 'cutoff_late.unit_still_running.cbp-smoke-sm261129d01.target']
+ok  cutoff service failed (e.g. denied): post ['cutoff_service_failed']
+ok  after cutoff, all stopped: post []
+ok  alert payloads accepted by the reviewed Slack sender's validator
+ok  strategy crashed is critical
+ok  unit not active is critical
+ok  unexpected restart is critical
+ok  failed rules-refresh run is a warning (fails closed)
+ok  status file stale 15-30 min is a warning
+ok  status file stale over 30 min is critical
+ok  rules not fresh is a warning
+ok  disk 5-10% is a warning, under 5% critical
+ok  cutoff disarmed while running is critical
+ok  late cutoff is critical
+ok  missed health checks is a warning
+ok  before start everything is a warning (nothing to stop)
+ok  after cutoff a failed unit is a warning
+ok  status stale 35 min while running: running ['stale_critical.paper_status']
+ok  disk 3% free: running ['disk_critical']
+ok  timestamp parse '@1796039880' -> 1796039880.0
+ok  timestamp parse 'Mon 2026-11-30 11:58:00 UTC' -> 1796039880.0
+ok  timestamp parse '2026-11-30 11:58:00 UTC' -> 1796039880.0
+ok  timestamp parse 'n/a' -> None
+ok  timestamp parse '' -> None
+38/38 as expected

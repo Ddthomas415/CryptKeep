@@ -1,0 +1,6 @@
+unit=cbp-smoke-sm261129d01-publisher.service SIGTERM after 12s -> exit code 0 after 0.1s
+stderr tail: 
+unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service SIGTERM after 12s -> killed by signal 15 after 0.0s
+stderr tail: 
+unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service SIGTERM after 12s -> killed by signal 15 after 0.0s
+stderr tail: 

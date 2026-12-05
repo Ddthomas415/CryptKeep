@@ -1,0 +1,16 @@
+# 2026-11-30T01:41:38Z root in a disposable container without systemd; python 3.12.3 (host version); identical on 3.11.18 and 3.13.18
+ok   plan succeeds read-only
+ok   the reused paper account can traverse before
+ok   plan does not overwrite an existing plan
+ok   wrong record hash refused
+ok   OUT_DIR readable by others refused
+ok   OUT_DIR inside the protected tree refused
+ok   a tree changed after the plan is refused, and nothing changes
+ok   apply reports PROTECTED
+ok   top directory is now root:root 0700
+ok   contents, owners, modes, sizes, mtimes and hashes below the top are unchanged
+ok   the reused paper account can no longer traverse
+ok   before, after and verdict records written root 0600
+ok   verdict lists only the top directory as changed and counts hashed files
+ok   a second apply is refused
+14/14 passed

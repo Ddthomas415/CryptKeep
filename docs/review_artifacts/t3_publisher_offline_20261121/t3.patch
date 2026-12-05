@@ -1,0 +1,425 @@
+diff --git a/scripts/run_group_a_quote_publisher.py b/scripts/run_group_a_quote_publisher.py
+index 224f5ca86..9941bd61c 100644
+--- a/scripts/run_group_a_quote_publisher.py
++++ b/scripts/run_group_a_quote_publisher.py
+@@ -1,9 +1,12 @@
+ """Foreground entrypoint for a reviewed Group A release; never auto-starts."""
+ 
+ import argparse
++import logging
++from contextlib import contextmanager
+ import os
+ from pathlib import Path
+ import sys
++import signal
+ import time
+ 
+ try:
+@@ -17,6 +20,17 @@ from services.control.group_a_systemd_policy import render_group_a_policy
+ from services.market_data.group_a_quote_publisher import MARKETS, publish_once, publisher_lock
+ 
+ 
++@contextmanager
++def _shutdown_on_term():
++    def stop(_signum, _frame):
++        raise KeyboardInterrupt
++    previous = signal.signal(signal.SIGTERM, stop)
++    try:
++        yield
++    finally:
++        signal.signal(signal.SIGTERM, previous)
++
++
+ def main(argv=None) -> int:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("release")
+@@ -35,11 +49,20 @@ def main(argv=None) -> int:
+             raise ValueError("invalid_publisher_directories")
+ 
+         with publisher_lock(locks):
+-            from services.market_data.system_status_publisher import DEFAULT_POLL_INTERVAL_SEC, fetch_status
++            from services.market_data.system_status_publisher import DEFAULT_POLL_INTERVAL_SEC, fetch_status, publisher_session
+ 
+-            while True:
+-                publish_once(snapshots, fetch=fetch_status, clock=time.time)
+-                time.sleep(DEFAULT_POLL_INTERVAL_SEC)
++            with _shutdown_on_term(), publisher_session(quiet=True):
++                failures = 0
++                while True:
++                    try:
++                        publish_once(snapshots, fetch=fetch_status, clock=time.time)
++                        failures = 0
++                    except OSError:
++                        failures += 1
++                        logging.getLogger(__name__).warning("snapshot I/O failure %d/5", failures)
++                        if failures == 5:
++                            return 1
++                    time.sleep(DEFAULT_POLL_INTERVAL_SEC)
+     except KeyboardInterrupt:
+         return 0
+     except Exception:
+diff --git a/services/control/group_a_systemd_policy.py b/services/control/group_a_systemd_policy.py
+index d333c9010..980f4ee5b 100644
+--- a/services/control/group_a_systemd_policy.py
++++ b/services/control/group_a_systemd_policy.py
+@@ -81,7 +81,9 @@ def render_group_a_policy(release: str) -> GroupAPolicy:
+         (f"{failure_template}.d/50-group-a-lifecycle.conf", hook_policy),
+     ) + tuple(
+         (f"{unit}.d/50-group-a-lifecycle.conf",
+-         stop_policy + f"OnFailure={failure}\nOnFailureJobMode=fail\n" + restart_policy)
++         stop_policy + f"OnFailure={failure}\nOnFailureJobMode=fail\n" + restart_policy
++         + ("LogRateLimitIntervalSec=30s\nLogRateLimitBurst=50\n"
++            if unit in (f"{prefix}-publisher.service", f"{prefix}-watcher.service") else ""))
+         for unit, failure in zip(services, failure_services, strict=True)
+     )
+     return GroupAPolicy(
+diff --git a/services/market_data/system_status_publisher.py b/services/market_data/system_status_publisher.py
+index 58a95c81b..99f80e862 100644
+--- a/services/market_data/system_status_publisher.py
++++ b/services/market_data/system_status_publisher.py
+@@ -2,6 +2,9 @@ from __future__ import annotations
+ import json
+ import os
+ import time
++import logging
++from contextlib import contextmanager
++from contextvars import ContextVar
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from services.os.app_paths import runtime_dir, ensure_dirs
+@@ -17,6 +20,32 @@ STATUS_FILE = SNAPSHOTS / "system_status.latest.json"
+ DEFAULT_POLL_INTERVAL_SEC = 2.0
+ SAMPLE_OHLCV_DIR = Path(__file__).resolve().parents[2] / "sample_data" / "ohlcv"
+ _SAMPLE_TICK_CURSOR: dict[tuple[str, str], int] = {}
++_clients = ContextVar("publisher_clients", default=None)
++_quiet = ContextVar("publisher_quiet", default=False)
++_log = logging.getLogger(__name__)
++
++
++def _discard(clients, venue):
++    obj = clients.pop(venue, None)
++    if obj is not None and hasattr(obj, "close"):
++        try:
++            obj.close()
++        except Exception:
++            _log.debug("public ticker client close failed")
++
++
++@contextmanager
++def publisher_session(*, quiet=False):
++    clients = {}
++    token = _clients.set(clients)
++    quiet_token = _quiet.set(quiet)
++    try:
++        yield
++    finally:
++        _clients.reset(token)
++        _quiet.reset(quiet_token)
++        for venue in list(clients):
++            _discard(clients, venue)
+ 
+ def _now_iso() -> str:
+     return datetime.now(timezone.utc).isoformat()
+@@ -170,25 +199,48 @@ def fetch_status() -> dict:
+             if not venue_ok:
+                 status["venues"][v] = {"ok": False, "error": venue_error or "no_sample_ticks"}
+             continue
+-        print(f"\n=== Fetching from {v} ===")
+-        ex = None
++        clients = _clients.get()
++        standalone = clients is None
++        if standalone:
++            clients = {}
+         try:
+-            ex = make_exchange(v, {"apiKey": None, "secret": None}, enable_rate_limit=True)
+-            print(f"  Exchange loaded: {ex.id}")
++            if v not in clients:
++                clients[v] = make_exchange(v, {"apiKey": None, "secret": None}, enable_rate_limit=True, timeout=1500)
++            ex = clients[v]
++            mapped = [map_symbol(v, normalize_symbol(sym)) for sym in symbols]
++            batch = None
++            started = int(time.time() * 1000)
++            if callable(getattr(ex, "fetch_tickers", None)) and getattr(ex, "has", {}).get("fetchTickers", True):
++                from ccxt.base.errors import NotSupported
++                try:
++                    batch = ex.fetch_tickers(mapped)
++                except NotSupported:
++                    pass  # Adapter may advertise batch support but decline this market.
++                else:
++                    if not isinstance(batch, dict):
++                        raise ValueError("invalid_ticker_batch")
+             venue_ok = False
+             venue_error = ""
+-            for symbol in symbols:
+-                s = map_symbol(v, normalize_symbol(symbol))
+-                print(f"  Mapped symbol: {symbol} -> {s}")
++            for symbol, s in zip(symbols, mapped):
+                 try:
+-                    t = ex.fetch_ticker(s)
+-                    fetch_ts_ms = int(time.time() * 1000)
++                    if batch is not None and s in batch:
++                        t, fetch_ts_ms = batch[s], started
++                    else:
++                        fetch_ts_ms = int(time.time() * 1000)
++                        t = ex.fetch_ticker(s)
++                    if not isinstance(t, dict):
++                        venue_error = "invalid_ticker"
++                        continue
++                    try:
++                        exchange_ms = int(t.get("timestamp") or 0)
++                    except (TypeError, ValueError, OverflowError):
++                        venue_error = "invalid_ticker_timestamp"
++                        continue
+                     returned = t.get("symbol")
+                     returned = normalize_symbol(returned) if isinstance(returned, str) else ""
+                     if returned and returned != normalize_symbol(s):
+                         venue_error = "ticker_symbol_mismatch"
+                         continue
+-                    print(f"  Raw ticker response ({symbol}): {json.dumps(t, indent=2)}")
+                     tick = {
+                         "venue": v,
+                         "symbol": normalize_symbol(symbol),
+@@ -199,7 +251,7 @@ def fetch_status() -> dict:
+                         "ask": t.get("ask"),
+                         "last": t.get("last"),
+                         "ts_ms": fetch_ts_ms,
+-                        "exchange_ts_ms": int(t.get("timestamp") or 0),
++                        "exchange_ts_ms": exchange_ms,
+                     }
+                     status["ticks"].append(tick)
+                     if not venue_ok:
+@@ -212,22 +264,22 @@ def fetch_status() -> dict:
+                             "ok": True,
+                         }
+                     venue_ok = True
+-                    print(f"  Success - bid/ask/last: {t.get('bid')}/{t.get('ask')}/{t.get('last')}")
+                 except Exception as e:
+-                    venue_error = f"{type(e).__name__}: {e}"
+-                    print(f"  Fetch failed for {symbol}: {venue_error}")
++                    venue_error = type(e).__name__
++                    _discard(clients, v)
++                    break
+             if not venue_ok:
+                 status["venues"][v] = {"ok": False, "error": venue_error or "no_symbol_tickers"}
+         except Exception as e:
+-            print(f"  Fetch failed: {type(e).__name__}: {e}")
+-            status["venues"][v] = {"ok": False, "error": str(e)}
++            _discard(clients, v)
++            status["venues"][v] = {"ok": False, "error": type(e).__name__}
+         finally:
+-            try:
+-                if ex is not None and hasattr(ex, "close"):
+-                    ex.close()
+-                    print("  Exchange closed")
+-            except Exception as e:
+-                print(f"  Close failed: {e}")
++            if standalone:
++                _discard(clients, v)
++    if status["ticks"] and not _use_sample_ohlcv_ticks():
++        status["ts_ms"] = min(t["ts_ms"] for t in status["ticks"])
++        if not _quiet.get() and os.environ.get("CBP_GROUP_A_QUIET") != "1":
++            _log.debug("published %d public tickers", len(status["ticks"]))
+     return status
+ 
+ def run_forever() -> None:
+@@ -243,14 +295,15 @@ def run_forever() -> None:
+         print("Lock exists - another instance running")
+         return
+     try:
+-        while True:
+-            if STOP_FILE.exists():
+-                break
+-            data = fetch_status()
+-            STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
+-            STATUS_FILE.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+-            print(f"Wrote snapshot at {_now_iso()}\n")
+-            time.sleep(poll_interval_sec)
++        with publisher_session():
++            while True:
++                if STOP_FILE.exists():
++                    break
++                data = fetch_status()
++                STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
++                STATUS_FILE.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
++                print(f"Wrote snapshot at {_now_iso()}\n")
++                time.sleep(poll_interval_sec)
+     finally:
+         _release_lock()
+         print("Tick publisher stopped")
+diff --git a/services/security/exchange_factory.py b/services/security/exchange_factory.py
+index 1d9701858..b91080b84 100644
+--- a/services/security/exchange_factory.py
++++ b/services/security/exchange_factory.py
+@@ -26,6 +26,7 @@ def make_exchange(
+     creds: dict,
+     *,
+     enable_rate_limit: bool = True,
++    timeout: int | None = None,
+     sandbox: bool = False,
+     require_sandbox: bool = False,
+     balance_paging_policy: dict | None = None,
+@@ -48,6 +49,10 @@ def make_exchange(
+     }
+     if balance_paging_policy is not None:
+         cfg["options"] = {"cbp_balance_paging": balance_paging_policy}
++    if timeout is not None:
++        if type(timeout) is not int or timeout <= 0:
++            raise ValueError("invalid_exchange_timeout")
++        cfg["timeout"] = timeout
+ 
+     # Some exchanges use a passphrase; CCXT calls it "password".
+     password = creds.get("password") or creds.get("passphrase")
+diff --git a/tests/test_group_a_systemd_policy.py b/tests/test_group_a_systemd_policy.py
+index 7284bb836..cf3af3410 100644
+--- a/tests/test_group_a_systemd_policy.py
++++ b/tests/test_group_a_systemd_policy.py
+@@ -51,6 +51,8 @@ def test_every_member_has_bounded_restart_stop_and_its_own_failure_route():
+             "startlimitintervalsec": "300s", "startlimitburst": "4",
+         }
+         assert dict(drop_in["Service"]) == {
++            **({"logratelimitintervalsec": "30s", "logratelimitburst": "50"}
++               if unit.endswith(("-publisher.service", "-watcher.service")) else {}),
+             **stop, "restart": "on-failure", "restartmode": "direct", "restartsec": "2s",
+             "restartsteps": "3", "restartmaxdelaysec": "12s",
+         }
+diff --git a/tests/test_tick_publisher_runtime.py b/tests/test_tick_publisher_runtime.py
+index 81791b75e..ea063992c 100644
+--- a/tests/test_tick_publisher_runtime.py
++++ b/tests/test_tick_publisher_runtime.py
+@@ -57,7 +57,7 @@ def test_fetch_status_includes_symbol_specific_ticks(monkeypatch) -> None:
+     monkeypatch.setenv("CBP_VENUE", "coinbase")
+     monkeypatch.setenv("CBP_SYMBOLS", "SUI/USD")
+     monkeypatch.setattr(system_status_publisher.time, "time", lambda: 123.456)
+-    monkeypatch.setattr(system_status_publisher, "make_exchange", lambda venue, creds, enable_rate_limit=True: _FakeExchange())
++    monkeypatch.setattr(system_status_publisher, "make_exchange", lambda venue, creds, *, timeout, enable_rate_limit=True: _FakeExchange())
+     monkeypatch.setattr(system_status_publisher, "map_symbol", lambda venue, symbol: symbol)
+ 
+     out = system_status_publisher.fetch_status()
+@@ -97,7 +97,7 @@ def test_fetch_status_prefers_component_venue(monkeypatch) -> None:
+     monkeypatch.setenv("CBP_COMPONENT_VENUE", "coinbase")
+     monkeypatch.setenv("CBP_COMPONENT_SYMBOLS", "SUI/USD")
+     monkeypatch.setattr(system_status_publisher.time, "time", lambda: 123.456)
+-    monkeypatch.setattr(system_status_publisher, "make_exchange", lambda venue, creds, enable_rate_limit=True: calls.append(venue) or _FakeExchange())
++    monkeypatch.setattr(system_status_publisher, "make_exchange", lambda venue, creds, *, timeout, enable_rate_limit=True: calls.append(venue) or _FakeExchange())
+     monkeypatch.setattr(system_status_publisher, "map_symbol", lambda venue, symbol: symbol)
+ 
+     out = system_status_publisher.fetch_status()
+diff --git a/tests/test_t3_publisher_failures.py b/tests/test_t3_publisher_failures.py
+new file mode 100644
+index 000000000..4a676227f
+--- /dev/null
++++ b/tests/test_t3_publisher_failures.py
+@@ -0,0 +1,113 @@
++import pytest
++
++from services.market_data import group_a_quote_publisher as quotes
++from services.market_data import system_status_publisher as publisher
++
++
++@pytest.fixture
++def markets(monkeypatch):
++    monkeypatch.setenv("CBP_COMPONENT_VENUE", "coinbase")
++    monkeypatch.setenv("CBP_COMPONENT_SYMBOLS", ",".join(quotes.MARKETS))
++    monkeypatch.delenv("CBP_USE_SAMPLE_OHLCV", raising=False)
++
++
++@pytest.mark.parametrize("batch", [True, False])
++def test_delayed_response_not_fresh(markets, monkeypatch, batch):
++    clock = [1700000000.]
++    calls = []
++    class Exchange:
++        has = {"fetchTickers": batch}
++        def fetch_tickers(self, symbols):
++            clock[0] += 6
++            return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
++        def fetch_ticker(self, symbol):
++            if symbol == quotes.MARKETS[-1]:
++                clock[0] += 6
++            return {"symbol": symbol, "bid": 1., "ask": 1.01}
++        def close(self):
++            calls.append("close")
++    def make(*args, timeout, **kwargs):
++        calls.append(timeout)
++        return Exchange()
++    monkeypatch.setattr(publisher, "make_exchange", make)
++    monkeypatch.setattr(publisher.time, "time", lambda: clock[0])
++    with publisher.publisher_session(quiet=True):
++        for _ in range(2):
++            result = publisher.fetch_status()
++            assert len(result["ticks"]) == len(quotes.MARKETS)
++            assert result["ts_ms"] == min(row["ts_ms"] for row in result["ticks"])
++            assert quotes.project_snapshot(result, now=clock[0])["ticks"] == []
++    assert calls == [1500, "close"]
++
++
++def test_constructor_and_rate_limit_recover_without_request_fanout(markets, monkeypatch):
++    attempts, closed = [], []
++    class Exchange:
++        def fetch_tickers(self, symbols):
++            if len(attempts) == 2:
++                raise RuntimeError("429")
++            return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
++        def fetch_ticker(self, symbol):
++            pytest.fail("rate-limited batch must not fan out")
++        def close(self):
++            closed.append(True)
++    def make(*args, **kwargs):
++        attempts.append(True)
++        if len(attempts) == 1:
++            raise OSError("constructor failed")
++        return Exchange()
++    monkeypatch.setattr(publisher, "make_exchange", make)
++    with publisher.publisher_session():
++        assert not publisher.fetch_status()["ticks"]
++        assert not publisher.fetch_status()["ticks"]
++        assert len(publisher.fetch_status()["ticks"]) == len(quotes.MARKETS)
++    assert len(attempts) == 3 and len(closed) == 2
++
++
++def test_four_io_failures_reset_then_five_exit(tmp_path, markets, monkeypatch):
++    from scripts import run_group_a_quote_publisher as cli
++    root = tmp_path / "publisher"
++    for name in ("locks", "snapshots"):
++        (root / "runtime" / name).mkdir(parents=True)
++    monkeypatch.setenv("CBP_STATE_DIR", str(root))
++    monkeypatch.setattr(cli, "Path", lambda unused: root)
++    calls = []
++    def publish(*args, **kwargs):
++        calls.append(1)
++        if len(calls) != 5:
++            raise PermissionError("read-only")
++    monkeypatch.setattr(cli, "publish_once", publish)
++    monkeypatch.setattr(cli.time, "sleep", lambda _: None)
++    assert cli.main(["frozen42"]) == 1
++    assert len(calls) == 10
++
++
++@pytest.mark.parametrize("unsupported", [False, True])
++def test_verified_fallback_requests_only_missing_symbols(markets, monkeypatch, unsupported):
++    from ccxt.base.errors import NotSupported
++    requested = []
++    def tick(s):
++        return {"symbol": s, "bid": 2., "ask": 2.01}
++    class Exchange:
++        def fetch_tickers(self, symbols):
++            if unsupported:
++                raise NotSupported("batch not supported")
++            return {symbols[0]: tick(symbols[0])}
++        def fetch_ticker(self, symbol):
++            requested.append(symbol)
++            return tick(symbol)
++    monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
++    result = publisher.fetch_status()
++    assert requested == list(quotes.MARKETS if unsupported else quotes.MARKETS[1:])
++    assert len(quotes.project_snapshot(result, now=publisher.time.time())["ticks"]) == len(quotes.MARKETS)
++
++
++def test_malformed_batch_row_does_not_hide_other_markets(markets, monkeypatch):
++    class Exchange:
++        def fetch_tickers(self, symbols):
++            data = {s: {"symbol": s, "bid": 2., "ask": 2.01} for s in symbols}
++            data[symbols[0]]["timestamp"] = "invalid"
++            return data
++    monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
++    result = publisher.fetch_status()
++    assert [r["symbol"] for r in result["ticks"]] == list(quotes.MARKETS[1:])

@@ -1,0 +1,17 @@
+# 2026-11-30T12:32:46Z python 3.12.3 (host version); identical on 3.13.18; root in the Claude cloud workspace (no systemd); identity sources mocked, files real
+test_coordinator_dispatches_on_record_kind (__main__.DrillUnchangedAndEntry.test_coordinator_dispatches_on_record_kind) ... ok
+test_drill_record_keeps_r4_identity_plan (__main__.DrillUnchangedAndEntry.test_drill_record_keeps_r4_identity_plan) ... ok
+test_entry_refuses_drill_record_and_unlocked_runs_and_writes_nothing (__main__.DrillUnchangedAndEntry.test_entry_refuses_drill_record_and_unlocked_runs_and_writes_nothing) ... ok
+test_stage1b_check_refuses_a_drill_record (__main__.DrillUnchangedAndEntry.test_stage1b_check_refuses_a_drill_record) ... ok
+test_identity_gate_passes_for_exact_creation (__main__.Smoke24Gates.test_identity_gate_passes_for_exact_creation) ... created: cbp-smoke-health:x:993:973::/nonexistent:/usr/sbin/nologin | cbp-smoke-health:x:973: | cbp-rs-0dfd3d4ad53607703879:x:972:cbp-smoke-health; reused unchanged: 4 rows
+test_identity_gate_refuses_wrong_membership_or_groups (__main__.Smoke24Gates.test_identity_gate_refuses_wrong_membership_or_groups) ... ok
+test_identity_plan_for_smoke24 (__main__.Smoke24Gates.test_identity_plan_for_smoke24) ... ok
+test_only_the_pinned_drill_rule_may_name_an_identity (__main__.Smoke24Gates.test_only_the_pinned_drill_rule_may_name_an_identity) ... ok
+test_preflight_passes_on_matching_reuse_and_protected_drill_state (__main__.Smoke24Gates.test_preflight_passes_on_matching_reuse_and_protected_drill_state) ... reuse group cbp-ga-paper:x:970:
+test_preflight_refuses_existing_new_names (__main__.Smoke24Gates.test_preflight_refuses_existing_new_names) ... ok
+test_preflight_refuses_extra_objects_and_existing_release (__main__.Smoke24Gates.test_preflight_refuses_extra_objects_and_existing_release) ... ok
+test_preflight_refuses_unprotected_drill_state (__main__.Smoke24Gates.test_preflight_refuses_unprotected_drill_state) ... ok
+test_reuse_refused_on_any_difference_no_repair (__main__.Smoke24Gates.test_reuse_refused_on_any_difference_no_repair) ... ok
+test_smoke24_ledger_cannot_claim_reused_accounts_as_created (__main__.Smoke24Gates.test_smoke24_ledger_cannot_claim_reused_accounts_as_created) ... ok
+Ran 14 tests in 0.794s
+OK

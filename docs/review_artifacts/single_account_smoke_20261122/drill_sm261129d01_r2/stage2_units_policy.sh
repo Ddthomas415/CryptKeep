@@ -1,0 +1,38 @@
+#!/bin/bash
+# Host entry only. Offline tests exercise the verifier, never the installer.
+set -euo pipefail
+umask 022
+if [[ ${SYSTEMCTL+x}${PKCHECK+x}${NO_SYSTEMD+x}${LEDGER+x}${RECEIPT+x}${DBUS_SYSTEM_BUS_ADDRESS+x}${SYSTEMD_BUS_ADDRESS+x} ]]; then
+  echo "STOP: stage2 does not accept host command, bus, rehearsal or receipt overrides" >&2
+  exit 3
+fi
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+PKG=$(cd -- "$(dirname -- "$0")" && pwd -P)
+. "$PKG/drill_lib.sh"
+[[ $# = 2 && $EUID = 0 && -d /run/systemd/system ]] || exit 3
+MAN=$1; RULE=$2
+verify(){ /usr/bin/python3 -IB "$PKG/stage2_verify.py" "$@"; }
+[[ "$(sha "$MAN")" = 4540a9701580969421b80e64f42ec5cf613d049e634ab6a5e0fc5552322ea7b2 &&
+   "$(sha "$RULE")" = 8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a ]] || exit 3
+for f in "$LEDGER" "$RECEIPT"; do
+  [[ -f "$f" && ! -L "$f" && "$(stat -c '%u:%g:%a:%h' "$f")" = 0:0:600:1 ]] || exit 3
+done
+verify ledger "$MAN" "$LEDGER"
+preflight_collisions stage2
+safe_existing_dir /etc/systemd/system
+safe_existing_dir /etc/polkit-1/rules.d
+verify precheck "$MAN"
+# file_new reads its source once; streaming avoids unledgered staging files.
+dirs=$(verify dirs "$MAN")
+files=$(verify files "$MAN")
+while read -r d; do mkdir_new "$d" root root 0755; done <<< "$dirs"
+while read -r src dest; do
+  verify bytes "$MAN" "$src" | file_new /dev/stdin "$dest" root root 0644
+done <<< "$files"
+file_new "$RULE" "$RULE_DEST" root root 0644
+verify disk "$MAN" "$RULE_DEST"
+/usr/bin/env -i PATH="$PATH" LC_ALL=C /usr/bin/systemctl --system daemon-reload
+led reload daemon-reload -
+verify check "$MAN" | tee -a "$RECEIPT"
+led note STAGE2_DONE -
+log "STAGE2 COMPLETE: inactive definitions and sampled policy outcomes only; no stop or timer firing tested"

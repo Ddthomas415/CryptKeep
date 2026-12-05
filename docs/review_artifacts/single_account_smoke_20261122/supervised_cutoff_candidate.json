@@ -1,0 +1,18 @@
+{
+  "status": "OFFLINE_DELTA_ONLY_NOT_AUTHORIZED_FOR_INSTALL_OR_START",
+  "base_manifest": "inactive_manifest_20261126.json",
+  "base_sha256": "ec9fbd6b06458afda1a670869f17b32f8f604baa3fda80130b42d7f2f18720b3",
+  "change_one_exact_line": {
+    "path": "/etc/systemd/system/cbp-smoke-sm261126a7d9-cutoff.service",
+    "before_sha256": "227fea325bb540c596925e45aa3dfb70ebc6df25ef7e6c18b5062f0c4df110cf",
+    "from": "User=cbp-ga-paper\n",
+    "to": "User=cbp-smoke-stop\n",
+    "after_sha256": "61ef6427e83031626f55646e1b5591df1ad85b0648566afb629d683ee6b6671e"
+  },
+  "reconstruction": "Require the exact base digest, one matching path, matching input digest and exactly one matching complete line. Substitute that line only; require output digest. Preserve every other file byte, path, owner, mode and window. No generic installer.",
+  "host_prerequisites_not_proven": [
+    "Distinct non-root UID from the paper user, no shared privileged groups or other broad manager grant. The proposed stop identity may stop only the six literal base unit names for this release, noninteractively; never start, restart or manage unrelated units. Verify effective policy, including that paper processes do not inherit this grant. No account or privilege provisioning is part of this delta.",
+    "No unattended start. Before arming, name primary and backup, confirm coverage to verified shutdown, test contact and acknowledge handovers. Follow SMOKE_STOP_AND_SUPERVISION_R1.md at start, every five minutes, at handover and before stop. No coverage means no start; loss of coverage requires supervised early stop, not continued unattended operation.",
+    "Cutoff journal, two quiescence samples and failure preservation remain required. No automatic alert is supplied. Any failed or late stop is a failure even if quiescence is later observed. If ever armed, preserve evidence of persistent timer state and account for it in separately authorized rollback; never reuse the window."
+  ]
+}

@@ -1,0 +1,37 @@
+{"event": "utc", "time": "2026-11-28T09:35:44.543619+00:00"}
+{"event": "host", "name": "ubuntu-4gb-nbg1-3"}
+{"event": "package", "value": "polkitd 124-2ubuntu1.24.04.4 arm64"}
+{"event": "package", "value": "systemd 255.4-1ubuntu8.18 arm64"}
+{"defaults": {"allow_active": "auth_admin_keep", "allow_any": "auth_admin", "allow_inactive": "auth_admin"}, "event": "installed_action", "id": "org.freedesktop.systemd1.manage-units"}
+{"ActiveEnterTimestampMonotonic": "19988671114933", "ActiveState": "active", "Group": "", "MainPID": "1765334", "ProtectSystem": "strict", "SubState": "running", "User": "polkitd", "event": "authority_unit", "inaccessible_path_set": false, "remap_path_set": false}
+{"CapEff": "0000000000000000", "Gid": "991\t991\t991\t991", "Groups": "991", "Name": "polkitd", "Uid": "991\t991\t991\t991", "event": "authority_process", "executable": "/usr/lib/polkit-1/polkitd", "kernel_confinement": "unconfined"}
+{"event": "incident", "kind": "reloading_rules", "utc": "2026-11-28T03:22:14.994510+00:00"}
+{"directory": "/etc/polkit-1/rules.d", "error": false, "event": "incident", "kind": "rules_directory_event", "utc": "2026-11-28T03:22:14.995307+00:00"}
+{"directory": "/usr/share/polkit-1/rules.d", "error": false, "event": "incident", "kind": "rules_directory_event", "utc": "2026-11-28T03:22:14.995349+00:00"}
+{"event": "incident", "exact_rule": true, "kind": "authority_error", "managed_action": false, "operation": "loading", "permission_denied": false, "utc": "2026-11-28T03:22:14.995391+00:00"}
+{"count": 4, "event": "incident", "kind": "loaded_rules_count", "utc": "2026-11-28T03:22:14.995430+00:00"}
+{"event": "incident", "kind": "reloading_rules", "utc": "2026-11-28T03:22:14.996287+00:00"}
+{"directory": "/etc/polkit-1/rules.d", "error": false, "event": "incident", "kind": "rules_directory_event", "utc": "2026-11-28T03:22:14.996461+00:00"}
+{"directory": "/usr/share/polkit-1/rules.d", "error": false, "event": "incident", "kind": "rules_directory_event", "utc": "2026-11-28T03:22:14.996490+00:00"}
+{"event": "incident", "exact_rule": true, "kind": "authority_error", "managed_action": false, "operation": "loading", "permission_denied": false, "utc": "2026-11-28T03:22:14.996516+00:00"}
+{"count": 4, "event": "incident", "kind": "loaded_rules_count", "utc": "2026-11-28T03:22:14.996946+00:00"}
+{"event": "incident", "kind": "reloading_rules", "utc": "2026-11-28T03:22:25.888902+00:00"}
+{"directory": "/etc/polkit-1/rules.d", "error": false, "event": "incident", "kind": "rules_directory_event", "utc": "2026-11-28T03:22:25.889366+00:00"}
+{"directory": "/usr/share/polkit-1/rules.d", "error": false, "event": "incident", "kind": "rules_directory_event", "utc": "2026-11-28T03:22:25.889399+00:00"}
+{"count": 4, "event": "incident", "kind": "loaded_rules_count", "utc": "2026-11-28T03:22:25.890524+00:00"}
+{"classified": 14, "event": "journal_counts", "other": 3, "rows": 17}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/etc", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/etc/polkit-1", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 991, "mode": "0o750", "path": "/etc/polkit-1/rules.d", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/usr", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/usr/share", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/usr/share/polkit-1", "symlink": false, "uid": 0}
+{"acl": false, "daemon_read_mode": true, "daemon_search_mode": true, "directory": true, "event": "rule_path_access", "gid": 0, "mode": "0o755", "path": "/usr/share/polkit-1/rules.d", "symlink": false, "uid": 0}
+{"event": "exact_rule_currently_present", "value": false}
+{"directory": "/usr/share/polkit-1/rules.d", "event": "rule_order", "filename": "49-ubuntu-admin.rules", "preceding": false}
+{"directory": "/usr/share/polkit-1/rules.d", "event": "rule_order", "filename": "50-default.rules", "preceding": false}
+{"directory": "/usr/share/polkit-1/rules.d", "event": "rule_order", "filename": "org.freedesktop.packagekit.rules", "preceding": false}
+{"directory": "/usr/share/polkit-1/rules.d", "event": "rule_order", "filename": "systemd-networkd.rules", "preceding": false}
+{"event": "authority_pid_stable", "value": true}

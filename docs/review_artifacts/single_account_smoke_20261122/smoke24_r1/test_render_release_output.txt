@@ -1,0 +1,34 @@
+ok   drill record: check against the R4 packet passes (exit 0)
+ok   drill manifest bytes = R4 manifest (4a729e0c...)
+ok   drill rule bytes = R4 rule (8bcfbbee...)
+ok   render writes exactly the two files, mode 0644, = R4 bytes
+ok   render refuses to overwrite an existing file (exit 3), bytes unchanged
+ok   rendering is deterministic
+ok   smoke24 renders the two artifacts under the record's names
+ok   no drill literal left (release, cutoff time, drill status, 'drill')
+ok   no unfilled template marker
+ok   manifest: 14 files, each sha256 = its text, sorted, root:root 0644
+ok   manifest metadata = record (release, users, times, operands, drop-in dirs, status)
+ok   cutoff timer OnCalendar = record cutoff (anchor + 23 h 58 min)
+ok   cutoff service stops exactly the six, as the stop account
+ok   rule allows exactly the six, stop verb only, stop account only
+ok   smoke24 set differs from the drill set only in release-specific values
+ok   placeholder-pinned smoke24 record: check refuses (exit 3) until the real hashes are pinned
+ok   render reports the hashes as NOT the record pin
+ok   after pinning the rendered hashes, check passes against the rendered package
+ok   check refuses a package file that differs from the render
+ok   check refuses a missing package file
+ok   rule file name not derived from the release
+ok   manifest file name not '<kind>_unit_manifest_<release>.json'
+ok   smoke24 record keeping the drill's artifact names
+ok   provenance: extra key
+ok   provenance: missing key
+ok   provenance: short base commit
+ok   provenance: no patches
+ok   provenance: patch name not *.patch
+ok   provenance: patch hash not sha256
+ok   provenance: duplicate key
+ok   provenance: control character in identity_delta
+ok   mismatched record hash: exit 3, nothing printed
+ok   a template marker left unfilled is refused
+33/33 passed

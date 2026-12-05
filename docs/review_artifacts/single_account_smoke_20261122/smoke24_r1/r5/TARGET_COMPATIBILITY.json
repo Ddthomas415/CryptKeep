@@ -1,0 +1,10 @@
+{
+  "release": "sm261129d01",
+  "host": "ubuntu-4gb-nbg1-3",
+  "source": "strict SSH read-only preflight",
+  "observed_utc": "2026-11-27T17:22:29Z",
+  "architecture": "aarch64",
+  "python_version": "3.12.3",
+  "libc": "glibc 2.39",
+  "systemd": "255 (255.4-1ubuntu8.18)"
+}

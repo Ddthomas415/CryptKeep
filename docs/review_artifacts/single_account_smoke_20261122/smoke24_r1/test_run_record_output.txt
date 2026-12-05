@@ -1,0 +1,44 @@
+# 2026-11-30T01:38:08Z python 3.12.3 (host version); identical results on 3.11.18 and 3.13.18; drill record against the accepted R4 packet b207ac4e
+ok   release = drill_lib REL
+ok   accounts and reader group = drill_lib
+ok   r2_guard NAMES and PREFIX
+ok   smoke root = drill_lib SMOKE_ROOT
+ok   rule destination = drill_lib RULE_DEST and publish_rule DEST
+ok   rule temp prefix = publish_rule TEMP_PREFIX
+ok   ledger and receipt = drill_lib
+ok   staging cutoff = drill_lib STAGING_CUTOFF
+ok   cutoff = cutoff_proof FIRE_REALTIME
+ok   cutoff_proof prefix
+ok   baseline window offsets = cutoff_proof
+ok   watch window offsets = cutoff_proof
+ok   outer = cutoff_proof OUTER
+ok   journal start = cutoff_proof --since
+ok   pre-arm windows = stage3_prearm
+ok   manifest and rule hashes = R4 SHA256SUMS
+ok   manifest and rule bytes match the record
+ok   manifest's cutoff timer uses the derived OnCalendar
+ok   rule names exactly the derived six units
+ok   manifest anchor, cutoff, outer limit, users and stop operands = record
+ok   manifest's unit set covers the derived six, cutoff timer and service
+ok   wrong pinned hash
+ok   record changed after pinning
+ok   extra key
+ok   missing key
+ok   bool where an int is required
+ok   duplicate key
+ok   NaN
+ok   drill record relabelled smoke24 (armed after its anchor)
+ok   cutoff not anchor + 23 h 58 min
+ok   arm window reaching the last 600 s
+ok   pre-arm before the staging cutoff
+ok   legacy /srv/cryptkeep layout
+ok   two accounts the same
+ok   ledger equal to receipt
+ok   ledger outside /root
+ok   artifact path with a directory
+ok   release with shell characters
+ok   a consistent smoke24 record (cutoff = anchor + 23 h 58 min) is accepted
+ok   smoke24 arming after the anchor
+ok   shell output: one quoted assignment per name, validated values
+ok   shell output refuses a mismatched hash with exit 3 and prints nothing
+42/42 passed

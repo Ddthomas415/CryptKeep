@@ -1,0 +1,905 @@
+diff --git a/scripts/op.py b/scripts/op.py
+index d4f87fb8e..e920cad5e 100644
+--- a/scripts/op.py
++++ b/scripts/op.py
+@@ -242,10 +242,56 @@ def _system_guard_halting(*, reason: str) -> dict:
+         }
+ 
+ 
++def _stop_group_a(root: Path = Path("/srv/cryptkeep/state")) -> dict:
++    from services.control.group_a_systemd_policy import render_group_a_policy
++
++    configured = os.environ.get("CBP_GROUP_A_RELEASES")
++    errors = []
++    releases = {}
++    if configured is None:
++        names = []
++        try:
++            with os.scandir(root) as entries:
++                for entry in entries:
++                    if entry.is_symlink():
++                        errors.append("symlink_not_inspected")
++                    elif entry.is_dir(follow_symlinks=False):
++                        names.append(entry.name)
++        except OSError:
++            errors.append("inventory_unavailable")
++    else:
++        names = [name.strip() for name in configured.split(",")]
++
++    for name in sorted(set(names)):
++        try:
++            units = render_group_a_policy(name).stop_argv[4:]
++        except ValueError:
++            errors.append("invalid_release")
++            continue
++        try:
++            rc, out, _ = _run([sys.executable, str(REPO / "scripts/run_group_a_ctl.py"), "stop", name],
++                              timeout=65)
++            row = json.loads(out)
++        except (OSError, subprocess.SubprocessError, ValueError):
++            row, rc = None, None
++        if (not isinstance(row, dict) or row.get("release") != name or row.get("mode") != "stop"
++                or not isinstance(row.get("states"), dict) or set(row["states"]) != set(units)):
++            releases[name] = {"ok": False, "finding": "stop_failed", "reason": "no_valid_receipt",
++                              "notification": "operator_receipt_only"}
++            continue
++        success = rc == 0 and row.get("ok") is True and all(v == "inactive" for v in row["states"].values())
++        releases[name] = {"ok": success, "states": row["states"], "finding": None if success else "stop_failed",
++                          "notification": None if success else ("queued_not_delivered"
++                          if row.get("notification") == "queued_not_delivered" else "operator_receipt_only")}
++    return {"ok": not errors and all(row["ok"] for row in releases.values()),
++            "inventory_errors": errors, "releases": releases}
++
++
+ def _stop_everything() -> dict:
+     # Precedence: raise shared halt state first, then stop bot, then service workers,
+     # then supervisor/watchdog controllers, then clear stale locks.
+     system_guard = _system_guard_halting(reason="operator_stop_everything")
++    group_a = _stop_group_a()
+     bot = _script_call("stop_bot.py", "--all")
+     services = _service_ctl_all("stop")
+     supervisor = _script_call("supervisor_ctl.py", "stop", "--hard")
+@@ -254,6 +300,7 @@ def _stop_everything() -> dict:
+     clean = _clean()
+     ok = (
+         bool(system_guard.get("ok"))
++        and group_a["ok"]
+         and bool(bot.get("ok"))
+         and bool(services.get("ok"))
+         and bool(supervisor.get("ok"))
+@@ -265,6 +312,7 @@ def _stop_everything() -> dict:
+         "ok": ok,
+         "precedence": [
+             "system_guard.set_state(HALTING)",
++            "group_a.stop",
+             "stop_bot.py(--all)",
+             "service_ctl.stop_all",
+             "supervisor_ctl.stop(hard)",
+@@ -273,6 +321,7 @@ def _stop_everything() -> dict:
+             "watchdog_ctl.clear_stale(hard)",
+         ],
+         "system_guard": system_guard,
++        "group_a": group_a,
+         "bot": bot,
+         "services": services,
+         "supervisor": supervisor,
+diff --git a/scripts/run_group_a_alert.py b/scripts/run_group_a_alert.py
+index fb5fe106b..06b1dac26 100644
+--- a/scripts/run_group_a_alert.py
++++ b/scripts/run_group_a_alert.py
+@@ -112,7 +112,15 @@ def _summary_once(request, deadline, directory, *, credential_root, proc_root):
+         with _directory(proc_root.parts) as proc_fd:
+             observation = observe_owned_group_a_queues(release, receipt, since_ms=since_ms,
+                                                        proc_fd=proc_fd, track_events=True)
+-        return deliver_summary(request, directory, observation, cfg=cfg, deadline=deadline)
++        from services.alerts.group_a_stop_inbox import release_inbox, read
++        try:
++            with release_inbox(release) as inbox:
++                token = read(inbox)
++            unavailable = False
++        except (OSError, ValueError):
++            token, unavailable = None, True
++        return deliver_summary(request, directory, observation, cfg=cfg, deadline=deadline,
++                               stop_token=token, inbox_unavailable=unavailable)
+ 
+ 
+ def _watch(release, *, credential_root, cursor_root, proc_root):
+diff --git a/services/alerts/group_a_summary_delivery.py b/services/alerts/group_a_summary_delivery.py
+index 0848d0b70..412af69c8 100644
+--- a/services/alerts/group_a_summary_delivery.py
++++ b/services/alerts/group_a_summary_delivery.py
+@@ -1,6 +1,8 @@
+ """Image-backed summary delivery; never discard pending evidence to make room."""
+ 
+ import sqlite3
++import re
++from services.alerts import group_a_stop_inbox as inbox
+ 
+ from services.alerts import group_a_cursor_image as image
+ from services.alerts import group_a_delivery as legacy
+@@ -36,8 +38,8 @@ def _source_health(release, coverage):
+ 
+ def _pending(connection, allowed, observed_ms):
+     rows = connection.execute("""SELECT scope, code, active, pending, first_seen_ms, last_attempt_ms
+-        FROM delivery_finding ORDER BY scope, code LIMIT 94""").fetchall()
+-    if len(rows) > 93:
++        FROM delivery_finding ORDER BY scope, code LIMIT ?""", (len(allowed) + 1,)).fetchall()
++    if len(rows) > len(allowed):
+         raise ValueError("invalid_group_a_pending_snapshot")
+     pending = []
+     for scope, code, active, needed, first, last in rows:
+@@ -67,7 +69,8 @@ def _acknowledge(connection, findings):
+     connection.commit()
+ 
+ 
+-def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=send_summary):
++def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=send_summary,
++                    stop_token=None, inbox_unavailable=False):
+     encode_control(request)
+     release = request["release"]
+     if (type(observation) is not WatchCycleResult or type(observation.queue_events) is not QueueEventEvidence):
+@@ -82,6 +85,12 @@ def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=s
+     allowed.update((policy.target, rule[1]) for rule in _HOST_RULES)
+     active = legacy._findings(observation.report.alerts, allowed)
+     unknown = legacy._findings(observation.report.missing, allowed)
++    unavailable_key = (policy.target, "stop_inbox_unavailable")
++    allowed.add(unavailable_key)
++    if inbox_unavailable:
++        active.add(unavailable_key)
++    if stop_token is not None and not re.fullmatch("[0-9a-f]{32}", stop_token):
++        raise ValueError("invalid_stop_token")
+     if active & unknown:
+         raise ValueError("contradictory_group_a_summary_report")
+     # Validate a bounded producer batch even when it cannot fit the durable
+@@ -92,17 +101,25 @@ def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=s
+     # Validate the clock/roster before attempting either the cursor or network.
+     summary_body(release, stamp, (), health, 0)
+ 
++    stop_pending = False
++
+     def transmit(pending, current, fatal=False, acknowledge=None):
+         eligible = current.present & ~request["suppressed"]
+         outcome, ack = "idle", 0
+-        if pending or eligible:
+-            summary_body(release, stamp, pending, current, eligible)
+-            accepted = send(release, stamp, pending, current, eligible, cfg=cfg, deadline=deadline)
++        outgoing = pending
++        send_stop = stop_pending and acknowledge is not None and not fatal
++        if send_stop:
++            outgoing += ((policy.target, "stop_failed", stamp),)
++        if outgoing or eligible:
++            summary_body(release, stamp, outgoing, current, eligible)
++            accepted = send(release, stamp, outgoing, current, eligible, cfg=cfg, deadline=deadline)
+             outcome = "unconfirmed"
+             if accepted is True:
+                 try:
+                     if acknowledge is not None and pending:
+                         acknowledge(pending)
++                    if send_stop:
++                        inbox.acknowledge(directory_fd, stop_token)
+                     if not pending or acknowledge is not None:
+                         outcome, ack = "slack_accepted", eligible
+                 except (OSError, ValueError, sqlite3.Error):
+@@ -128,6 +145,11 @@ def deliver_summary(request, directory_fd, observation, *, cfg, deadline, send=s
+                 health = health.with_state(bit_for(release, "cursor_unavailable"), "present")
+                 return transmit((), health, fatal=True)
+             health = health.with_state(bit_for(release, "cursor_unavailable"), "known_clear")
++            if stop_token is not None:
++                try:
++                    stop_pending = inbox.acknowledged(directory_fd) != stop_token
++                except (OSError, ValueError):
++                    active.add(unavailable_key)
+             fatal = False
+             try:
+                 legacy._stage(connection, release, stamp, active, unknown, events)
+diff --git a/services/alerts/group_a_summary_protocol.py b/services/alerts/group_a_summary_protocol.py
+index fd6940463..3d8d6d3f2 100644
+--- a/services/alerts/group_a_summary_protocol.py
++++ b/services/alerts/group_a_summary_protocol.py
+@@ -173,7 +173,7 @@ class Suppression:
+ 
+ def summary_body(release, observed_ms, findings, health, health_mask):
+     policy = _policy(release)
+-    if (not _epoch(observed_ms) or type(findings) is not tuple or len(findings) > 93
++    if (not _epoch(observed_ms) or type(findings) is not tuple
+             or type(health) is not Health or not _mask(health_mask)):
+         raise ValueError("invalid_group_a_summary")
+     health.validate()
+@@ -182,6 +182,9 @@ def summary_body(release, observed_ms, findings, health, health_mask):
+     names = _account_names(policy)
+     allowed = {(name, rule[1]) for name in names for rule in _ACCOUNT_RULES}
+     allowed.update((policy.target, rule[1]) for rule in _HOST_RULES)
++    allowed.update((policy.target, code) for code in ("stop_failed", "stop_inbox_unavailable"))
++    if len(findings) > len(allowed):
++        raise ValueError("invalid_group_a_summary")
+     seen, rows = set(), []
+     for row in findings:
+         if type(row) is not tuple or len(row) != 3:
+diff --git a/services/control/group_a_systemd_policy.py b/services/control/group_a_systemd_policy.py
+index d333c9010..f57edbfcf 100644
+--- a/services/control/group_a_systemd_policy.py
++++ b/services/control/group_a_systemd_policy.py
+@@ -47,14 +47,12 @@ def render_group_a_policy(release: str) -> GroupAPolicy:
+         "[Unit]\n"
+         "Description=CryptKeep Group A paper simulation\n"
+         f"Wants={' '.join(services)}\n"
+-        "JobTimeoutSec=50s\n"
+-        "\n[Install]\n"
+-        "WantedBy=multi-user.target\n"
++        "JobTimeoutSec=40s\n"
+     )
+     stop_policy = (
+         "[Unit]\n"
+         f"PartOf={target}\n"
+-        "JobTimeoutSec=50s\n"
++        "JobTimeoutSec=40s\n"
+     )
+     restart_policy = (
+         "StartLimitIntervalSec=300s\n"
+diff --git a/tests/test_group_a_systemd_policy.py b/tests/test_group_a_systemd_policy.py
+index 7284bb836..f4d402b2d 100644
+--- a/tests/test_group_a_systemd_policy.py
++++ b/tests/test_group_a_systemd_policy.py
+@@ -26,8 +26,8 @@ def test_frozen_membership_is_reused_for_boot_and_stop():
+     assert policy.target == "cbp-group-a-frozen42.target"
+     assert set(target["Unit"]["Wants"].split()) == expected
+     assert set(target["Unit"]) == {"description", "wants", "jobtimeoutsec"}
+-    assert target["Unit"]["JobTimeoutSec"] == "50s"
+-    assert target["Install"]["WantedBy"] == "multi-user.target"
++    assert target["Unit"]["JobTimeoutSec"] == "40s"
++    assert "Install" not in target
+     assert len(policy.services) == len(expected) == 21
+     assert set(policy.services) == expected
+     assert policy.stop_argv == (
+@@ -46,7 +46,7 @@ def test_every_member_has_bounded_restart_stop_and_its_own_failure_route():
+         assert hook == f"cbp-group-a-frozen42-failed@{unit[:-8]}.service"
+         drop_in = _parse(files[f"{unit}.d/50-group-a-lifecycle.conf"])
+         assert dict(drop_in["Unit"]) == {
+-            "partof": policy.target, "jobtimeoutsec": "50s", "onfailure": hook,
++            "partof": policy.target, "jobtimeoutsec": "40s", "onfailure": hook,
+             "onfailurejobmode": "fail",
+             "startlimitintervalsec": "300s", "startlimitburst": "4",
+         }
+@@ -56,7 +56,7 @@ def test_every_member_has_bounded_restart_stop_and_its_own_failure_route():
+         }
+     failure = _parse(files["cbp-group-a-frozen42-failed@.service.d/50-group-a-lifecycle.conf"])
+     assert dict(failure["Unit"]) == {
+-        "partof": policy.target, "jobtimeoutsec": "50s",
++        "partof": policy.target, "jobtimeoutsec": "40s",
+         "requisite": policy.target, "after": policy.target,
+     }
+     assert dict(failure["Service"]) == stop
+diff --git a/tests/test_op_control_surface.py b/tests/test_op_control_surface.py
+index c8c2a485d..8c6392d3b 100644
+--- a/tests/test_op_control_surface.py
++++ b/tests/test_op_control_surface.py
+@@ -93,6 +93,7 @@ def test_op_service_ctl_list_fallback_includes_ops_risk_gate(monkeypatch):
+ 
+ 
+ def test_op_stop_everything_precedence(monkeypatch):
++    monkeypatch.setattr(op, "_stop_group_a", lambda: {"ok": True})
+     monkeypatch.setattr(op, "_system_guard_halting", lambda reason: {"ok": True, "payload": {"state": "HALTING", "reason": reason}})
+     monkeypatch.setattr(op, "_script_call", lambda script, *args: {"ok": True, "script": script, "args": list(args)})
+     monkeypatch.setattr(op, "_service_ctl_all", lambda action: {"ok": True, "action": action})
+@@ -101,6 +102,7 @@ def test_op_stop_everything_precedence(monkeypatch):
+     assert payload.get("ok") is True
+     assert payload.get("precedence") == [
+         "system_guard.set_state(HALTING)",
++        "group_a.stop",
+         "stop_bot.py(--all)",
+         "service_ctl.stop_all",
+         "supervisor_ctl.stop(hard)",
+diff --git a/docs/group_a_stop_inbox.md b/docs/group_a_stop_inbox.md
+new file mode 100644
+index 000000000..5b90adea4
+--- /dev/null
++++ b/docs/group_a_stop_inbox.md
+@@ -0,0 +1,42 @@
++# Group A stop-failure notification (T2, offline design)
++
++The operator always gets the stop result. Exit 2 is not converted to success when an alert is queued. The watcher never accepts commands from the inbox.
++
++The Linux deployment prerequisite is a release-specific slot at /var/lib/cryptkeep/stop-inbox/<release>/stop_failed.slot. Its ancestors must be real, root-owned directories without group/other write access. The slot must be a single-link regular file, owned by the account invoking the stop command, mode 0640, group readable by the watcher, initialized to 32 ASCII zeroes. Do not reset a slot on restart. The operator must not have access to the watcher's private cursor directory. No host provisioning is performed by this change.
++
++Writing a new random generation under a nonblocking file lock and syncing it produces queued_not_delivered. A missing, unsafe, busy or unsynced slot leaves operator_receipt_only. Unacknowledged failures coalesce: the slot is not an audit log or a per-request delivery counter. Each caller retains its individual stop result.
++
++The periodic summary includes stop_failed when the slot differs from its private acknowledgment. The watcher replaces and syncs that acknowledgment only after the summary transport confirms acceptance. A newer generation remains pending. A crash after remote acceptance but before local acknowledgment may cause a duplicate. Slack acceptance does not prove a person saw the alert. Missing or invalid inbox evidence produces stop_inbox_unavailable rather than a healthy reading. A stopped watcher cannot send until it runs again. The legacy watch-once diagnostic is not this delivery path.
++
++## Proposed stop authorization (review only; not installed)
++
++Render the following rule text offline from the accepted combined release's
++literal stop roster. No prefix matching, shell invocation, live discovery,
++start/restart, enable, or unit-file management permission. The principal must
++be the dedicated owner-approved operator, not the watcher or a shared login.
++No production principal or combined release is selected here.
++
++```javascript
++polkit.addRule(function(action, subject) {
++    var operator = __OPERATOR_JSON__;
++    var units = __STOP_UNITS_JSON__;
++    if (subject.user === operator &&
++        action.id === "org.freedesktop.systemd1.manage-units" &&
++        action.lookup("verb") === "stop" &&
++        units.indexOf(action.lookup("unit")) !== -1) {
++        return polkit.Result.YES;
++    }
++    return polkit.Result.NOT_HANDLED;
++});
++```
++
++Substitute a JSON string for the operator and a JSON array for units, taken
++from the independently reviewed policy's stop_argv[4:] after verifying the
++first four elements equal ("systemctl", "--system", "stop", "--"). Review
++the expanded list including failure instances and the T1 timer; do not use
++the T2-only roster for a combined release. NOT_HANDLED grants nothing here;
++other host policies or administrator privileges can independently grant access.
++Before commissioning, check effective rules and negative cases on the intended
++systemd/polkit versions. Per-unit authorization also permits stopping individual
++listed units; it cannot enforce an all-or-nothing operator batch. If individual
++stops are unacceptable, do not install this rule.
+diff --git a/scripts/run_group_a_ctl.py b/scripts/run_group_a_ctl.py
+new file mode 100644
+index 000000000..9ea597c09
+--- /dev/null
++++ b/scripts/run_group_a_ctl.py
+@@ -0,0 +1,79 @@
++"""Stop or inspect only the unit roster rendered for a Group A paper release."""
++import argparse
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++if __name__ == "__main__":
++    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from services.control.group_a_systemd_policy import render_group_a_policy
++
++
++def control(mode, release, *, command=subprocess.run):
++    if mode not in ("stop", "status"):
++        raise ValueError("invalid mode")
++    policy = render_group_a_policy(release)
++    units = policy.stop_argv[4:]
++    states = dict.fromkeys(units, "unknown")
++    options = dict(stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
++                   stdout=subprocess.PIPE, text=True, check=False)
++    stopped = True
++    if mode == "stop":
++        try:
++            stopped = command(policy.stop_argv, timeout=50, **options).returncode == 0
++        except (OSError, subprocess.SubprocessError):
++            stopped = False
++    try:
++        result = command(("systemctl", "--system", "show", "--property=Id,LoadState,ActiveState",
++                          "--", *units), timeout=8, **options)
++        if result.returncode == 0:
++            seen = set()
++            for block in result.stdout.strip().split("\n\n"):
++                pairs = [line.split("=", 1) for line in block.splitlines() if "=" in line]
++                fields = dict(pairs)
++                if sum(key == "Id" for key, _ in pairs) != 1:
++                    states = dict.fromkeys(units, "unknown")
++                    break
++                name = fields.get("Id")
++                if name not in states:
++                    continue
++                state = fields.get("ActiveState")
++                if (len(fields) == len(pairs) and name not in seen and fields.get("LoadState") == "loaded" and state in
++                        {"active", "inactive", "failed", "activating", "deactivating", "reloading", "maintenance"}):
++                    states[name] = state
++                else:
++                    states[name] = "unknown"
++                seen.add(name)
++    except (OSError, subprocess.SubprocessError):
++        pass
++    ok = stopped and all(s == "inactive" if mode == "stop" else s != "unknown" for s in states.values())
++    return (0 if ok else 2), {"release": release, "mode": mode, "states": states, "ok": ok,
++                              "finding": None if ok else ("stop_failed" if mode == "stop" else "status_unknown"),
++                              "notification": "operator_receipt_only" if mode == "stop" and not ok else None}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("mode", choices=("stop", "status"))
++    parser.add_argument("release")
++    args = parser.parse_args()
++    try:
++        rc, receipt = control(args.mode, args.release)
++    except ValueError as exc:
++        parser.error(str(exc))
++    if receipt["finding"] == "stop_failed":
++        from services.alerts.group_a_stop_inbox import release_inbox, mark
++        try:
++            with release_inbox(args.release) as inbox:
++                mark(inbox)
++            receipt["notification"] = "queued_not_delivered"
++        except (OSError, ValueError):
++            pass  # Keep the operator receipt and the nonzero stop result.
++    print(json.dumps(receipt, sort_keys=True))
++    return rc
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/services/alerts/group_a_stop_inbox.py b/services/alerts/group_a_stop_inbox.py
+new file mode 100644
+index 000000000..b690096b8
+--- /dev/null
++++ b/services/alerts/group_a_stop_inbox.py
+@@ -0,0 +1,87 @@
++"""One coalescing stop-failure episode per paper release, never an instruction to stop."""
++from contextlib import ExitStack, contextmanager
++import fcntl
++import os
++import re
++import secrets
++import stat
++
++from services.alerts.group_a_observations import _directory
++from services.control.group_a_systemd_policy import render_group_a_policy
++
++
++@contextmanager
++def release_inbox(release):
++    render_group_a_policy(release)
++    with ExitStack() as stack:
++        directory = None
++        for name in ("/", "var", "lib", "cryptkeep", "stop-inbox", release):
++            directory = stack.enter_context(_directory((name,), parent=directory))
++            info = os.fstat(directory)
++            if info.st_uid != 0 or info.st_mode & 0o022:
++                raise ValueError("unsafe_stop_inbox")
++        yield directory
++
++
++def _slot(parent, write):
++    flags = os.O_RDWR if write else os.O_RDONLY
++    fd = os.open("stop_failed.slot", flags | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
++    try:
++        info = os.fstat(fd)
++        if (not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o640
++                or info.st_nlink != 1 or info.st_size != 32 or (write and info.st_uid != os.geteuid())):
++            raise ValueError("unsafe_stop_slot")
++        fcntl.flock(fd, (fcntl.LOCK_EX if write else fcntl.LOCK_SH) | fcntl.LOCK_NB)
++        if write:
++            token = secrets.token_hex(16)
++            if os.pwrite(fd, token.encode("ascii"), 0) != 32:
++                raise OSError("short_stop_slot_write")
++            os.fsync(fd)
++            return token
++        raw = os.pread(fd, 32, 0)
++        if not re.fullmatch(b"[0-9a-f]{32}", raw):
++            raise ValueError("invalid_stop_slot")
++        return None if raw == b"0" * 32 else raw.decode("ascii")
++    finally:
++        os.close(fd)
++
++
++def mark(parent):
++    return _slot(parent, True)
++
++
++def read(parent):
++    return _slot(parent, False)
++
++
++def acknowledged(directory):
++    try:
++        fd = os.open("stop_failed.ack", os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=directory)
++    except FileNotFoundError:
++        return None
++    with os.fdopen(fd, "rb") as stream:
++        info = os.fstat(fd)
++        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
++                or info.st_nlink != 1 or stat.S_IMODE(info.st_mode) != 0o600):
++            raise ValueError("unsafe_stop_ack")
++        raw = stream.read(33)
++        if not re.fullmatch(b"[0-9a-f]{32}", raw):
++            raise ValueError("invalid_stop_ack")
++        return raw.decode("ascii")
++
++
++def acknowledge(directory, token):
++    temp = ".stop_ack_" + secrets.token_hex(8)
++    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=directory)
++    try:
++        with os.fdopen(fd, "wb") as stream:
++            stream.write(token.encode("ascii"))
++            stream.flush()
++            os.fsync(stream.fileno())
++        os.replace(temp, "stop_failed.ack", src_dir_fd=directory, dst_dir_fd=directory)
++        os.fsync(directory)
++    finally:
++        try:
++            os.unlink(temp, dir_fd=directory)
++        except FileNotFoundError:
++            pass
+diff --git a/tests/test_t2_group_a_ctl.py b/tests/test_t2_group_a_ctl.py
+new file mode 100644
+index 000000000..06e51e8de
+--- /dev/null
++++ b/tests/test_t2_group_a_ctl.py
+@@ -0,0 +1,71 @@
++import subprocess
++import pytest
++
++from services.control.group_a_systemd_policy import render_group_a_policy
++
++
++@pytest.mark.parametrize("mode,stop_rc,state,expected", [
++    ("stop", 0, "inactive", 0), ("stop", 1, "inactive", 2),
++    ("stop", 0, "active", 2), ("stop", 0, None, 2),
++    ("status", 0, "inactive", 0), ("status", 0, None, 2),
++])
++def test_controller(mode, stop_rc, state, expected):
++    from scripts.run_group_a_ctl import control
++    p = render_group_a_policy("frozen421")
++    units = p.stop_argv[4:]
++    calls = []
++    def command(argv, **kwargs):
++        calls.append(tuple(argv))
++        if "stop" in argv:
++            return subprocess.CompletedProcess(argv, stop_rc, "")
++        return subprocess.CompletedProcess(argv, 0, "\n\n".join(
++            f"Id={u}\nLoadState=loaded\nActiveState={state}" for u in units if state))
++    rc, result = control(mode, "frozen421", command=command)
++    assert rc == expected
++    assert len(calls) == (2 if mode == "stop" else 1)
++    if mode == "stop":
++        assert calls[0] == p.stop_argv
++    assert calls[-1][-len(units):] == units
++    assert set(result["states"]) == set(units)
++
++
++def test_malformed_release_calls_nothing():
++    from scripts.run_group_a_ctl import control
++    with pytest.raises(ValueError):
++        control("stop", "../release", command=lambda *a, **k: pytest.fail("called"))
++
++
++def test_overlapping_stops_report_own_outcome_without_claiming_delivery():
++    from concurrent.futures import ThreadPoolExecutor
++    from threading import Barrier
++    from scripts.run_group_a_ctl import control
++    release = "frozen421"
++    policy = render_group_a_policy(release)
++    watcher = f"cbp-group-a-{release}-watcher.service"
++    overlap = Barrier(2)
++    def attempt(denied):
++        def command(argv, **kwargs):
++            if tuple(argv) == policy.stop_argv:
++                overlap.wait(timeout=3)
++                return subprocess.CompletedProcess(argv, int(denied), "")
++            blocks = [f"Id={u}\nLoadState=loaded\nActiveState=inactive" for u in policy.stop_argv[4:]]
++            return subprocess.CompletedProcess(argv, 0, "\n\n".join(blocks))
++        return control("stop", release, command=command)
++    with ThreadPoolExecutor(max_workers=2) as pool:
++        success, failure = pool.map(attempt, [False, True])
++    assert success[0] == 0 and success[1]["finding"] is None
++    assert failure[0] == 2 and failure[1]["finding"] == "stop_failed"
++    assert failure[1]["states"][watcher] == "inactive"
++    assert failure[1]["notification"] == "operator_receipt_only"
++
++
++def test_contradictory_properties_cannot_confirm_stop():
++    from scripts.run_group_a_ctl import control
++    release = "frozen421"
++    p = render_group_a_policy(release)
++    def command(argv, **kwargs):
++        blocks = [f"Id={u}\nLoadState=loaded\nActiveState=inactive" for u in p.stop_argv[4:]]
++        blocks[0] = blocks[0].replace("ActiveState=", "ActiveState=active\nActiveState=")
++        return subprocess.CompletedProcess(argv, 0, "\n\n".join(blocks))
++    rc, result = control("stop", release, command=command)
++    assert rc == 2 and result["states"][p.target] == "unknown"
+diff --git a/tests/test_t2_operator_stop.py b/tests/test_t2_operator_stop.py
+new file mode 100644
+index 000000000..bc1caa72d
+--- /dev/null
++++ b/tests/test_t2_operator_stop.py
+@@ -0,0 +1,50 @@
++import json
++import subprocess
++from scripts import op
++
++
++def test_discovery_stops_valid_releases_despite_one_failure(tmp_path, monkeypatch):
++    monkeypatch.delenv("CBP_GROUP_A_RELEASES", raising=False)
++    for release in ("frozen41", "frozen42"):
++        (tmp_path / release).mkdir()
++    calls = []
++    def invoke(cmd, *, timeout):
++        release = cmd[-1]
++        assert cmd[-3].endswith("/run_group_a_ctl.py") and cmd[-2] == "stop"
++        calls.append(release)
++        if release == "frozen41":
++            raise subprocess.TimeoutExpired(cmd, timeout)
++        from services.control.group_a_systemd_policy import render_group_a_policy
++        states = dict.fromkeys(render_group_a_policy(release).stop_argv[4:], "inactive")
++        return 0, json.dumps(dict(release=release, mode="stop", ok=True, states=states)), ""
++    monkeypatch.setattr(op, "_run", invoke)
++    result = op._stop_group_a(tmp_path)
++    assert calls == ["frozen41", "frozen42"]
++    assert not result["ok"] and result["releases"]["frozen42"]["ok"]
++
++
++def test_override_invalid_and_duplicate_never_hide_failure(tmp_path, monkeypatch):
++    monkeypatch.setenv("CBP_GROUP_A_RELEASES", "frozen42,../invalid,frozen42")
++    calls = []
++    def fake(cmd, *, timeout):
++        calls.append(cmd[-1])
++        return 0, '{"ok":true}', ""
++    monkeypatch.setattr(op, "_run", fake)
++    result = op._stop_group_a(tmp_path)
++    assert calls == ["frozen42"] and not result["ok"] and result["inventory_errors"]
++    assert not result["releases"]["frozen42"]["ok"]
++
++
++def test_unknown_inventory_does_not_prevent_legacy_stops(tmp_path, monkeypatch):
++    monkeypatch.delenv("CBP_GROUP_A_RELEASES", raising=False)
++    real = op._stop_group_a
++    monkeypatch.setattr(op, "_stop_group_a", lambda: real(tmp_path / "missing"))
++    calls = []
++    def fake(*args, **kwargs):
++        calls.append(args)
++        return {"ok": True}
++    for name in ("_system_guard_halting", "_script_call", "_service_ctl_all", "_clean"):
++        monkeypatch.setattr(op, name, fake)
++    result = op._stop_everything()
++    assert not result["ok"] and result["group_a"]["inventory_errors"]
++    assert ("stop_bot.py", "--all") in calls and ("watchdog_ctl.py", "stop", "--hard") in calls
+diff --git a/tests/test_t2_stop_inbox.py b/tests/test_t2_stop_inbox.py
+new file mode 100644
+index 000000000..41c636a5b
+--- /dev/null
++++ b/tests/test_t2_stop_inbox.py
+@@ -0,0 +1,92 @@
++import os
++import pytest
++from tests.test_group_a_summary_delivery import cursor, REQUEST, observation
++from services.alerts.group_a_summary_delivery import deliver_summary
++
++
++def test_replay_and_concurrent_arrival(cursor, tmp_path):
++    from services.alerts.group_a_stop_inbox import mark, read
++    fd, _ = cursor
++    slot = tmp_path / "stop_failed.slot"
++    slot.write_bytes(b"0" * 32)
++    slot.chmod(0o640)
++    parent = os.open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        first = mark(parent)
++        sent = []
++        def cycle(n, accepted, replace=False):
++            def send(release, stamp, findings, *a, **kw):
++                sent.extend(code for _, code, _ in findings)
++                if replace:
++                    mark(parent)
++                return accepted
++            return deliver_summary(REQUEST, fd, observation(n), cfg={}, deadline=40, send=send,
++                                   stop_token=read(parent))
++        assert cycle(1, False)["outcome"] == "unconfirmed"
++        assert cycle(2, True, True)["outcome"] == "slack_accepted"
++        assert read(parent) != first
++        assert cycle(3, True)["outcome"] == "slack_accepted"
++        cycle(4, True)
++        assert sent.count("stop_failed") == 3
++        slot.chmod(0o660)
++        with pytest.raises(ValueError):
++            mark(parent)
++        slot.unlink()
++        slot.symlink_to(tmp_path / "other")
++        with pytest.raises(OSError):
++            mark(parent)
++    finally:
++        os.close(parent)
++
++
++def test_invalid_ack_does_not_suppress_other_alerts(cursor):
++    fd, path = cursor
++    (path/"stop_failed.ack").write_bytes(b"bad")
++    seen = []
++    def send(release, stamp, rows, *a, **kw):
++        seen.extend(code for _, code, _ in rows)
++        return True
++    deliver_summary(REQUEST, fd, observation(1), cfg={}, deadline=40, send=send,
++                    stop_token="a"*32)
++    assert set(seen) >= {"disk_high", "stop_inbox_unavailable"}
++    assert (path/"stop_failed.ack").read_bytes() == b"bad"
++
++
++def test_contended_slot_is_not_reported_as_written(tmp_path):
++    import fcntl
++    from services.alerts.group_a_stop_inbox import mark
++    slot = tmp_path/"stop_failed.slot"
++    slot.write_bytes(b"0"*32)
++    slot.chmod(0o640)
++    parent = os.open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        with slot.open("rb") as held:
++            fcntl.flock(held, fcntl.LOCK_EX)
++            with pytest.raises(BlockingIOError):
++                mark(parent)
++        assert slot.read_bytes() == b"0"*32
++    finally:
++        os.close(parent)
++
++
++def test_stop_cli_never_reports_delivery(tmp_path, monkeypatch, capsys):
++    from contextlib import nullcontext
++    import json
++    from scripts import run_group_a_ctl as ctl
++    from services.alerts import group_a_stop_inbox as inbox
++    monkeypatch.setattr("sys.argv", ["ctl", "stop", "frozen42"])
++    monkeypatch.setattr(ctl, "control", lambda *a: (2, {"finding":"stop_failed",
++                                                      "notification":"operator_receipt_only"}))
++    fd = os.open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        monkeypatch.setattr(inbox, "release_inbox", lambda release: nullcontext(fd))
++        assert ctl.main() == 2
++        assert json.loads(capsys.readouterr().out)["notification"] == "operator_receipt_only"
++        slot = tmp_path/"stop_failed.slot"
++        slot.write_bytes(b"0"*32)
++        slot.chmod(0o640)
++        assert ctl.main() == 2
++        assert json.loads(capsys.readouterr().out)["notification"] == "queued_not_delivered"
++        assert inbox.read(fd) is not None
++    finally:
++        os.close(fd)
+diff --git a/tests/test_t2_stop_linux_and_roster.py b/tests/test_t2_stop_linux_and_roster.py
+new file mode 100644
+index 000000000..1bb4996e3
+--- /dev/null
++++ b/tests/test_t2_stop_linux_and_roster.py
+@@ -0,0 +1,90 @@
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++import pytest
++
++
++@pytest.mark.skipif(not os.environ.get("CBP_T2_COMBINED_RENDERER"), reason="requires offline combined renderer")
++def test_combined_stop_command(monkeypatch):
++    import runpy
++    from scripts import run_group_a_ctl as ctl
++
++    render = runpy.run_path(os.environ["CBP_T2_COMBINED_RENDERER"])["render_group_a_policy"]
++    release = "frozen42"
++    policy = render(release)
++    prefix = f"cbp-group-a-{release}"
++    timer = prefix + "-rules-refresh.timer"
++    refresh = prefix + "-rules-refresh.service"
++    text = dict(policy.files)[policy.target]
++    wants, = [l[6:].split() for l in text.splitlines() if l.startswith("Wants=")]
++    assert timer in wants and refresh not in wants
++    assert "JobTimeoutSec=40s" in text and "[Install]" not in text
++    expected = {policy.target, timer, *policy.services, *policy.failure_services}
++    assert len(expected) == 46 and len(policy.services) == len(policy.failure_services) == 22
++    assert refresh in expected and f"{prefix}-failed@{refresh[:-8]}.service" in expected
++    calls = []
++    def fake(argv, **kwargs):
++        calls.append(argv)
++        rows = [f"Id={u}\nLoadState=loaded\nActiveState={'active' if u == timer else 'inactive'}" for u in expected]
++        return subprocess.CompletedProcess(argv, 0, "\n\n".join(rows))
++    monkeypatch.setattr(ctl, "render_group_a_policy", render)
++    rc, receipt = ctl.control("stop", release, command=fake)
++    assert calls[0] == policy.stop_argv and set(calls[0][4:]) == expected
++    assert rc == 2 and receipt["states"][timer] == "active"
++
++
++@pytest.mark.skipif(sys.platform != "linux" or os.geteuid() != 0 or
++                    os.environ.get("CBP_ISOLATED_UID_FIXTURE") != "1",
++                    reason="requires opt-in disposable Linux root fixture")
++def test_distinct_inbox_principals(tmp_path):
++    from services.alerts.group_a_stop_inbox import mark, read, acknowledge, acknowledged
++
++    writer, watcher, other, readers = 60041, 60042, 60043, 60044
++    inbox, cursor = tmp_path/"inbox", tmp_path/"cursor"
++    inbox.mkdir()
++    inbox.chmod(0o755)
++    cursor.mkdir()
++    os.chown(cursor, watcher, watcher)
++    cursor.chmod(0o700)
++    slot = inbox/"stop_failed.slot"
++    slot.write_bytes(b"0"*32)
++    os.chown(slot, writer, readers)
++    slot.chmod(0o640)
++    tmp_path.chmod(0o711)
++    def exercise(uid):
++        # Enter fixture before dropping privileges; reopen both child paths afterwards.
++        os.chdir(tmp_path)
++        os.setgroups([readers] if uid == watcher else [])
++        os.setgid(uid)
++        os.setuid(uid)
++        fd = os.open("inbox", os.O_RDONLY | os.O_DIRECTORY)
++        if uid == writer:
++            mark(fd)
++            with pytest.raises(PermissionError):
++                os.open("cursor", os.O_RDONLY | os.O_DIRECTORY)
++        elif uid == watcher:
++            token = read(fd)
++            assert token is not None
++            with pytest.raises(PermissionError):
++                mark(fd)
++            with pytest.raises(PermissionError):
++                Path("inbox/stop_failed.slot").unlink()
++            private = os.open("cursor", os.O_RDONLY | os.O_DIRECTORY)
++            acknowledge(private, token)
++            assert acknowledged(private) == token
++        else:
++            with pytest.raises(PermissionError):
++                read(fd)
++    for uid in (writer, watcher, other):
++        pid = os.fork()
++        if not pid:
++            try:
++                exercise(uid)
++            except BaseException:
++                import traceback
++                traceback.print_exc()
++                os._exit(1)
++            os._exit(0)
++        assert os.waitpid(pid, 0)[1] == 0
+diff --git a/tests/test_t2_support_failure.py b/tests/test_t2_support_failure.py
+new file mode 100644
+index 000000000..279644406
+--- /dev/null
++++ b/tests/test_t2_support_failure.py
+@@ -0,0 +1,55 @@
++import subprocess
++
++import pytest
++
++from services.alerts import group_a_alert_entrypoints as alerts
++from services.control.group_a_systemd_policy import render_group_a_policy
++from services.control.group_a_unit_composition import ENTRYPOINTS, compose_group_a_units
++
++
++@pytest.mark.parametrize("role", ["publisher", "watcher", "backup"])
++def test_support_failure_routes_to_alert_not_stop(role, monkeypatch):
++    release = "frozen42"
++    prefix = f"cbp-group-a-{release}"
++    instance = f"{prefix}-{role}"
++    unit = instance + ".service"
++    policy = render_group_a_policy(release)
++    rendered = compose_group_a_units(release, service_user="cbp-ga-paper", alert_user="cbp-ga-alert",
++                                     runtime_sources={path: "a"*64 for path in ENTRYPOINTS})
++    files = dict(rendered.files)
++    dropin = files[unit + ".d/50-group-a-lifecycle.conf"]
++    handler = prefix + "-failed@.service"
++    assert f"OnFailure={prefix}-failed@{instance}.service" in dropin.splitlines()
++    assert dict(rendered.launch_args)[handler][-3:] == ("terminal", release, "%i")
++    observed = []
++    def send(**kwargs):
++        observed.append(kwargs["payload"])
++        return {"ok": True, "channels": [{"channel":"slack", "ok":True, "status":200}]}
++    monkeypatch.setattr(alerts, "send_group_a_slack", send)
++    monkeypatch.setattr(subprocess, "Popen", lambda *a, **kw: pytest.fail("unexpected subprocess"))
++    assert alerts.deliver_terminal_alert(release, instance, cfg={}) == "slack_accepted"
++    assert observed == [{"scope":unit, "condition":"terminal_service_failure"}]
++    assert unit in policy.stop_argv  # Explicit group stop is a separate path.
++
++
++def test_rendered_watcher_private_write_boundary():
++    from pathlib import PurePosixPath
++
++    release = "frozen42"
++    watcher = f"cbp-group-a-{release}-watcher.service"
++    rendered = compose_group_a_units(release, service_user="cbp-ga-paper", alert_user="cbp-ga-alert",
++                                     runtime_sources={path: "a"*64 for path in ENTRYPOINTS})
++    files = dict(rendered.files)
++    fragments = [files[watcher], *(files[k] for k in sorted(files) if k.startswith(watcher + ".d/"))]
++    lines = "\n".join(fragments).splitlines()
++    assert [v for v in lines if v.startswith("User=")] == ["User=cbp-ga-alert"]
++    assert [v for v in lines if v.startswith("ProtectSystem=")] == ["ProtectSystem=strict"]
++    assert [v for v in lines if v.startswith("ReadWritePaths=")] == [
++        f"ReadWritePaths=/srv/cryptkeep/alert-state/{release}"]
++    slot = PurePosixPath(f"/var/lib/cryptkeep/stop-inbox/{release}/stop_failed.slot")
++    for line in lines:
++        if line.startswith(("InaccessiblePaths=", "TemporaryFileSystem=", "BindPaths=", "BindReadOnlyPaths=")):
++            for raw in line.partition("=")[2].split():
++                parts = raw.lstrip("-+").split(":")
++                destination = parts[1] if line.startswith("Bind") and len(parts) > 1 else parts[0]
++                assert not slot.is_relative_to(destination)
