@@ -165,7 +165,7 @@ def joint_quantities(cash, units, prices, desired, fee, slip):
     raise Incomplete("joint_solution_not_reconciled")
 
 
-def batch(state, target, opens, marks, rules, *, ts, source_ts, interval, terminal=False):
+def batch(state, target, opens, marks, rules, *, ts, source_ts, interval, terminal=False, fill_permissions=None):
     """Plan then commit atomically. Excluded symbols' target is not redistributed."""
     profile = state["profile"]
     fee, slip = profile["fee"], profile["slip"]
@@ -178,6 +178,15 @@ def batch(state, target, opens, marks, rules, *, ts, source_ts, interval, termin
         if not r["eligible"] or s not in opens:
             exclusions.append({"symbol": s, "reason": "ineligible" if not r["eligible"] else "missing_execution_open"})
         else:
+            if fill_permissions is not None:
+                permission = fill_permissions.get(s, {})
+                if any(type(permission.get(side)) is not bool for side in ("buy", "sell")):
+                    raise Incomplete("missing_side_permission:" + s)
+                # Exclude forbidden increases before the cost-coupled sizing equation.
+                if (not permission["buy"] and target[s] * before
+                        > state["units"][s] * number(opens[s], positive=True)):
+                    exclusions.append({"symbol": s, "reason": "venue_event_buy_blocked"})
+                    continue
             executable[s] = r
     prices = {s: number(opens[s], positive=True) for s in executable}
     free = state["cash"] + sum((state["units"][s] * prices[s] for s in prices), ZERO)
@@ -192,6 +201,15 @@ def batch(state, target, opens, marks, rules, *, ts, source_ts, interval, termin
         if not delta:
             continue
         side = "buy" if delta > 0 else "sell"
+        if fill_permissions is not None:
+            allowed = fill_permissions.get(s, {}).get(side)
+            if type(allowed) is not bool:
+                raise Incomplete("missing_side_permission:" + s)
+            if not allowed:
+                if side == "sell":
+                    raise Incomplete("required_market_sell_forbidden:" + s)
+                exclusions.append({"symbol": s, "reason": "venue_event_buy_blocked"})
+                continue
         q = delta if delta > 0 else min(-delta, state["units"][s])
         fill = order(s, side, q, prices[s], executable[s], fee, slip)
         if fill is None:
@@ -273,18 +291,20 @@ def simulate_shared_next_open(frames, target_fn, *, symbols, venue, quote, inter
 
 def simulate_shared_with_trade_context(frames, target_fn, *, symbols, venue, quote, interval_ms,
         initial_cash, fee_bps, slippage_bps, rules, target_contract_id,
-        valuation_marks=None, state=None, terminal_liquidation=False):
+        valuation_marks=None, state=None, terminal_liquidation=False,
+        execution_permissions=None, execution_policy_id=None):
     """Explicit opt-in: copied MODEL fill evidence, not exchange executions."""
     return _simulate(frames, target_fn, symbols=symbols, venue=venue, quote=quote,
         interval_ms=interval_ms, initial_cash=initial_cash, fee_bps=fee_bps,
         slippage_bps=slippage_bps, rules=rules, target_contract_id=target_contract_id,
         valuation_marks=valuation_marks or {}, state=state, terminal_liquidation=terminal_liquidation,
-        decision_trade_context=True)
+        decision_trade_context=True, execution_permissions=execution_permissions,
+        execution_policy_id=execution_policy_id)
 
 
 def _simulate(frames, target_fn, *, symbols, venue, quote, interval_ms, initial_cash,
         fee_bps, slippage_bps, rules, target_contract_id, valuation_marks, state, terminal_liquidation,
-        decision_trade_context=False):
+        decision_trade_context=False, execution_permissions=None, execution_policy_id=None):
     if not isinstance(symbols, (list, tuple)) or not all(isinstance(s, str) and s for s in symbols):
         raise ValueError("explicit_symbols_required")
     symbols = tuple(sorted(symbols))
@@ -302,6 +322,14 @@ def _simulate(frames, target_fn, *, symbols, venue, quote, interval_ms, initial_
     if decision_trade_context:
         profile["decision_trade_context"] = True
         profile["model_event_schema"] = "target-and-pre-units-v1"
+    if execution_permissions is not None:
+        if (not decision_trade_context or not callable(execution_permissions)
+                or not isinstance(execution_policy_id, str) or not execution_policy_id
+                or terminal_liquidation or state is not None):
+            raise ValueError("explicit_fresh_guarded_model_required")
+        profile["execution_permission_policy"] = execution_policy_id
+    elif execution_policy_id is not None:
+        raise ValueError("execution_permission_callback_required")
     frames = deepcopy(frames)
     for i, frame in enumerate(frames):
         ts = timestamp(frame["ts_ms"])
@@ -338,8 +366,15 @@ def _simulate(frames, target_fn, *, symbols, venue, quote, interval_ms, initial_
                 if pending["execution_ms"] != ts or pending["signal_ms"] + interval_ms != ts:
                     raise ValueError("pending_decision_time_mismatch")
                 pre_units = deepcopy(state["units"]) if decision_trade_context else None
+                permissions = execution_permissions(ts) if execution_permissions is not None else None
+                if execution_permissions is not None and (not isinstance(permissions, dict)
+                        or set(permissions) != set(symbols)
+                        or any(not isinstance(p, dict) or set(p) != {"buy", "sell"}
+                               or any(type(v) is not bool for v in p.values()) for p in permissions.values())):
+                    raise Incomplete("explicit_execution_side_permissions_required")
                 state = batch(state, pending["weights"], frame["open"], opening, rules,
-                              ts=ts, source_ts=pending["signal_ms"], interval=interval_ms)
+                              ts=ts, source_ts=pending["signal_ms"], interval=interval_ms,
+                              fill_permissions=permissions)
                 if decision_trade_context:
                     state["events"][-1].update({"target_weights": deepcopy(pending["weights"]),
                                                 "pre_batch_units": pre_units})

@@ -27,13 +27,19 @@ def test_github_auth_runbook_keeps_token_handling_out_of_repo_and_chat() -> None
     assert "Do not paste GitHub tokens into chat, docs, work logs, commits, screenshots" in text
     assert "Do not store tokens in this repository or under `.cbp_state/`." in text
     assert "Prefer browser login for local interactive recovery." in text
-    assert "never into Codex/chat" in text
+    assert (
+        "If a token must be used, paste it only into the GitHub CLI prompt or a local "
+        "OS credential manager prompt, never into chat."
+    ) in text
 
 
-def test_github_auth_runbook_separates_local_gh_from_codex_connector() -> None:
+def test_github_auth_runbook_separates_local_gh_from_assistant_connector() -> None:
     text = _flat()
 
-    assert "ChatGPT Codex Connector/GitHub app and the local `gh` CLI as separate auth surfaces" in text
+    assert (
+        "Treat the GitHub connector in the assistant app and the local `gh` CLI as "
+        "separate auth surfaces."
+    ) in text
     assert "Fixing one does not prove the other is authenticated." in text
     assert "not evidence that a repo patch is wrong" in text
 
