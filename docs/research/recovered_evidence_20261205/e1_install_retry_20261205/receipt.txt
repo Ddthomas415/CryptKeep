@@ -1,0 +1,58 @@
+2026-12-05T12:51:05Z Begin approved E1 v5.5 install only; one host pass; no other services or scheduled jobs changed
+2026-12-05T12:51:05Z Preflight PASS: inactive timer/service, no E1 process/job, baseline collector/evaluator/units match, Python 3.12.3, output available bytes=31400783872
+2026-12-05T12:51:05Z Baseline backup prepared in owned scratch and verified
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+README.md: OK
+admission_repeat_x50.txt: OK
+admission_tests_against_v5_4_collector.txt: OK
+cryptkeep-e1-collector.service: OK
+cryptkeep-e1-collector.timer: OK
+demo_review_after_v5_5.txt: OK
+demo_review_findings.py: OK
+e1_collector.py: OK
+e1_eval.py: OK
+test_e1_collector.py: OK
+test_e1_eval.py: OK
+test_output_py312.txt: OK
+test_output_py313.txt: OK
+2026-12-05T12:51:06Z Package hashes PASS; starting only DiskGuardTests in scratch
+test_admission_not_held_during_response_or_caller_on_start (test_e1_collector.DiskGuardTests.test_admission_not_held_during_response_or_caller_on_start)
+The lock covers only the step up to the start time: a slow response and the caller's on_start run ... ok
+test_admission_released_when_transport_fails_before_start (test_e1_collector.DiskGuardTests.test_admission_released_when_transport_fails_before_start) ... ok
+test_budget_trip_stops_every_writer_and_fails_the_day (test_e1_collector.DiskGuardTests.test_budget_trip_stops_every_writer_and_fails_the_day) ... ok
+test_defaults (test_e1_collector.DiskGuardTests.test_defaults) ... ok
+test_failed_final_save_never_publishes_run_end (test_e1_collector.DiskGuardTests.test_failed_final_save_never_publishes_run_end)
+Fail the run_end save at each step: open, part-way through the write, after the full write (the fsync ... ok
+test_final_records_never_below_reserve (test_e1_collector.DiskGuardTests.test_final_records_never_below_reserve) ... ok
+test_free_bytes_is_statvfs (test_e1_collector.DiskGuardTests.test_free_bytes_is_statvfs) ... ok
+test_no_new_request_after_trip (test_e1_collector.DiskGuardTests.test_no_new_request_after_trip) ... ok
+test_partial_stop_record_is_charged (test_e1_collector.DiskGuardTests.test_partial_stop_record_is_charged)
+Reviewer fixture: a 2,048-byte ordinary budget and a stop record that fails after 64 bytes. ... ok
+test_request_after_trip_is_refused_without_transport_call (test_e1_collector.DiskGuardTests.test_request_after_trip_is_refused_without_transport_call) ... ok
+test_reserve_trip_with_injected_free_space (test_e1_collector.DiskGuardTests.test_reserve_trip_with_injected_free_space) ... ok
+test_simultaneous_writers (test_e1_collector.DiskGuardTests.test_simultaneous_writers) ... ok
+test_successful_final_save_leaves_no_partial_file (test_e1_collector.DiskGuardTests.test_successful_final_save_leaves_no_partial_file) ... ok
+test_trip_before_start_records_stop_when_final_allowance_fits (test_e1_collector.DiskGuardTests.test_trip_before_start_records_stop_when_final_allowance_fits) ... ok
+test_trip_before_start_writes_nothing_and_fails_the_day (test_e1_collector.DiskGuardTests.test_trip_before_start_writes_nothing_and_fails_the_day) ... ok
+test_trip_waits_for_request_between_check_and_start (test_e1_collector.DiskGuardTests.test_trip_waits_for_request_between_check_and_start)
+Reviewer's order: the worker passes the stop check and pauses before the request starts; another thread ... ok
+test_untripped_run_still_passes_validation (test_e1_collector.DiskGuardTests.test_untripped_run_still_passes_validation) ... ok
+test_write_failure_including_run_end_fails_the_day (test_e1_collector.DiskGuardTests.test_write_failure_including_run_end_fails_the_day) ... ok
+test_write_failure_mid_run_fails_the_day (test_e1_collector.DiskGuardTests.test_write_failure_mid_run_fails_the_day) ... 2026-12-05T12:51:17Z 19-test guard suite PASS
+ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 11.383s
+
+OK
+2026-12-05T12:51:17Z Preflight PASS: inactive timer/service, no E1 process/job, baseline collector/evaluator/units match, Python 3.12.3, output available bytes=31400398848
+2026-12-05T12:51:17Z Backup retained: /opt/cryptkeep-e1/e1_collector.py.pre-v5-5-20261205.bak
+2026-12-05T12:51:17Z Original collector alone replaced and read back: b0f7c4abdc1ab63d791a8450246ae7dacfc7db49a84d10eff35a8684e7d47427
+Created symlink /etc/systemd/system/timers.target.wants/cryptkeep-e1-collector.timer -> /etc/systemd/system/cryptkeep-e1-collector.timer.
+Warning: The unit file, source configuration file or drop-ins of cryptkeep-e1-collector.timer changed on disk. Run 'systemctl daemon-reload' to reload units.
+2026-12-05T12:51:17Z INSTALL PASS: existing timer enabled and active; next=2026-12-06T00:00:00Z; collector service still inactive
+2026-12-05T12:51:17Z Receipt: exit=0 committed=1

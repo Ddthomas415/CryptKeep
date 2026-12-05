@@ -1,0 +1,2 @@
+PASS test_ba65_alternative_properties[whole_target]
+PASS test_ba65_alternative_properties[exempt]

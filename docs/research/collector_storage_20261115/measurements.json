@@ -1,0 +1,74 @@
+{
+ "snapshot_utc": "2026-11-15T18:5xZ",
+ "file_bytes": 45301760,
+ "page_size": 4096,
+ "pages": 11060,
+ "freelist": 0,
+ "dbstat_bytes": {
+  "basis_snapshots": 4112384,
+  "funding_snapshots": 3391488,
+  "idx_basis_snapshots_capture_ts": 1363968,
+  "idx_basis_snapshots_snapshot_id": 614400,
+  "idx_funding_snapshots_capture_ts": 1200128,
+  "idx_funding_snapshots_snapshot_id": 585728,
+  "idx_open_interest_snapshots_capture_ts": 1118208,
+  "idx_open_interest_snapshots_snapshot_id": 638976,
+  "idx_order_book_snapshots_capture_ts": 1118208,
+  "idx_order_book_snapshots_snapshot_id": 585728,
+  "idx_quote_snapshots_capture_ts": 2801664,
+  "idx_quote_snapshots_snapshot_id": 1302528,
+  "idx_raw_funding_source_capture": 229376,
+  "open_interest_snapshots": 3743744,
+  "order_book_snapshots": 6365184,
+  "quote_snapshots": 6819840,
+  "raw_funding_observations": 8994816,
+  "sqlite_autoindex_raw_funding_observations_1": 299008,
+  "sqlite_schema": 12288,
+  "sqlite_sequence": 4096
+ },
+ "rows": {
+  "quote_snapshots": 38179,
+  "order_book_snapshots": 15486,
+  "open_interest_snapshots": 15485,
+  "basis_snapshots": 18818,
+  "funding_snapshots": 16631,
+  "raw_funding_observations": 2190
+ },
+ "per_day_2026_11_13_14": {
+  "quote_snapshots": [
+   542,
+   558
+  ],
+  "order_book_snapshots": [
+   271,
+   279
+  ],
+  "open_interest_snapshots": [
+   271,
+   279
+  ],
+  "basis_snapshots": [
+   271,
+   279
+  ],
+  "funding_snapshots": [
+   0,
+   0
+  ],
+  "raw_funding_observations": [
+   271,
+   279
+  ]
+ },
+ "data_mb_per_day_avg": 1.31,
+ "overhead_factor_file_over_data": 1.47,
+ "file_growth_0427_to_1711Z_bytes": 2531328,
+ "raw_funding_rows_with_funding_rate": 0,
+ "raw_funding_rows": 2190,
+ "quote_identical_payload_share_since_1112": 0.0041,
+ "funding_snapshots_last_capture": "2026-10-29",
+ "capture_range": [
+  "2026-03-18T14:00:00+00:00",
+  "2026-11-15T17:11:46+00:00"
+ ]
+}

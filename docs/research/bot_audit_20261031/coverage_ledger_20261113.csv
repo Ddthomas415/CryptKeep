@@ -113,3 +113,19 @@ core/risk_manager.py,68,S14 read in full,no,no
 core/price_aggregator.py,82,S14 read in full,no,no
 core/symbol_parse.py,22,S14 read in full,no,no
 core/symbols.py,80,S14 read in full,no,no
+dashboard/auth_gate.py,733,S16 read in part (bypass, role gate),no,yes
+dashboard/services/operator.py,360,S16 read in part (allow-list, role),no,yes
+dashboard/pages/60_Operations.py,1255,S16 read in part (config saves, live halt/resume); LP session 1,no,yes
+services/admin/resume_gate.py,137,S16 read in part,no,yes
+services/admin/config_editor.py,265,S2 read in part; S16 save_user_yaml,yes,yes
+scripts/run_strategy_runner.py,76,S17 read in full,yes,no
+scripts/run_paper_engine.py,29,S17 read in full,yes,no
+scripts/run_group_a_quote_publisher.py,51,S17 read in full,yes,no
+scripts/run_group_a_alert.py,157,S18 read in full,no,yes
+services/alerts/group_a_watch.py,159,S18 read 1-118,no,yes
+services/alerts/group_a_delivery.py,246,S18 read 190-240,no,yes
+services/alerts/group_a_supervisor.py,247,S18 read 200-235,no,yes
+scripts/op.py,448,S19 read 233-372,no,yes
+scripts/stop_bot.py,79,S19 read 25-60,no,yes
+scripts/data/run_crypto_edge_collector_loop.py,132,S20 read 39-132,no,no
+services/analytics/crypto_edge_collector_service.py,394,S20 read 253-300, 320-385,no,no

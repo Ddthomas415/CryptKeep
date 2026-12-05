@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptKeep evidence inventory</title>
+<style>
+  :root { color-scheme: light; --paper:#f5f3e8; --ink:#1e2c26; --muted:#4f6158; --line:#c9cec1; --green:#164a39; --light:#e4eee2; --card:#fffdf5; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:radial-gradient(ellipse at 92% 1%,#deece1 0, transparent 44rem),var(--paper); font: 16px/1.5 "Avenir Next","Trebuchet MS",sans-serif; }
+  main { width:min(1320px,100%); margin:auto; padding:2rem clamp(.8rem,3vw,2.5rem) 4rem; }
+  h1 { font:700 clamp(2rem,5vw,4.1rem)/1.06 Georgia,serif; margin:.3em 0 .2em; letter-spacing:-.035em; }
+  h2 { font:700 1.36rem/1.3 Georgia,serif; margin:0 0 .65rem; }
+  p { margin:.45rem 0; }
+  a { color:var(--green); text-underline-offset:.2em; }
+  .eyebrow { letter-spacing:.18em; font-size:.75rem; font-weight:700; color:var(--green); text-transform:uppercase; }
+  .lede { max-width:78ch; color:var(--muted); }
+  .panel { padding:1rem 1.15rem; background:var(--card); border:1px solid var(--line); border-radius:.6rem; margin:1.3rem 0; }
+  .quick, .controls, .foot { display:flex; flex-wrap:wrap; gap:.65rem; align-items:end; }
+  .controls > label { min-width: min(280px,100%); flex:1 1 260px; }
+  label > span { display:block; font-weight:700; margin-bottom:.25rem; }
+  input, select, button { font:inherit; color:var(--ink); background:white; border:1px solid #879c8e; border-radius:.3rem; padding:.45rem .64rem; }
+  input, select { width:100%; }
+  button { cursor:pointer; background:var(--light); }
+  button:disabled { opacity:.45; cursor:default; }
+  .foot { justify-content:space-between; margin:.85rem 0; align-items:center; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th,td { padding:.55rem .58rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--light); color:var(--green); }
+  td:first-child { min-width:9rem; font-weight:600; }
+  td:nth-child(2) { min-width:14rem; }
+  td:last-child { min-width:11rem; overflow-wrap:anywhere; }
+  .small { font-size:.82rem; color:var(--muted); overflow-wrap:anywhere; }
+  summary { cursor:pointer; color:var(--green); }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>
+<main>
+  <header>
+    <div class="eyebrow">Read-only snapshot / research and engineering</div>
+    <h1>CryptKeep evidence inventory</h1>
+    <p class="lede">Look up an idea, experiment, test, or decision before forwarding it. A proposal, saved result, review, and Git commit can point to the same work: rows are references, not unique experiments or passes.</p>
+    <p class="small" id="stamp"></p>
+  </header>
+  <section class="panel">
+    <h2>Start here</h2>
+    <div class="quick" id="chips"></div>
+    <p class="small"><a href="inventory.csv" download>CSV export</a> &middot; <a href="coverage.json">Coverage and parsing limits</a></p>
+  </section>
+  <section aria-labelledby="records">
+    <h2 id="records">Find a record</h2>
+    <div class="controls">
+      <label><span>Keyword or ID</span><input id="q" type="search" placeholder="e.g. residual momentum, O-229, E1, ED-002"></label>
+      <label><span>Evidence category</span><select id="kind"><option value="">All categories</option></select></label>
+    </div>
+    <div class="foot"><span id="count" aria-live="polite"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Category</th><th>Item / ID</th><th>Recorded status or limit</th><th>Source</th></tr></thead><tbody id="body"></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>What this does and does not cover</h2>
+    <p>Local project state, work-log sections, research and symbol ledgers, saved experiment designs and results, scout reports and numbered leads, engineering evidence and named test receipts, test definitions, and matching commit subjects from local refs. Git subjects, historical headings, draft plans and test definitions are not evidence that a run completed or that work was authorized.</p>
+    <p>This does not read live services, private chats, accounts, ignored/raw archives, external research, or unavailable history. Document and receipt discovery uses filenames and structure. A record missing from this view is not evidence the work never happened. An old verdict can have a dated correction; use the source and newest work log.</p>
+    <p>No tests or experiments were run to build this inventory. It is not a replacement for the project queue.</p>
+  </section>
+</main>
+<script>
+const data = /*__INVENTORY__*/;
+const byId = id => document.getElementById(id);
+const q = byId("q"), kind = byId("kind"), body = byId("body");
+const joined = data.rows.map(r => r.join(" ").toLowerCase());
+const order = ["Experiment ledger","Study design","Research evidence","Undecided idea","Proposal or decision artifact",
+  "Queue","Decision record","Project state","Engineering evidence","Test receipt","Work-log test reference",
+  "Test definition","Scout report","Scout lead","Coverage record","Omission record","Historical index","Work-log checkpoint","Git history lead"];
+const rank = name => { const i = order.indexOf(name); return i < 0 ? order.length : i; };
+const indices = data.rows.map((_, i) => i).sort((a,b) => rank(data.rows[a][0])-rank(data.rows[b][0]) || a-b);
+const chips = ["Experiment ledger","Study design","Undecided idea","Proposal or decision artifact","Test receipt","Work-log test reference","Queue","Scout lead"];
+byId("stamp").textContent = "Checked " + data.stats.checked_new_york.slice(0,16).replace("T"," ") +
+  " New York time | " + data.stats.branch + " @ " + data.stats.head.slice(0,9);
+for (const name of order) {
+  if (!data.stats.counts[name]) continue;
+  const option = document.createElement("option");
+  option.value = name; option.textContent = name + " (" + data.stats.counts[name] + ")";
+  kind.append(option);
+  if (chips.includes(name)) {
+    const b = document.createElement("button");
+    b.textContent = name + " (" + data.stats.counts[name] + ")";
+    b.onclick = () => { kind.value = name; q.value = ""; page = 0; refresh(); };
+    byId("chips").append(b);
+  }
+}
+let page = 0, matches = [], pending;
+const size = 60;
+function text(tag, message, clazz) {
+  const el = document.createElement(tag);
+  el.textContent = message;
+  if (clazz) el.className = clazz;
+  return el;
+}
+function refresh() {
+  const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  matches = indices.filter(i => (!kind.value || kind.value === data.rows[i][0]) && terms.every(term => joined[i].includes(term)));
+  paint();
+}
+function paint() {
+  body.replaceChildren();
+  const frag = document.createDocumentFragment();
+  for (const i of matches.slice(page*size,(page+1)*size)) {
+    const [category,id,title,status,path,line,detail] = data.rows[i], tr = document.createElement("tr");
+    const titleCell = text("td",title), source = document.createElement("td");
+    if (id) titleCell.append(text("div",id,"small"));
+    if (detail) {
+      const d = document.createElement("details");
+      d.append(text("summary","Details"),text("p",detail,"small"));
+      titleCell.append(d);
+    }
+    if (path) {
+      const link = text("a",path+(line ? ":"+line : ""),"small");
+      link.href = data.root + "/" + path.split("/").map(encodeURIComponent).join("/") + (line ? "#L"+line : "");
+      source.append(link);
+    } else {
+      source.append(text("code",id,"small"));
+    }
+    tr.append(text("td",category),titleCell,text("td",status),source);
+    frag.append(tr);
+  }
+  body.append(frag);
+  byId("count").textContent = matches.length
+    ? "Showing " + (page*size+1) + "–" + Math.min((page+1)*size,matches.length) + " of " + matches.length.toLocaleString() + " references"
+    : "No matches in indexed records.";
+  byId("prev").disabled = page === 0;
+  byId("next").disabled = (page+1)*size >= matches.length;
+}
+q.oninput = () => { clearTimeout(pending); pending = setTimeout(() => {page = 0; refresh();}, 75); };
+kind.onchange = () => {page = 0; refresh();};
+byId("prev").onclick = () => {page -= 1; paint();};
+byId("next").onclick = () => {page += 1; paint();};
+refresh();
+</script>
+</html>

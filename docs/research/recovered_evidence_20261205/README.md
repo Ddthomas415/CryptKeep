@@ -1,0 +1,25 @@
+# Recovered evidence (2026-12-05)
+
+Recovered by the former research AI on 2026-12-05 at the owner's request ("take care of what needs to be done"), after a review of the Lead AI conversation records found evidence cited only from folders outside the repo. Read-only access to the Lead AI records folder and the Lead AI app folder was granted by the owner on 2026-12-05. Nothing here was rerun. Work log: entry of 2026-12-05T13:26:29Z. Omission: O-231 in `docs/PROJECT_STATE.md`.
+
+## Contents
+
+| Folder or file | What it is | Source (outside the repo) | Byte-identical copy? |
+|---|---|---|---|
+| `eur_screens/breadth_20261202/` | EUR market-breadth filter screen, run 2026-12-02 22:49:48Z | Rebuilt from the Lead AI conversation record; original temporary folder deleted | Code: yes (hashes match the ones recorded before the run). Result: reproduced byte for byte on 2026-12-05 |
+| `eur_screens/monday_20261203/` | EUR Monday-open calendar screen, run 2026-12-03 22:34:40Z | Same | Code: yes, after applying the recorded edits in order. Result: reproduced byte for byte |
+| `eur_screens/catchup_20261203/` | EUR 14-day catch-up screen, run 2026-12-03 23:08:01Z | Same | Same |
+| `trial_additions_20261205.csv` | Trial-ledger rows for the three screens (same columns as `../trial_ledger_supplement_20261204/trial_additions.csv`) | Written here | n/a |
+| `test_inventory_20261205/` | The searchable list of tests, experiments and proposals the owner asked for on 2026-12-05 | Lead AI app folder, `cryptkeep-evidence-inventory-20261205/` | Yes |
+| `e1_review_scripts_20261205/` | The independent reviewer's E1 disk-guard reproduction scripts (reviews of 10:56Z, 11:42Z, 12:02Z) | Lead AI app folder, `e1-disk-review-20261205/` | Yes |
+| `e1_install_attempt_20261205/` | Install scripts and receipt of the stopped attempt (O-230) | Lead AI app folder, `e1-install-attempt-20261205/` | Yes |
+| `e1_install_retry_20261205/` | Install script and receipt of the completed install | Lead AI app folder, `e1-install-retry-20261205/` | Yes. Its `package.tar` (SHA-256 99d0f01297e033f569c76fc47b7248644b619644c46271b090ba9058a5692e6e) was not copied: its files and SHA256SUMS are identical to `../maker_taker_prereg_20261011/collector_v5_4/` (checked) |
+| `behaviour_assessment_20261203.md` | The Lead AI's 140-behaviour self-assessment requested by the owner | Lead AI app folder | Yes |
+| `own_scripts_20261204/` | The former research AI's own scripts, results and inputs for three 2026-12-04 studies whose ledger rows say "script sent to owner, not in repo": MANDATE-3 EUR (`mandate3_eur/`, script e395ef8f... and VOLTGT-1 (`voltgt_1/`, script d301ee57...) match the hashes in the work-log entries of 2026-12-04T14:09:08Z and 14:19:59Z; V33 false-pass context (`v33_false_pass/`): its comparison_result.json b7c8faee... matches the 14:01:05Z entry, the script hash was not logged | The former research AI's temporary workspace | Yes; they contain that workspace's folder path, which includes a product name (kept so the hashes verify) |
+| `rules_outside_repo_20261204/downloads_folder_AGENTS.md` | The rules file in the Downloads folder above the repo, as copied by the Lead AI on 2026-12-04 16:07Z | Lead AI app folder, rulebook copy | Yes, with that copy's SHA256SUMS |
+
+## Notes for reviewers
+- Byte-identical copies keep their original contents, including tool paths and product names (about 95 mentions, mostly in `inventory.csv` and the behaviour assessment), so their hashes can be checked against the source. Owner decision 2026-12-05 ("do whats best"): keep them unchanged; the no-AI-names rule does not rewrite records whose hashes must verify (work log 2026-12-04T15:01:49Z). Text written for this folder masks them: the tool folder path becomes `<lead-ai-folder>/`; the implementation agent's product name becomes "Lead AI" or "lead-ai"; the research agent's product name becomes "former research AI" or "research-ai"; vendor names become "ai-vendor". Masking applies only to `record_extract.jsonl` and `SUMMARY.md`.
+- The EUR ranking screen result kept in the Lead AI app folder (`eur-ranking-screen-20261204/result.json`) no longer matches its checksum: one byte differs (byte 0, `{` became a space), file modified 2026-12-05 01:13:47Z, after its checksum passed at 01:09:28Z. The Lead AI reported the mismatch at 01:32Z with cause unknown. The repo copy `../eur_residual_rank_screen_20261204/result_verified.json` (e364cc32...) is intact. Altered copy SHA-256: d0be629db20d2ad5897b617ee2a2bac85a4c41fb168ae0b57d3d690132a4cd48. No record shows which program changed it.
+- Not recovered: the role prompt of 2026-11-27 (its temporary folder is gone).
+- The three screens' result files were reproduced on 2026-12-05T13:42Z: one offline run each with the rebuilt code, unchanged, on `research/coinbase_eur_daily_20261202`, in the cloud workspace (Python 3.12.3) with the original folder paths recreated. All three `result.json` files match the SHA-256 recorded at the time, so the reported verdicts stand as recorded. Owner decision: "do whats best" on the rerun proposal of 2026-12-05.

@@ -1,0 +1,51 @@
+# Python 3.12.3, pytest 9.2.0; fetcher sha256 665f966672de5089e1a2c2d73c9f8e42dc9920017eaf976a70e90571b623642d; new tests 665ea266aced7650d174ffff4d7f15630201e63b0c180b7a95c91cf5d4cc990e; existing tests 4c25f73052a576ece65dab4abf2cb02113c222c3f67837a1179dabe892949abb
+# config/candidate_universe.yaml here is a STAND-IN built from research/symbol_coverage.csv; the project config file was not read.
+# command: python -m pytest -v -p no:cacheprovider tests/test_full_history_quote_bases.py tests/test_f2_eur_full_history.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <scratch>/venv312/bin/python
+rootdir: <scratch>
+plugins: anyio-4.13.0
+collecting ... collected 34 items
+tests/test_full_history_quote_bases.py::test_usd_explicit_bases_targets_only_those_usd_products PASSED [  2%]
+tests/test_full_history_quote_bases.py::test_twelve_coin_download_fits_the_150_request_cap PASSED [  5%]
+tests/test_full_history_quote_bases.py::test_bases_mode_reads_no_file PASSED [  8%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra0] PASSED [ 11%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra1] PASSED [ 14%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra2] PASSED [ 17%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra3] PASSED [ 20%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[] PASSED [ 23%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[sui] PASSED [ 26%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[SUI,SUI] PASSED [ 29%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[S] PASSED [ 32%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[SUI,,PEPE] PASSED [ 35%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[SU-I] PASSED [ 38%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[bad6] PASSED [ 41%]
+tests/test_full_history_quote_bases.py::test_quote_choices_limited PASSED [ 44%]
+tests/test_full_history_quote_bases.py::test_owner_cap_still_enforced_in_bases_mode PASSED [ 47%]
+tests/test_full_history_quote_bases.py::test_resume_refuses_other_quote_or_bases PASSED [ 50%]
+tests/test_full_history_quote_bases.py::test_default_quote_is_eur_with_unchanged_key_names PASSED [ 52%]
+tests/test_f2_eur_full_history.py::test_mandate_bases_reads_the_25 PASSED [ 55%]
+tests/test_f2_eur_full_history.py::test_full_history_targets_and_coverage PASSED [ 58%]
+tests/test_f2_eur_full_history.py::test_rate_limit_under_three_per_second PASSED [ 61%]
+tests/test_f2_eur_full_history.py::test_products_list_is_one_request_no_retry_and_stops PASSED [ 64%]
+tests/test_f2_eur_full_history.py::test_request_cap_counts_products_list_and_stops PASSED [ 67%]
+tests/test_f2_eur_full_history.py::test_owner_cap_cannot_be_raised PASSED [ 70%]
+tests/test_f2_eur_full_history.py::test_resume_after_budget_does_not_repeat_products_list PASSED [ 73%]
+tests/test_f2_eur_full_history.py::test_products_list_logged_but_state_missing_refuses_repeat PASSED [ 76%]
+tests/test_f2_eur_full_history.py::test_transient_candle_failure_retried_then_product_failed PASSED [ 79%]
+tests/test_f2_eur_full_history.py::test_universe_pin_enforced PASSED     [ 82%]
+tests/test_f2_eur_full_history.py::test_nonempty_output_dir_refused PASSED [ 85%]
+tests/test_f2_eur_full_history.py::test_windows_from_covers_range_contiguously PASSED [ 88%]
+tests/test_f2_eur_full_history.py::test_existing_step_b_entry_unchanged PASSED [ 91%]
+tests/test_f2_eur_full_history.py::test_interrupted_products_request_is_never_repeated PASSED [ 94%]
+tests/test_f2_eur_full_history.py::test_saved_but_unlogged_products_body_is_never_repeated PASSED [ 97%]
+tests/test_f2_eur_full_history.py::test_zero_cap_does_not_crash PASSED   [100%]
+=============================== warnings summary ===============================
+../../venv312/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  <scratch>/venv312/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 34 passed, 1 warning in 0.30s =========================

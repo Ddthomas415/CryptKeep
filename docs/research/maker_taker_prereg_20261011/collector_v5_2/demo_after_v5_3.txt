@@ -1,0 +1,2 @@
+{"bytes_written": 0, "collector_version": "e1-collector-v5-3", "disk_guard_stop_json": false, "files_written": 0, "free_bytes_reported": 0, "rc": 3, "run_end_present": false}
+{"byte_limit": 599377, "bytes_written": 437996, "collector_version": "e1-collector-v5-3", "disk_guard_stop_json": true, "normal_run_bytes": 1067683, "rc": 2, "within_limit": true}

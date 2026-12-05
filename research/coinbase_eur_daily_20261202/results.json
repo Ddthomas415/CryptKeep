@@ -1,0 +1,1249 @@
+{
+  "end_day": "2026-12-01",
+  "mandate_bases": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "BNB",
+    "XRP",
+    "DOGE",
+    "ADA",
+    "AVAX",
+    "LINK",
+    "DOT",
+    "LTC",
+    "MATIC",
+    "UNI",
+    "ATOM",
+    "FIL",
+    "APT",
+    "OP",
+    "ARB",
+    "INJ",
+    "SUI",
+    "PEPE",
+    "WIF",
+    "JTO",
+    "BONK",
+    "PYTH"
+  ],
+  "products": {
+    "ADA-EUR": {
+      "days": 2085,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-03-18",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          132
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "ATOM-EUR": {
+      "days": 1855,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-11-03",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          0
+        ],
+        [
+          "2021-07-28",
+          202
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "AVAX-EUR": {
+      "days": 1889,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-09-30",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          0
+        ],
+        [
+          "2021-07-28",
+          236
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "BTC-EUR": {
+      "days": 4241,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2015-04-23",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          188
+        ],
+        [
+          "2015-10-28",
+          300
+        ],
+        [
+          "2016-08-23",
+          300
+        ],
+        [
+          "2017-06-19",
+          300
+        ],
+        [
+          "2018-04-15",
+          300
+        ],
+        [
+          "2019-02-09",
+          300
+        ],
+        [
+          "2019-12-06",
+          300
+        ],
+        [
+          "2020-10-01",
+          300
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "DOGE-EUR": {
+      "days": 2008,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-06-03",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          55
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "DOT-EUR": {
+      "days": 1995,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-06-16",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          42
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "ETH-EUR": {
+      "days": 3480,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2017-05-23",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          27
+        ],
+        [
+          "2017-06-19",
+          300
+        ],
+        [
+          "2018-04-15",
+          300
+        ],
+        [
+          "2019-02-09",
+          300
+        ],
+        [
+          "2019-12-06",
+          300
+        ],
+        [
+          "2020-10-01",
+          300
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "FIL-EUR": {
+      "days": 2184,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2020-12-09",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          231
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "LINK-EUR": {
+      "days": 2325,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2020-07-21",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          72
+        ],
+        [
+          "2020-10-01",
+          300
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "LTC-EUR": {
+      "days": 3481,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2017-05-22",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          28
+        ],
+        [
+          "2017-06-19",
+          300
+        ],
+        [
+          "2018-04-15",
+          300
+        ],
+        [
+          "2019-02-09",
+          300
+        ],
+        [
+          "2019-12-06",
+          300
+        ],
+        [
+          "2020-10-01",
+          300
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "MATIC-EUR": {
+      "days": 2092,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-03-11",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          139
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "SOL-EUR": {
+      "days": 1994,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-06-17",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          41
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "UNI-EUR": {
+      "days": 1855,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2021-11-03",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          0
+        ],
+        [
+          "2019-12-06",
+          0
+        ],
+        [
+          "2020-10-01",
+          0
+        ],
+        [
+          "2021-07-28",
+          202
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    },
+    "XRP-EUR": {
+      "days": 2836,
+      "duplicate_days": 0,
+      "error": null,
+      "first": "2019-02-26",
+      "last": "2026-12-01",
+      "missing_ranges": [],
+      "windows_queried": [
+        [
+          "2015-01-01",
+          0
+        ],
+        [
+          "2015-10-28",
+          0
+        ],
+        [
+          "2016-08-23",
+          0
+        ],
+        [
+          "2017-06-19",
+          0
+        ],
+        [
+          "2018-04-15",
+          0
+        ],
+        [
+          "2019-02-09",
+          283
+        ],
+        [
+          "2019-12-06",
+          300
+        ],
+        [
+          "2020-10-01",
+          300
+        ],
+        [
+          "2021-07-28",
+          300
+        ],
+        [
+          "2022-05-24",
+          300
+        ],
+        [
+          "2023-03-20",
+          300
+        ],
+        [
+          "2024-01-14",
+          300
+        ],
+        [
+          "2024-11-09",
+          300
+        ],
+        [
+          "2025-09-05",
+          300
+        ],
+        [
+          "2026-07-02",
+          153
+        ]
+      ]
+    }
+  },
+  "products_list": {
+    "bases_without_eur_product": [
+      "APT",
+      "ARB",
+      "BNB",
+      "BONK",
+      "INJ",
+      "JTO",
+      "OP",
+      "PEPE",
+      "PYTH",
+      "SUI",
+      "WIF"
+    ],
+    "error": null,
+    "eur_products_returned": 87,
+    "products_returned": 847,
+    "targets": [
+      {
+        "auction_mode": false,
+        "base_currency": "ADA",
+        "base_increment": "0.01",
+        "cancel_only": false,
+        "id": "ADA-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.00001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "ATOM",
+        "base_increment": "0.001",
+        "cancel_only": false,
+        "id": "ATOM-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.0001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "AVAX",
+        "base_increment": "0.001",
+        "cancel_only": false,
+        "id": "AVAX-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "BTC",
+        "base_increment": "0.00000001",
+        "cancel_only": false,
+        "id": "BTC-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.01",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "DOGE",
+        "base_increment": "0.1",
+        "cancel_only": false,
+        "id": "DOGE-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.00001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "DOT",
+        "base_increment": "0.001",
+        "cancel_only": false,
+        "id": "DOT-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.0001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "ETH",
+        "base_increment": "0.00000001",
+        "cancel_only": false,
+        "id": "ETH-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.01",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "FIL",
+        "base_increment": "0.001",
+        "cancel_only": false,
+        "id": "FIL-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.0001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "LINK",
+        "base_increment": "0.01",
+        "cancel_only": false,
+        "id": "LINK-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.00001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "LTC",
+        "base_increment": "0.00000001",
+        "cancel_only": false,
+        "id": "LTC-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "MATIC",
+        "base_increment": "0.1",
+        "cancel_only": false,
+        "id": "MATIC-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.0001",
+        "status": "delisted",
+        "status_message": "",
+        "trading_disabled": true
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "SOL",
+        "base_increment": "0.001",
+        "cancel_only": false,
+        "id": "SOL-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.01",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "UNI",
+        "base_increment": "0.001",
+        "cancel_only": false,
+        "id": "UNI-EUR",
+        "limit_only": false,
+        "min_market_funds": "0.84",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.0001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      },
+      {
+        "auction_mode": false,
+        "base_currency": "XRP",
+        "base_increment": "0.000001",
+        "cancel_only": false,
+        "id": "XRP-EUR",
+        "limit_only": false,
+        "min_market_funds": "1",
+        "post_only": false,
+        "quote_currency": "EUR",
+        "quote_increment": "0.0001",
+        "status": "online",
+        "status_message": "",
+        "trading_disabled": false
+      }
+    ]
+  },
+  "quote": "EUR",
+  "requests": 211,
+  "schema": "f2-eur-daily-full-history-v1",
+  "start": "2015-01-01",
+  "universe_sha256": "2ae33fcbea648ee55315ebbe10cb312cb4a058aa675bce0de80aa59be9a07bd6",
+  "window_days": 300,
+  "written_utc": "2026-12-02T14:16:01.376157+00:00"
+}

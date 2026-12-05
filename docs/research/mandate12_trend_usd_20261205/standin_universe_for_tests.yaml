@@ -1,0 +1,30 @@
+# STAND-IN for tests only (2026-12-05): 25 symbols from research/symbol_coverage.csv; not the project config file.
+universe:
+  tier1:
+    - BTC/USD
+    - ETH/USD
+    - SOL/USD
+    - DOGE/USD
+    - LTC/USD
+    - LINK/USD
+    - AVAX/USD
+    - ADA/USD
+    - XRP/USD
+    - DOT/USD
+  tier2:
+    - ATOM/USD
+    - UNI/USD
+    - FIL/USD
+    - BNB/USD
+    - MATIC/USD
+    - OP/USD
+    - ARB/USD
+    - APT/USD
+  watchlist:
+    - SUI/USD
+    - INJ/USD
+    - PEPE/USD
+    - BONK/USD
+    - WIF/USD
+    - JTO/USD
+    - PYTH/USD

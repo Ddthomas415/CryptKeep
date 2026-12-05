@@ -1,0 +1,449 @@
+From 5b4ebb29c2c4e8bee33096aba64966ee6f40c25f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 7 Oct 2026 21:54:43 +0000
+Subject: [PATCH] fix(fill-sink): loss lock counts across round trips; a failed
+ daily-loss write is a failure (0059 on be34a18a)
+
+Replaces patch 0059 (c15d5664), which no longer applies after PR 605.
+
+- apply_symbol_loss_fill_once: a fill that realizes exactly 0 leaves the count
+  and any lock unchanged and still records its event. Treated as a profit it
+  reset the count before every sell, so the lock could not trigger.
+- CanonicalFillSink: apply_fill_once returning False for a fill that is not in
+  the applied ledger fails the delivery and writes the order-block flag.
+- RiskDailyDB.fill_applied; flag writer creates its directory.
+
+HIGH risk: canonical fill accounting. READY_FOR_INDEPENDENT_REVIEW.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011p3WBrLHso7qjbJYsguxAY
+---
+ docs/work_log/review_stabilized_work_log.md   |  44 +++
+ services/journal/fill_sink.py                 |  22 +-
+ services/risk/risk_daily.py                   |  15 +
+ storage/execution_store_sqlite.py             |  15 +
+ ...t_symbol_loss_lock_counts_closing_fills.py | 265 ++++++++++++++++++
+ 5 files changed, 356 insertions(+), 5 deletions(-)
+ create mode 100644 tests/test_symbol_loss_lock_counts_closing_fills.py
+
+diff --git a/docs/work_log/review_stabilized_work_log.md b/docs/work_log/review_stabilized_work_log.md
+index 8091b64d..41719bb6 100644
+--- a/docs/work_log/review_stabilized_work_log.md
++++ b/docs/work_log/review_stabilized_work_log.md
+@@ -1,5 +1,49 @@
+ # Review Stabilized Work Log
+ 
++## 2026-10-07 - Patch 0059 rewritten on master be34a18a: loss lock could not trigger; a failed daily-loss write passed as accounted
++
++- AUDITOR then ENGINEER (Claude). HIGH risk: canonical fill accounting.
++- Base: master `be34a18a` (PR 605 `dcf832e5`, PR 606). PR 605 rewrote the code
++  patch 0059 (`c15d5664`) changed, so 0059 no longer applies. This entry
++  replaces it. 0058 (`024023fb`) is withdrawn, superseded by PR 605; it is not
++  re-applied here.
++- SHOWN on master `be34a18a` by a direct probe of `CanonicalFillSink.on_fill`
++  in a temporary state directory:
++  - three losing round trips (buy 100, sell 99) leave `loss_count` at 1 and
++    no lock. `apply_symbol_loss_fill_once` treats `pnl == 0` as a profit, so
++    the buy that opens each trade resets the count (`reset_on_profit`);
++  - with the daily-risk write raising `sqlite3.OperationalError`, the sink
++    returns `{"ok": True}`, the fill is absent from `risk_daily_fills`, the
++    day's realized figure omits the loss, and no flag is written.
++- Change:
++  - `storage/execution_store_sqlite.py` `apply_symbol_loss_fill_once`: a fill
++    with realized PnL exactly 0 leaves the count and any lock unchanged and
++    still records its event (exactly-once and journal order keep working).
++    Losses and profits are handled as PR 605 wrote them. Cutover, legacy
++    identities, conflicting-replay refusal and ordering are untouched;
++  - `services/risk/risk_daily.py`: `RiskDailyDB.fill_applied` (read-only);
++  - `services/journal/fill_sink.py`: when `apply_fill_once` returns False and
++    the fill is not in the applied ledger, the delivery fails
++    (`risk_daily_apply_failed:RuntimeError:risk_daily_apply_not_recorded`),
++    the order-block flag is written, and the loss count is not advanced.
++    The flag writer creates its directory.
++- Consequence to know: a fill that fails this way has no loss event, so later
++  fills for the same symbol are refused by PR 605's ordering rule until that
++  fill is delivered again. New orders are blocked by the flag meanwhile.
++- Operator decision carried over from 0059: a breakeven close (exactly 0)
++  neither counts as a loss nor resets the count.
++- Tests: tests/test_symbol_loss_lock_counts_closing_fills.py, 13 cases. The 8
++  from 0059 are unchanged; 7 of them fail on master `be34a18a`. 5 new cases
++  cover the store function (zero-PnL event recorded once, active lock not
++  released, no lock row created, profit still resets, conflicting replay
++  still refused) and journal order through the sink.
++  PR 605's tests/test_symbol_loss_fill_once.py and
++  tests/test_reconcile_accounting_delivery.py pass unchanged.
++- Not covered: no venue, host, concurrency-under-load or power-loss proof.
++  Position and daily-risk effects remain separate transactions (PR 605's
++  stated limit).
++- Status: READY_FOR_INDEPENDENT_REVIEW. Not pushed. Nothing deployed.
++
+ ## 2026-10-05 - Re-check of my live-path patches against the documented rules; the reconciler looked at only the newest 60 tracked intents
+ 
+ - AUDITOR then ENGINEER (Claude). Two patches of this series needed a
+diff --git a/services/journal/fill_sink.py b/services/journal/fill_sink.py
+index 326fced2..95627c31 100644
+--- a/services/journal/fill_sink.py
++++ b/services/journal/fill_sink.py
+@@ -22,6 +22,9 @@ def _write_risk_sink_failed(fill: dict, err: Exception) -> None:
+     place_order.py reads this flag and blocks new orders until repair.
+     """
+     flag = data_dir() / "risk_sink_failed.flag"
++    # The flag is what stops new orders. Without its directory the write
++    # raised and no flag was left.
++    flag.parent.mkdir(parents=True, exist_ok=True)
+     tmp = flag.with_suffix(".tmp")
+ 
+     payload = {
+@@ -144,12 +147,21 @@ class CanonicalFillSink:
+                         pnl = float(pos_result.get("realized_pnl_usd") or 0.0)
+ 
+                     realized = float(pnl)
+-                    RiskDailyDB(self.exec_db).apply_fill_once(
+-                        venue=str(venue),
+-                        fill_id=str(fid),
+-                        realized_pnl_usd=float(realized),
+-                        fee_usd=float(fee),
++                    _risk_db = RiskDailyDB(self.exec_db)
++                    _applied_now = bool(
++                        _risk_db.apply_fill_once(
++                            venue=str(venue),
++                            fill_id=str(fid),
++                            realized_pnl_usd=float(realized),
++                            fee_usd=float(fee),
++                        )
+                     )
++                    # apply_fill_once returns False both for "already applied"
++                    # and for a write that failed. Only the first is fine: a
++                    # fill that is not in the applied ledger is missing from
++                    # the daily loss figures.
++                    if not _applied_now and not _risk_db.fill_applied(venue=str(venue), fill_id=str(fid)):
++                        raise RuntimeError("risk_daily_apply_not_recorded")
+             except Exception as e:
+                 _write_risk_sink_failed(fill, e)
+                 _LOG.exception(
+diff --git a/services/risk/risk_daily.py b/services/risk/risk_daily.py
+index 01fb0c32..7b00c8f6 100644
+--- a/services/risk/risk_daily.py
++++ b/services/risk/risk_daily.py
+@@ -210,6 +210,21 @@ class RiskDailyDB:
+         return int(self.get(_utc_day_key()).get("trades", 0))
+ 
+ 
++    def fill_applied(self, *, venue: str, fill_id: str) -> bool:
++        """True when (venue, fill_id) is in the applied-fills ledger."""
++        v = str(venue or "").strip().lower()
++        fid = str(fill_id or "").strip()
++        if not v or not fid:
++            return False
++        c = self._conn()
++        try:
++            row = c.execute(
++                "SELECT 1 FROM risk_daily_fills WHERE venue=? AND fill_id=? LIMIT 1", (v, fid)
++            ).fetchone()
++            return row is not None
++        finally:
++            c.close()
++
+     # CBP_RISK_DAILY_FILL_DEDUPE_V1
+     def apply_fill_once(
+         self,
+diff --git a/storage/execution_store_sqlite.py b/storage/execution_store_sqlite.py
+index 42103e85..baaee2d4 100644
+--- a/storage/execution_store_sqlite.py
++++ b/storage/execution_store_sqlite.py
+@@ -468,6 +468,21 @@ class ExecutionStore:
+                 "SELECT loss_count, locked_until_ms FROM symbol_locks WHERE symbol=?",
+                 (symbol,),
+             ).fetchone()
++            if pnl == 0:
++                # A fill that realizes nothing (the buy that opens a trade, a
++                # breakeven close) is neither a loss nor a profit. Treated as
++                # a profit it reset the count before every sell, so the count
++                # never passed 1 across ordinary round trips and the lock
++                # could not trigger. Leave the count and any lock as they are;
++                # still record the event so the fill is applied exactly once
++                # and later fills are not held back by it.
++                count = int(row["loss_count"]) if row else 0
++                c.execute(
++                    "INSERT INTO symbol_loss_fill_events VALUES(?,?,?,?,?)",
++                    (venue, fill_id, symbol, pnl, count),
++                )
++                c.commit()
++                return count
+             count = (int(row["loss_count"]) if row else 0) + 1 if pnl < 0 else 0
+             now = _now_ms()
+             locked_until = (
+diff --git a/tests/test_symbol_loss_lock_counts_closing_fills.py b/tests/test_symbol_loss_lock_counts_closing_fills.py
+new file mode 100644
+index 00000000..5fb10e0c
+--- /dev/null
++++ b/tests/test_symbol_loss_lock_counts_closing_fills.py
+@@ -0,0 +1,265 @@
++"""Consecutive-loss symbol lock (CBP_SYMBOL_LOSS_LIMIT, default 3).
++
++Real CanonicalFillSink on real sqlite stores. The lock is read by the legacy
++executor before it submits (`_executor_submit`) and by the order boundary
++(`place_order`).
++
++The count is kept by `ExecutionStore.apply_symbol_loss_fill_once` (exactly
++once per venue and fill, in journal order). These cases cover what that
++function does with a fill that realizes nothing, and what the sink reports
++when the daily-loss write does not land.
++"""
++from __future__ import annotations
++
++import pytest
++
++from services.journal.fill_sink import CanonicalFillSink
++from services.risk import risk_daily
++from storage.execution_store_sqlite import ExecutionStore
++
++SYMBOL = "BTC/USD"
++
++
++@pytest.fixture()
++def rig(monkeypatch, tmp_path):
++    monkeypatch.setenv("CBP_STATE_DIR", str(tmp_path))
++    monkeypatch.delenv("CBP_SYMBOL_LOSS_LIMIT", raising=False)
++    monkeypatch.delenv("CBP_SYMBOL_LOCK_MINUTES", raising=False)
++    db = str(tmp_path / "execution.sqlite")
++    return {"db": db, "sink": CanonicalFillSink(exec_db=db), "store": ExecutionStore(path=db), "n": [0]}
++
++
++def _fill(rig, side: str, price: float, qty: float = 1.0, fill_id: str | None = None, **extra):
++    rig["n"][0] += 1
++    fid = fill_id or f"f-{rig['n'][0]}"
++    out = rig["sink"].on_fill({
++        "venue": "coinbase", "fill_id": fid, "symbol": SYMBOL, "side": side,
++        "qty": qty, "price": price, "ts": "2026-01-05T00:00:00+00:00", "fee_usd": 0.0, **extra,
++    })
++    assert out == {"ok": True}, out
++    return fid
++
++
++def _loss_count(rig) -> int:
++    import sqlite3
++
++    con = sqlite3.connect(rig["db"])
++    try:
++        row = con.execute("SELECT loss_count FROM symbol_locks WHERE symbol=?", (SYMBOL,)).fetchone()
++        return int(row[0]) if row else 0
++    finally:
++        con.close()
++
++
++def _round_trip(rig, buy: float, sell: float) -> None:
++    _fill(rig, "buy", buy)
++    _fill(rig, "sell", sell)
++
++
++def test_three_losing_round_trips_in_a_row_lock_the_symbol(rig):
++    _round_trip(rig, 100.0, 99.0)
++    assert _loss_count(rig) == 1
++    _round_trip(rig, 100.0, 99.0)
++    # Before: the buy that opens each trade has realized PnL 0, was treated as
++    # "not a loss", and reset the count. It never got past 1.
++    assert _loss_count(rig) == 2
++    assert rig["store"].get_symbol_lock(SYMBOL) is None
++    _round_trip(rig, 100.0, 99.0)
++
++    lock = rig["store"].get_symbol_lock(SYMBOL)
++    assert lock is not None
++    assert lock["reason"] == "consecutive_losses=3"
++    # The daily figures saw all three losses either way.
++    assert risk_daily.snapshot(rig["db"])["realized_pnl"] == pytest.approx(-3.0)
++
++
++def test_a_winning_close_resets_the_count(rig):
++    _round_trip(rig, 100.0, 99.0)
++    _round_trip(rig, 100.0, 99.0)
++    assert _loss_count(rig) == 2
++    _round_trip(rig, 100.0, 101.0)
++    assert _loss_count(rig) == 0
++    _round_trip(rig, 100.0, 99.0)
++    assert _loss_count(rig) == 1
++    assert rig["store"].get_symbol_lock(SYMBOL) is None
++
++
++def test_a_breakeven_close_and_an_opening_buy_leave_the_count_alone(rig):
++    _round_trip(rig, 100.0, 99.0)
++    _round_trip(rig, 100.0, 100.0)
++    assert _loss_count(rig) == 1
++    _fill(rig, "buy", 100.0)
++    assert _loss_count(rig) == 1
++
++
++def test_the_same_losing_fill_delivered_again_is_counted_once(rig):
++    _fill(rig, "buy", 100.0)
++    fid = _fill(rig, "sell", 99.0)
++    # The reconciler re-fetches recent trades (60 s overlap) and offers the
++    # same fill again. Before: each delivery added one to the count, so one
++    # losing fill seen three times locked the symbol.
++    for _ in range(4):
++        _fill(rig, "sell", 99.0, fill_id=fid)
++
++    assert _loss_count(rig) == 1
++    assert rig["store"].get_symbol_lock(SYMBOL) is None
++    assert risk_daily.snapshot(rig["db"])["realized_pnl"] == pytest.approx(-1.0)
++
++
++def test_a_venue_reported_loss_counts_and_a_venue_reported_zero_does_not_reset(rig):
++    _fill(rig, "sell", 99.0, realized_pnl_usd=-2.0)
++    assert _loss_count(rig) == 1
++    _fill(rig, "buy", 100.0, realized_pnl_usd=0.0)
++    assert _loss_count(rig) == 1
++    _fill(rig, "sell", 101.0, realized_pnl_usd=3.0)
++    assert _loss_count(rig) == 0
++
++
++def test_the_limit_is_configurable(rig, monkeypatch):
++    monkeypatch.setenv("CBP_SYMBOL_LOSS_LIMIT", "2")
++    _round_trip(rig, 100.0, 99.0)
++    assert rig["store"].get_symbol_lock(SYMBOL) is None
++    _round_trip(rig, 100.0, 99.0)
++    assert rig["store"].get_symbol_lock(SYMBOL)["reason"] == "consecutive_losses=2"
++
++
++def test_a_daily_risk_write_that_fails_is_not_reported_as_accounted(rig, monkeypatch, tmp_path):
++    import sqlite3
++
++    from services.journal import fill_sink as fs
++
++    _fill(rig, "buy", 100.0)
++    real = fs.RiskDailyDB._apply_pnl_conn
++
++    def broken(self, c, **kwargs):
++        raise sqlite3.OperationalError("disk I/O error")
++
++    # apply_fill_once catches this, rolls back and returns False, the same
++    # value it returns for a fill it has already applied.
++    monkeypatch.setattr(fs.RiskDailyDB, "_apply_pnl_conn", broken)
++    out = rig["sink"].on_fill({
++        "venue": "coinbase", "fill_id": "lost-1", "symbol": SYMBOL, "side": "sell",
++        "qty": 1.0, "price": 90.0, "ts": "2026-01-05T00:00:00+00:00", "fee_usd": 0.0,
++    })
++
++    # Before: {"ok": True}, with a 10 USD loss missing from the daily figures.
++    assert out["ok"] is False
++    assert "risk_daily_apply_not_recorded" in out["reason"]
++    # The flag that blocks new orders is written, even though this state
++    # directory had no data folder yet (the write used to raise there).
++    assert len(list(tmp_path.rglob("risk_sink_failed.flag"))) == 1
++    assert risk_daily.snapshot(rig["db"])["realized_pnl"] == pytest.approx(0.0)
++    assert _loss_count(rig) == 0
++
++    # The same fill offered again once the store works is applied, once.
++    monkeypatch.setattr(fs.RiskDailyDB, "_apply_pnl_conn", real)
++    for _ in range(2):
++        again = rig["sink"].on_fill({
++            "venue": "coinbase", "fill_id": "lost-1", "symbol": SYMBOL, "side": "sell",
++            "qty": 1.0, "price": 90.0, "ts": "2026-01-05T00:00:00+00:00", "fee_usd": 0.0,
++        })
++        assert again == {"ok": True}
++    assert risk_daily.snapshot(rig["db"])["realized_pnl"] == pytest.approx(-10.0)
++    assert _loss_count(rig) == 1
++
++
++def test_fill_applied_reads_the_ledger(rig):
++    db = risk_daily.RiskDailyDB(rig["db"])
++    assert db.fill_applied(venue="coinbase", fill_id="x") is False
++    assert db.apply_fill_once(venue="Coinbase", fill_id="x", realized_pnl_usd=-1.0, fee_usd=0.1) is True
++    assert db.fill_applied(venue="coinbase", fill_id="x") is True
++    assert db.fill_applied(venue="", fill_id="x") is False
++
++
++# --- the exactly-once store function, with a fill that realizes nothing -----
++
++def _store(tmp_path) -> ExecutionStore:
++    store = ExecutionStore(path=str(tmp_path / "store.sqlite"))
++    store.activate_symbol_loss_cutover()
++    return store
++
++
++def _apply(store: ExecutionStore, fill_id: str, pnl: float, *, limit: int = 3) -> int:
++    return store.apply_symbol_loss_fill_once(
++        venue="coinbase", fill_id=fill_id, symbol=SYMBOL, realized_pnl_usd=pnl,
++        loss_limit=limit, lock_duration_ms=60_000,
++    )
++
++
++def _events(store: ExecutionStore) -> list[tuple]:
++    import sqlite3
++
++    con = sqlite3.connect(store.path)
++    try:
++        return con.execute(
++            "SELECT fill_id, realized_pnl_usd, loss_count FROM symbol_loss_fill_events ORDER BY rowid"
++        ).fetchall()
++    finally:
++        con.close()
++
++
++def test_store_zero_pnl_fill_keeps_the_count_and_is_recorded_once(tmp_path):
++    store = _store(tmp_path)
++    assert _apply(store, "loss-1", -1.0) == 1
++    assert _apply(store, "open-1", 0.0) == 1
++    # Delivered again: same answer, no second event.
++    assert _apply(store, "open-1", 0.0) == 1
++    assert _apply(store, "loss-2", -1.0) == 2
++    assert _events(store) == [("loss-1", -1.0, 1), ("open-1", 0.0, 1), ("loss-2", -1.0, 2)]
++
++
++def test_store_zero_pnl_fill_does_not_release_an_active_lock(tmp_path):
++    store = _store(tmp_path)
++    for i in range(3):
++        _apply(store, f"loss-{i}", -1.0)
++    before = store.get_symbol_lock(SYMBOL)
++    assert before is not None and before["reason"] == "consecutive_losses=3"
++
++    assert _apply(store, "open-next", 0.0) == 3
++
++    after = store.get_symbol_lock(SYMBOL)
++    assert after is not None
++    assert after["locked_until_ms"] == before["locked_until_ms"]
++    assert after["reason"] == "consecutive_losses=3"
++
++
++def test_store_zero_pnl_fill_with_no_history_creates_no_lock_row(tmp_path):
++    import sqlite3
++
++    store = _store(tmp_path)
++    assert _apply(store, "open-1", 0.0) == 0
++    con = sqlite3.connect(store.path)
++    try:
++        assert con.execute("SELECT COUNT(*) FROM symbol_locks").fetchone()[0] == 0
++    finally:
++        con.close()
++    assert store.get_symbol_lock(SYMBOL) is None
++
++
++def test_store_profit_still_resets_and_a_conflicting_replay_is_still_refused(tmp_path):
++    store = _store(tmp_path)
++    _apply(store, "loss-1", -1.0)
++    _apply(store, "open-1", 0.0)
++    assert _apply(store, "win-1", 2.0) == 0
++    with pytest.raises(ValueError):
++        _apply(store, "open-1", -5.0)
++
++
++def test_a_zero_pnl_fill_does_not_hold_back_later_fills_in_journal_order(rig):
++    # The sink applies with require_journal_order=True: a later fill is refused
++    # while an earlier one for the symbol has no event. A zero-PnL fill must
++    # therefore leave an event behind.
++    _round_trip(rig, 100.0, 99.0)
++    _round_trip(rig, 100.0, 99.0)
++    _round_trip(rig, 100.0, 99.0)
++    import sqlite3
++
++    con = sqlite3.connect(rig["db"])
++    try:
++        journaled = con.execute("SELECT COUNT(*) FROM canonical_fills").fetchone()[0]
++        events = con.execute("SELECT COUNT(*) FROM symbol_loss_fill_events").fetchone()[0]
++    finally:
++        con.close()
++    assert journaled == 6
++    assert events == 6
++
+-- 
+2.43.0
+

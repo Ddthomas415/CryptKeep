@@ -1,0 +1,39 @@
+test_trip_waits_for_request_between_check_and_start (test_e1_collector.DiskGuardTests.test_trip_waits_for_request_between_check_and_start)
+Reviewer's order: the worker passes the stop check and pauses before the request starts; another thread ... FAIL
+test_request_after_trip_is_refused_without_transport_call (test_e1_collector.DiskGuardTests.test_request_after_trip_is_refused_without_transport_call) ... ok
+test_admission_released_when_transport_fails_before_start (test_e1_collector.DiskGuardTests.test_admission_released_when_transport_fails_before_start) ... ERROR
+test_admission_not_held_during_response_or_caller_on_start (test_e1_collector.DiskGuardTests.test_admission_not_held_during_response_or_caller_on_start)
+The lock covers only the step up to the start time: a slow response and the caller's on_start run ... FAIL
+
+======================================================================
+ERROR: test_admission_released_when_transport_fails_before_start (test_e1_collector.DiskGuardTests.test_admission_released_when_transport_fails_before_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 864, in test_admission_released_when_transport_fails_before_start
+    self.assertTrue(store.admit.acquire(timeout=1))   # not left held
+                    ^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'admit'
+
+======================================================================
+FAIL: test_trip_waits_for_request_between_check_and_start (test_e1_collector.DiskGuardTests.test_trip_waits_for_request_between_check_and_start)
+Reviewer's order: the worker passes the stop check and pauses before the request starts; another thread
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 833, in test_trip_waits_for_request_between_check_and_start
+    self.assertTrue(tripper.is_alive())          # the trip waits for admission
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_admission_not_held_during_response_or_caller_on_start (test_e1_collector.DiskGuardTests.test_admission_not_held_during_response_or_caller_on_start)
+The lock covers only the step up to the start time: a slow response and the caller's on_start run
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 891, in test_admission_not_held_during_response_or_caller_on_start
+    self.assertTrue(in_response.wait(5))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.008s
+
+FAILED (failures=2, errors=1)

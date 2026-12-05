@@ -1,0 +1,5 @@
+Prepared 13 verified files plus manifest; SSH host pin checked.
+2026-12-05T12:36:13Z Begin approved E1 v5.5 install only; one host pass; no other services or scheduled jobs changed
+E1 collector process found: 1819608
+2026-12-05T12:36:13Z STOP: E1 service or collector process not quiescent
+2026-12-05T12:36:13Z Receipt: exit=3 committed=0

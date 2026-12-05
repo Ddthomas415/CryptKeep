@@ -1,0 +1,68 @@
+{
+ "days": [
+  {
+   "day": "2026-12-03",
+   "day_pass": true,
+   "normalized_sha256": "4bbb333697f2fae7a6e97fedec06c64543508103aaaf1503b92e6bb3895ced60",
+   "products": [
+    {
+     "books_and_metadata_complete": true,
+     "coverage_complete": true,
+     "coverage_held": 1000,
+     "coverage_missing_ids": 0,
+     "fields_missing": [],
+     "fields_present": true,
+     "product": "BTC-EUR",
+     "structural_failures": [],
+     "would_exclude_for": [],
+     "would_qualify": true
+    },
+    {
+     "books_and_metadata_complete": true,
+     "coverage_complete": true,
+     "coverage_held": 1000,
+     "coverage_missing_ids": 0,
+     "fields_missing": [],
+     "fields_present": true,
+     "product": "ETH-EUR",
+     "structural_failures": [],
+     "would_exclude_for": [],
+     "would_qualify": true
+    },
+    {
+     "books_and_metadata_complete": true,
+     "coverage_complete": true,
+     "coverage_held": 35000,
+     "coverage_missing_ids": 0,
+     "fields_missing": [],
+     "fields_present": true,
+     "product": "BTC-USD",
+     "structural_failures": [],
+     "would_exclude_for": [],
+     "would_qualify": true
+    },
+    {
+     "books_and_metadata_complete": true,
+     "coverage_complete": true,
+     "coverage_held": 6000,
+     "coverage_missing_ids": 0,
+     "fields_missing": [],
+     "fields_present": true,
+     "product": "ETH-USD",
+     "structural_failures": [],
+     "would_exclude_for": [],
+     "would_qualify": true
+    }
+   ],
+   "replay_identical": true,
+   "run_end_present": true,
+   "thread_errors": []
+  }
+ ],
+ "note": "validation: no costs or fills computed (v5 section 7)",
+ "registration_sha256": "1c26104e4fe508e4a97be908b68e432c86c3d149788933ad982d8c6d207e1c9b",
+ "script_sha256": "3a37287ee5e533d1d13543138b0ba361f9760b61c231ceb8b1a1262224520b8c",
+ "three_consecutive_days": false,
+ "validation": "INCOMPLETE",
+ "version": "e1-eval-v5-1"
+}

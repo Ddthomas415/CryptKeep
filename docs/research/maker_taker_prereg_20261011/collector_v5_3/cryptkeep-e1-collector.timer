@@ -1,0 +1,13 @@
+[Unit]
+Description=Daily E1 v5 collection start at 00:00:00 UTC (T0 target 00:00:30 UTC)
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 UTC
+AccuracySec=1s
+RandomizedDelaySec=0
+# A start more than 120 s after the T0 target can never qualify, so never catch up after downtime.
+Persistent=false
+Unit=cryptkeep-e1-collector.service
+
+[Install]
+WantedBy=timers.target

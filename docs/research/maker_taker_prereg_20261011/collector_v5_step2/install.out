@@ -1,0 +1,16 @@
+install_start_utc=2026-12-01T22:28:36.722708642Z
+/opt/cryptkeep-e1/e1_collector.py: OK
+/opt/cryptkeep-e1/e1_eval.py: OK
+/etc/systemd/system/cryptkeep-e1-collector.service: OK
+/etc/systemd/system/cryptkeep-e1-collector.timer: OK
+drwxr-xr-x root:root /opt/cryptkeep-e1
+-rw-r--r-- root:root /opt/cryptkeep-e1/e1_collector.py
+-rw-r--r-- root:root /opt/cryptkeep-e1/e1_eval.py
+-rw-r--r-- root:root /etc/systemd/system/cryptkeep-e1-collector.service
+-rw-r--r-- root:root /etc/systemd/system/cryptkeep-e1-collector.timer
+verify_rc=0
+timer enabled=disabled active=inactive
+service loadstate=loaded active=inactive
+jobs_queued=1
+state_dir=absent
+install_end_utc=2026-12-01T22:28:37.371427606Z

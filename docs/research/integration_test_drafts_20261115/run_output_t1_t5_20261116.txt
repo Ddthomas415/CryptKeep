@@ -1,0 +1,7 @@
+FAIL test_t1_product_inactive_is_written_fail_closed - T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+FAIL test_t1_transport_failure_keeps_valid_row - T1 not implemented: fetch_and_cache() got an unexpected keyword argument 'keep_valid_on_failure'
+FAIL test_t2_stop_everything_step_uses_rendered_stop_argv - T2 not implemented: scripts/run_group_a_ctl.py missing
+FAIL test_t3_publish_once_writes_no_stdout_under_group_a_entrypoint - publisher printed 274 bytes in one poll
+FAIL test_t3_snapshot_marks_stale_when_one_fetch_is_slow - no bounded ccxt timeout passed (got None)
+FAIL test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger - DID NOT RAISE <class 'services.admin.config_editor.ConfigLoadError'>
+FAIL test_t5_prefix_reference_record_replays_and_is_small - record still carries the full layout (T5 not implemented)

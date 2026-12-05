@@ -1,0 +1,97 @@
+Python 3.12.3
+test_exchange_pacing (test_e1_collector.CollectorTests.test_exchange_pacing) ... ok
+test_failed_trade_request_three_attempts_then_stop (test_e1_collector.CollectorTests.test_failed_trade_request_three_attempts_then_stop) ... ok
+test_full_day_timing_and_files (test_e1_collector.CollectorTests.test_full_day_timing_and_files) ... ok
+test_kernel_clock_state_shape (test_e1_collector.CollectorTests.test_kernel_clock_state_shape) ... ok
+test_late_start_within_tolerance_requests_at_once (test_e1_collector.CollectorTests.test_late_start_within_tolerance_requests_at_once) ... ok
+test_late_trade_after_quiet_spell_is_picked_up (test_e1_collector.CollectorTests.test_late_trade_after_quiet_spell_is_picked_up) ... ok
+test_metadata_retries (test_e1_collector.CollectorTests.test_metadata_retries) ... ok
+test_only_public_hosts_and_get (test_e1_collector.CollectorTests.test_only_public_hosts_and_get) ... ok
+test_page_cap (test_e1_collector.CollectorTests.test_page_cap) ... ok
+test_parse_time_ns (test_e1_collector.CollectorTests.test_parse_time_ns) ... ok
+test_quiet_after_t1_polls_every_60s_then_deadline (test_e1_collector.CollectorTests.test_quiet_after_t1_polls_every_60s_then_deadline) ... ok
+test_raising_transport_is_a_recorded_failed_attempt (test_e1_collector.CollectorTests.test_raising_transport_is_a_recorded_failed_attempt) ... ok
+test_second_run_same_day_refused (test_e1_collector.CollectorTests.test_second_run_same_day_refused) ... ok
+test_slow_t0_response_does_not_delay_arrival_request (test_e1_collector.CollectorTests.test_slow_t0_response_does_not_delay_arrival_request) ... ok
+test_start_beyond_tolerance_skips (test_e1_collector.CollectorTests.test_start_beyond_tolerance_skips) ... ok
+test_two_failures_then_success_continues (test_e1_collector.CollectorTests.test_two_failures_then_success_continues) ... ok
+test_bad_status_line_recorded_not_raised (test_e1_collector.TransportTests.test_bad_status_line_recorded_not_raised) ... ok
+test_connection_error_recorded (test_e1_collector.TransportTests.test_connection_error_recorded) ... ok
+test_http_error_recorded (test_e1_collector.TransportTests.test_http_error_recorded) ... ok
+test_ok (test_e1_collector.TransportTests.test_ok) ... ok
+test_on_start_receives_initiation_time (test_e1_collector.TransportTests.test_on_start_receives_initiation_time) ... ok
+test_over_5s_recorded (test_e1_collector.TransportTests.test_over_5s_recorded) ... ok
+test_proxy_environment_ignored (test_e1_collector.TransportTests.test_proxy_environment_ignored) ... ok
+test_redirect_not_followed (test_e1_collector.TransportTests.test_redirect_not_followed) ... ok
+test_truncated_body_recorded_not_raised (test_e1_collector.TransportTests.test_truncated_body_recorded_not_raised) ... ok
+test_at_limit_print_is_optimistic_only (test_e1_eval.CostTests.test_at_limit_print_is_optimistic_only) ... ok
+test_cost_formula_buy_taker (test_e1_eval.CostTests.test_cost_formula_buy_taker) ... ok
+test_cost_formula_sell_maker (test_e1_eval.CostTests.test_cost_formula_sell_maker) ... ok
+test_depth_exclusions (test_e1_eval.CostTests.test_depth_exclusions) ... ok
+test_excluded_product_day_excludes_both_sides (test_e1_eval.CostTests.test_excluded_product_day_excludes_both_sides) ... ok
+test_min_market_funds (test_e1_eval.CostTests.test_min_market_funds) ... ok
+test_no_fill_full_t1_fallback (test_e1_eval.CostTests.test_no_fill_full_t1_fallback) ... ok
+test_post_only_rejection (test_e1_eval.CostTests.test_post_only_rejection) ... ok
+test_print_at_A_or_T1_boundary_ignored (test_e1_eval.CostTests.test_print_at_A_or_T1_boundary_ignored) ... ok
+test_q_floored_to_increment (test_e1_eval.CostTests.test_q_floored_to_increment) ... ok
+test_q_not_positive (test_e1_eval.CostTests.test_q_not_positive) ... ok
+test_queue_fraction (test_e1_eval.CostTests.test_queue_fraction) ... ok
+test_queue_unavailable_beyond_displayed_depth (test_e1_eval.CostTests.test_queue_unavailable_beyond_displayed_depth) ... ok
+test_sell_rejection_and_fill (test_e1_eval.CostTests.test_sell_rejection_and_fill) ... ok
+test_strict_fill_buy (test_e1_eval.CostTests.test_strict_fill_buy) ... ok
+test_taker90_sensitivity_changes_taker_fee_only (test_e1_eval.CostTests.test_taker90_sensitivity_changes_taker_fee_only) ... ok
+test_analyze_cli (test_e1_eval.EndToEndTests.test_analyze_cli) ... Panel E: MAKER SUPPORTED (95% CI upper bound below -10 bps); valid 224/224; degraded False
+Panel U: MAKER SUPPORTED (95% CI upper bound below -10 bps); valid 224/224; degraded False
+Panel E: MAKER SUPPORTED (95% CI upper bound below -10 bps); valid 224/224; degraded False
+Panel U: MAKER SUPPORTED (95% CI upper bound below -10 bps); valid 224/224; degraded False
+ok
+test_below_ten_percent_not_degraded (test_e1_eval.InferenceTests.test_below_ten_percent_not_degraded) ... ok
+test_bootstrap_constant (test_e1_eval.InferenceTests.test_bootstrap_constant) ... ok
+test_bootstrap_deterministic_and_empty_count (test_e1_eval.InferenceTests.test_bootstrap_deterministic_and_empty_count) ... ok
+test_degraded_caps_supported (test_e1_eval.InferenceTests.test_degraded_caps_supported) ... ok
+test_empty_resamples_inconclusive (test_e1_eval.InferenceTests.test_empty_resamples_inconclusive) ... ok
+test_quantile (test_e1_eval.InferenceTests.test_quantile) ... ok
+test_verdict_not_worth_it (test_e1_eval.InferenceTests.test_verdict_not_worth_it) ... ok
+test_verdict_supported (test_e1_eval.InferenceTests.test_verdict_supported) ... ok
+test_actual_t0_record_mismatch (test_e1_eval.RuleTests.test_actual_t0_record_mismatch) ... ok
+test_arrival_initiation_outside_window (test_e1_eval.RuleTests.test_arrival_initiation_outside_window) ... ok
+test_clean_product_day_qualifies (test_e1_eval.RuleTests.test_clean_product_day_qualifies) ... ok
+test_conflicting_duplicate (test_e1_eval.RuleTests.test_conflicting_duplicate) ... ok
+test_crossed_book (test_e1_eval.RuleTests.test_crossed_book) ... ok
+test_failed_request_excludes (test_e1_eval.RuleTests.test_failed_request_excludes) ... ok
+test_fetch_too_early (test_e1_eval.RuleTests.test_fetch_too_early) ... ok
+test_metadata_flag_missing (test_e1_eval.RuleTests.test_metadata_flag_missing) ... ok
+test_metadata_flag_true (test_e1_eval.RuleTests.test_metadata_flag_true) ... ok
+test_metadata_url_mismatch (test_e1_eval.RuleTests.test_metadata_url_mismatch) ... ok
+test_missing_day (test_e1_eval.RuleTests.test_missing_day) ... ok
+test_no_trade_before_t0 (test_e1_eval.RuleTests.test_no_trade_before_t0) ... ok
+test_page_after_deadline_does_not_count (test_e1_eval.RuleTests.test_page_after_deadline_does_not_count) ... ok
+test_response_over_5s (test_e1_eval.RuleTests.test_response_over_5s) ... ok
+test_source_time_after_receipt (test_e1_eval.RuleTests.test_source_time_after_receipt) ... ok
+test_source_time_at_lower_bound_qualifies (test_e1_eval.RuleTests.test_source_time_at_lower_bound_qualifies) ... ok
+test_source_time_too_old (test_e1_eval.RuleTests.test_source_time_too_old) ... ok
+test_t1_initiation_before_anchor (test_e1_eval.RuleTests.test_t1_initiation_before_anchor) ... ok
+test_trade_id_gap (test_e1_eval.RuleTests.test_trade_id_gap) ... ok
+test_trades_from_another_product_url_excluded (test_e1_eval.RuleTests.test_trades_from_another_product_url_excluded) ... ok
+test_d6_flag_or_rules_failure_fails_validation (test_e1_eval.ValidateTests.test_d6_flag_or_rules_failure_fails_validation) ... ok
+test_d6_not_synchronized_fails_validation (test_e1_eval.ValidateTests.test_d6_not_synchronized_fails_validation) ... ok
+test_d6_stale_arrival_book_fails_validation (test_e1_eval.ValidateTests.test_d6_stale_arrival_book_fails_validation) ... ok
+test_hash_mismatch (test_e1_eval.ValidateTests.test_hash_mismatch) ... ok
+test_missing_source_time_fails_validation (test_e1_eval.ValidateTests.test_missing_source_time_fails_validation) ... ok
+test_not_synchronized_is_present_but_excludes (test_e1_eval.ValidateTests.test_not_synchronized_is_present_but_excludes) ... ok
+test_replay_hash_stable_across_runs (test_e1_eval.ValidateTests.test_replay_hash_stable_across_runs) ... ok
+test_three_clean_days_pass (test_e1_eval.ValidateTests.test_three_clean_days_pass) ... ok
+test_two_days_incomplete_and_gap_day_not_consecutive (test_e1_eval.ValidateTests.test_two_days_incomplete_and_gap_day_not_consecutive) ... ok
+test_unknown_clock_status_fails_validation (test_e1_eval.ValidateTests.test_unknown_clock_status_fails_validation) ... ok
+test_validate_computes_no_costs (test_e1_eval.ValidateTests.test_validate_computes_no_costs) ... ok
+test_validation_fails_on_book_url_mismatch (test_e1_eval.ValidateTests.test_validation_fails_on_book_url_mismatch) ... ok
+test_validation_fails_on_crossed_book (test_e1_eval.ValidateTests.test_validation_fails_on_crossed_book) ... ok
+test_validation_fails_on_empty_book_side (test_e1_eval.ValidateTests.test_validation_fails_on_empty_book_side) ... ok
+test_validation_fails_on_failed_metadata (test_e1_eval.ValidateTests.test_validation_fails_on_failed_metadata) ... ok
+test_validation_fails_on_wrong_book_product (test_e1_eval.ValidateTests.test_validation_fails_on_wrong_book_product) ... ok
+test_validation_reports_would_qualify (test_e1_eval.ValidateTests.test_validation_reports_would_qualify) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 47.208s
+
+OK

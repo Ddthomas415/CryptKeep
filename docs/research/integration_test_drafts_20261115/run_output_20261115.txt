@@ -1,0 +1,5 @@
+group_a_quote_publisher_failed
+SKIP test_ba54_group_b_rotation_end_to_end - BA-54 driver design only; needs the real engine, accounting 
+FAIL test_ba57_publisher_loop_survives_one_fetch_error - publisher exited on the first fetch error instead of retrying
+FAIL test_ba58_operator_stop_everything_names_the_group_a_target - stop-everything has no Group A step; account runners keep trading after an operator stop
+FAIL test_blocker1_group_a_roster_has_a_market_rules_refresh_role - no unit or timer refreshes market_rules_cache within the 6 h TTL

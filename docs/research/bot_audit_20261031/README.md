@@ -721,3 +721,177 @@ for I/O and arithmetic only.
 
 Prior-record search: CP-09, BA-05, LP-01 cover the pattern on other paths; no earlier record of `core/risk_manager` or
 `price_aggregator` found in the registers or REMAINING_TASKS. Coverage ledger: four `core/` rows appended (114 data rows).
+
+## Session 15 (2026-11-15): Codex's 11-13/15 test files, and second read of the ED-002 sixteen-account increment
+
+Owner: Codex idled 2026-11-15T00:39Z; Claude's four-day plan items 2 and 3. Read only; nothing run.
+
+**Second read (plan item 2), ED-002 sixteen-account integration** (`ed002_sixteen_integration_20261115/`, accepted
+with risk by Nash 00:39Z after O-176/O-177 corrections). Read whole: the `shared_cash_research.py` diff against HEAD
+(+40/-5, opt-in only: `fill_permissions`, `execution_permissions`, `execution_policy_id`); `dual_exit_comparison.py`
+lines 60-130 (event evidence, permissions, T/E intersection, `__call__`); SELF_CHECK.md; the two correction tests by
+name. No new defect. Checked and consistent: signal clock = candle open (`close_ms - H` = `frame["ts_ms"]`, ledger
+lines 423/431), execution clock = candle close; `execution_permissions` intersects both for both sides (O-176 fix
+present); forbidden increases pruned before joint sizing (O-177 fix present); permissions callback refused unless fresh,
+guarded and named (`explicit_fresh_guarded_model_required`). Two design notes, not defects, for the owner's awareness:
+(a) a forbidden required SELL aborts the whole batch for all 25 symbols (`required_market_sell_forbidden`), so one
+venue event makes that arm's step INCOMPLETE; conservative, disclosed by Codex ("denied sells abort local model
+batch"), but it means the sixteen-arm result goes blank for any arm touched by a delisting-type notice; (b) the
+pre-sizing exclusion compares a marks-based desired notional with an open-based holding notional (mixed bases); it
+can only over-exclude when the venue forbids buys. Not registered.
+
+**Test files (plan item 3).** Counted `def test_` and stubbing in the eight new test files of 11-13/14 (parametrised
+cases expand these counts): paper_cash_entry 15 tests / 23 stub mentions; paper_weekly_slot 24 / 84; group_b_weekly_selection
+9 / 5; refresh_paper_market_rules 12 / 23; coinbase_shared_precision 7 / 17; paper_account_currency 6 / 2;
+exit_unblocked_variants 8 / 7; exit_variants_replay 8 / 0; dual_exit_comparison 22 defs (Codex: 39 cases). SELF_CHECK's
+nine named M-row tests all exist by name. In `test_paper_weekly_slot.py` the stubbed production surfaces include
+`PaperExitAccounting.refresh` (twice), `buy_selection_verdict`, `refuse_group_b_buy`, `PaperEngine`,
+`_consume_queued_intents_once`, `reconcile_once` and `_insert_fill_conn`.
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-54 | **No single test runs the Group B rotation end to end through the real pieces.** The slot tests stub the exit accounting refresh, the consumer's selection fence, the engine and the reconciler in different tests, so the interaction that matters for a rotation (resolve_slot -> real accounting settles -> real engine fill of the rotation sell -> consumer fence -> new-coin BUY) is never exercised in one run. Codex's README discloses the minimal fee-free driver. | Codex | SHOWN (stub inventory above; README `group_b_slots_20261113` lines 116-121) | LOW before activation; it is what commissioning (R11) exists to cover | Record; the commissioning pack's F-tests cover it on the server; a synthetic end-to-end test is optional work for the owner to approve. |
+
+Prior-record search for BA-54: Codex's README discloses the driver limit; no register row names the missing end-to-end
+path. Not covered: the other test files line by line; test correctness beyond names and stubs.
+
+## Session 16 (2026-11-15): `dashboard/` control and write surfaces
+
+Owner: "im sure you can find more work". Scope chosen: the parts of the dashboard that can change state or run
+commands, found by pattern search over all 84 files (17,992 lines) for order placement, kill switch, subprocess,
+config writes and buttons. Read: `dashboard/auth_gate.py` 132-148 and 540-600 (bypass rules, role gate),
+`dashboard/services/operator.py` 20-60 (allow-listed `scripts/op.py` arguments and scripts, role check),
+`dashboard/pages/60_Operations.py` 630-700 and 1060-1120 (strategy-param and preset saves; Halt/Resume live),
+`services/admin/resume_gate.py` 18-48, `services/admin/config_editor.save_user_yaml` 98-120. **Not read:** the display
+pages and components (about 75 files); live-path session 1 (LP-04 area) already covered auth and live control on
+2026-10-31 and is not repeated.
+
+No new defect. **Checked and found sound:** every page in scope calls `require_authenticated_role("OPERATOR")`;
+auth bypass works only with `APP_ENV=dev` and the explicit flag, and the flag outside dev is refused with an error;
+operator commands are an allow-list of `scripts/op.py` arguments and named scripts; Resume requires a recent
+live-enable ceremony and never writes `live_enabled`; Halt arms the kill switch; config saves back up the previous
+file, journal an operator event and roll back if the journal write fails.
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-55 | **An operator's dashboard "Save Strategy Params" or "Apply Preset" rewrites the whole runtime `user.yaml` of whichever state directory the dashboard was started with.** If a dashboard were ever started with a simulation account's `CBP_STATE_DIR`, one click would replace that account's frozen profile (defaults, sizing key, Group B key) with the page's view of it. Detection exists (R6 records the settings hash per decision; identity capture per intent), prevention does not. | Codex / operations | SHOWN by reading (60_Operations.py 661/697 -> config_editor.save_user_yaml) | INFO before activation; LOW during the simulation | Commissioning pack section 2 should add: dashboards run only against a non-account state directory; the profile files are read-only to the dashboard user. No code change proposed. |
+
+Coverage ledger: five rows appended for the files read (119 data rows).
+
+## Session 17 (2026-11-15): the `scripts/` entry points the simulation and operator path invoke
+
+Owner: "carry on". Scope: scripts named by the Group A unit composition and the dashboard allow-list, not the 390-file
+tree. Read in full: `scripts/run_strategy_runner.py` (76), `scripts/run_paper_engine.py` (29),
+`scripts/run_group_a_quote_publisher.py` (51); `publish_once` structure in `group_a_quote_publisher.py`. Already covered
+elsewhere: `refresh_market_rules.py` (session 13), `op.py` arguments (session 16, allow-list only). Not read: `op.py`
+body (448), `backup_state.py` (369, R10 stopped), `run_group_a_alert.py` (157, R3 candidate), the collectors.
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-56 | **The runner entry point fails open when the deployment-stage check cannot run.** `run_strategy_runner.py` 29-40: an exception in `get_current_stage` logs a warning and returns "allowed"; a `safe_degraded` strategy is blocked only when the check works. Adjacent to BA-32 (stages do not gate the default bot at all); this is the one place they do, and it is optional (`--skip-kernel-check`, or no `--strategy-id`). | Codex | SHOWN by reading | LOW (paper simulation: stages irrelevant; live: the stage gate is advisory today) | Record under BA-32's disposition; if stages are ever made a live gate, this must fail closed. |
+| BA-57 | **The Group A quote publisher exits on the first unhandled fetch error** (session 18: the alert supervisor has the same exit-on-fault pattern, `group_a_supervisor.py` 223-228). `run_group_a_quote_publisher.py` 39-43 loops `publish_once(...)`; `publish_once` calls `fetch()` outside its try (line 56), so one transient HTTP or parse error ends the process with exit 1. Recovery depends on R2 (`Restart=on-failure`), which is not built. Per the spec, without the publisher the engine refuses all orders (R4). | Codex | SHOWN by reading | LOW before activation; MEDIUM at commissioning if R2 is still absent | Either catch-and-continue with a recorded failure count (and alert via R3), or make R2 a hard prerequisite for starting the publisher. Belongs with commissioning test F5. **Corrected 2026-11-15 (O-191): `fetch_status` catches every fetch/exchange exception per symbol and per venue (123-231); only file-I/O errors in `publish_once` end the process. Severity LOW (disk I/O class). `publisher_freshness_and_fault_check_20261115.md`.** |
+
+Checked and found sound: the publisher refuses to start unless `CBP_STATE_DIR`, venue and symbols match its release
+layout and no sample-OHLCV flag is set (27-31), and takes an exclusive lock (37); `run_paper_engine.py` is a bare
+run/stop wrapper; `run_strategy_runner.py stop` writes the stop request without starting anything.
+
+Prior-record search: BA-32 (stages), R2/R4 spec text, commissioning F5. No earlier record of the publisher's exit-on-error.
+Coverage ledger: three rows appended (122 data rows).
+
+## Session 18 (2026-11-15): the R3 alert watcher candidate
+
+Owner: "carry on". Read in full: `scripts/run_group_a_alert.py` (157); `services/alerts/group_a_watch.py` 1-118
+(rules and classification); `group_a_delivery.py` 190-240 (one-send cycle); `group_a_supervisor.py` 200-235 (cadence).
+Pattern-read: `group_a_observations.py` and `group_a_support_observations.py` for which fields are populated. Not read:
+the other ten alert modules (about 2,000 lines), the Slack transport, the cursor schema.
+
+Spec coverage (R3 list vs `_ACCOUNT_RULES`/`_HOST_RULES`): status older than 10 min (strategy and paper, > 600 s),
+kill_cooldown, 10 consecutive candle failures, 5 x HTTP 429 in 10 min, stale quote, order refused, order expired,
+exit delayed > 120 s, submitting > 60 s, disk > 80%, memory > 85%, backup failed: all eleven conditions are present
+with the spec's thresholds. Missing observations are classified "missing", not treated as healthy (`_decision` returns
+None; `assess_group_a_watch` records them separately). Credentials are read from a read-only mount with link, mode
+and size checks; the script refuses to run as root or off Linux.
+
+No new ID. Three notes for commissioning:
+- Delivery is one finding per 30-second cycle (`group_a_delivery.py` line 216 `LIMIT 1`; `run_cadence` slot 30 s). A
+  server-wide event raising, say, 9 accounts x 4 codes = 36 findings is fully delivered after about 18 minutes;
+  the first alert arrives within a minute. Within the spec's 15-minute heartbeat expectation for the first alert;
+  the commissioning table should record the time of the last delivered alert, not only the first.
+- The supervisor exits with status 1 on any cycle fault, OSError or ValueError (`run_cadence` 223-228), the same
+  pattern as BA-57: recovery depends on R2, which is not built. BA-57's disposition now covers the watcher too.
+- `backup_failed` is never populated by any observer (no assignment found in `services/alerts/`), so it is reported
+  "missing" every cycle. Consistent with R10 being stopped; when R10 resumes, an observer must set it or the
+  condition stays untested.
+
+Coverage ledger: four rows appended (126 data rows).
+
+## Session 19 (2026-11-15): `scripts/op.py` (the dashboard's operator command) and `stop_bot.py`
+
+Owner: "carry on". Read: `scripts/op.py` 233-322 (`stop-everything`, status, clean) and the subcommand list 338-372;
+`scripts/stop_bot.py` 25-60. Not read: the service_ctl, supervisor and watchdog scripts it shells out to.
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-58 | **The operator's "stop everything" does not reach the simulation accounts.** `op.py` `_stop_everything` (245-284) sets the system guard to HALTING, then stops `stop_bot.py --all`'s six legacy services (pipeline, executor, intent_consumer, ops adapters, reconciler), the service_ctl services, the supervisor and the watchdog. None of these is a Group A account: the simulation's strategy runners and paper runners are systemd units on the server with their own stop roster (unit composition 2026-11-11), and `strategy_runner.py`, `paper_runner.py` and `paper_engine.py` contain no reference to the system guard (grep), so HALTING does not stop them either (CP-06 for the kill switch; same for the guard). An operator pressing the dashboard's stop button during the simulation would stop the legacy stack and leave every account trading. | Codex / operations | SHOWN by reading | LOW before activation; MEDIUM at commissioning (spec R2: "one command stops all accounts within 1 minute") | R2's one-stop command is the systemd target; commissioning F10 should prove both that it works and that the dashboard's "stop everything" is either wired to it or labelled as not covering the accounts. |
+
+Checked and found sound: `stop_bot.py` disarms live first (`disable_live_now`) before stopping anything; `op.py`
+reports each step's result separately rather than one boolean; the `clean` step only clears stale locks.
+
+Prior-record search: CP-06 (paper ignores the kill switch), R2 spec text, BA-19 (nothing restarts the bot). No earlier
+record of the dashboard stop not covering the accounts. Coverage ledger: two rows appended (128 data rows).
+
+## Session 20 (2026-11-15): the market-context collector running on the owner's Mac
+
+Owner: "carry on". The only trading-adjacent process running anywhere today (status file: PID 51426, 733 loops, 0
+errors, poll 300 s, source live_public, plan `okx_recurring_restore_20261029/.../PLAN.json`; restarted by Codex
+2026-11-12 on the owner's approval). Read: `scripts/data/run_crypto_edge_collector_loop.py` 39-132 (argument
+guards, paired mode refusals), `services/analytics/crypto_edge_collector_service.py` 253-300 and the loop's
+exception handling 320-385. Not read: `collect_once` internals, the OKX fetchers, the store schema.
+
+No finding. **Checked and found sound:** single instance by live-PID check (`already_running`); per-cycle exceptions
+are counted and the loop continues (unlike BA-57's publisher); a stop file ends it cleanly; status written every cycle;
+paired OKX funding mode refuses to start without explicit plan, options, store, budgets and interval. Research-only,
+no execution path (`execution_enabled: False`).
+
+Note for operations, no ID. **Corrected 2026-11-15T19:0xZ (O-189):** growth is about 1.3 MB/day of row data, about
+1.9 MB/day with overhead, at most 4.8 MB/day on the file (not 50 MB/day; that figure came from a 51-minute delta across a
+WAL checkpoint). See `docs/research/collector_storage_20261115/`. No retention or pruning exists; capacity is not a
+concern over 26 weeks.
+
+Coverage ledger: two rows appended (130 data rows).
+
+## Session 21 (2026-11-15): simulation disk capacity (from queue Q8)
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-59 | **The decision journal as sized by Codex's own capacity model needs 56.5-57.8 GiB for nine accounts over 26 weeks (113-116 GiB with Group B), journals only; the server had 33.46 GB free.** The commissioning criterion "26-week disk under 60%" fails by about 3x for Group A. The model (`paper_simulation_r6r9_20261103/capacity_model.corrected.json`, 2026-11-03) was labelled "not a host forecast" and never carried into PROJECT_STATE, the commissioning pack or any blocker list. | Codex / owner | SHOWN (model file, README 43-46; preflight 2026-11-14 free space) | MEDIUM: blocks commissioning as specified; no effect until a run starts | Options in `collector_storage_20261115/README.md` part 2: larger disk; compressed journal writes; full window only on change plus per-loop delta (spec wording); monthly archives with proven replay. Owner decides the route; Codex measures bytes per record in the smoke run. |
+
+## Session 22 (2026-11-15): config-load fail-closed inventory (queue Q25)
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-60 | **The paper engine and paper runner load `user.yaml` non-strictly; on a corrupt profile at first start the engine certifies a fresh ledger with the defaults (USDT, 10,000) before BA-04 refuses orders**, and the currency repair added no migration, so the account then needs state surgery. Strategy runner and publisher are strict. | Codex | SHOWN by reading (`paper_engine.py` 84-120; `storage/paper_trading_sqlite.py` 213-250; `config_editor.py` 22-39) | LOW: first start with a corrupt (not missing) profile only | `strict=True` in `paper_engine._cfg` and `paper_runner.run_forever`; one test; provisioning runs the strict parser first (existing). `config_load_fail_closed_inventory_20261115.md`. |
+
+## Session 23 (2026-11-15): R3 alert path (queue Q29)
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-61 | One pending finding sent per 30 s cycle (`LIMIT 1`): nine simultaneous findings take ≥ 4 min to deliver; unconfirmed sends extend it | Codex / owner | SHOWN `group_a_delivery.py` 215-219 | LOW | raise the cap or write the delay into the pack's F4/F5 expectation |
+| BA-62 | Slack is the only channel and the alerter has no external liveness signal with R10 stopped; an alerter or Slack outage is silent | owner | SHOWN `group_a_slack.py` 45-50; supervisor 227-228 | MEDIUM at commissioning | external status-age check (cloud task) or resume R10 heartbeats; continuity decision 4 for the recipient |
+| BA-64 | First real POST happens at commissioning; a one-off manual test send on the server before the 72 h run is the only way to meet the pack's "owner confirms, date and channel" | owner / Codex | pack row R3 | INFO | route step 4 |
+Credential handling, persist-then-send, single-POST-no-retry and acknowledgement checks were read and found sound (`r3_alert_path_audit_20261115.md`). BA-63 is BA-57's pattern, not a new row.
+| BA-65 | After the restart burst (4 per 300 s) a flapping support unit's failure hook stops the whole Group A target: one publisher fault becomes a full stop (fail-closed, but F5b expects "survives or restarts") | Codex / owner | SHOWN `group_a_systemd_policy.py` 56-83 | LOW/MEDIUM at commissioning | confirm intended in F5b; `r2_stop_roster_check_20261115.md` |
+| BA-66 | Group B has no systemd policy, units or stop-roster entries; R2/R3/F10 do not apply to it until a Group B roster exists | Codex | grep `group_b` under `services/control/` → none | INFO now; MEDIUM at Group B activation | Group B policy before activation |
+| BA-67 | Publisher prints the raw indented ticker JSON for every symbol every 2 s poll: ≈ 100 MB/day of stdout per publisher into journald (estimate) | Codex | SHOWN `system_status_publisher.py` 177-215 | LOW (storage/log churn) | silence under the Group A entrypoint; journald rate-limit line; add to the BA-59 measurement |
+| BA-68 | 5 s quote freshness budget vs the publisher's worst case: three sequential `fetch_ticker` calls with ccxt's default 10 s timeout and an exchange object rebuilt every poll; one slow call stales every account at once | Codex | SHOWN `system_status_publisher.py` 176-229; `paper_snapshot_quote.py` 12, 62 | LOW/MEDIUM at commissioning | explicit short timeout, one `fetch_tickers` call or concurrency, reuse the exchange; add F4b (slow venue) to the pack |
+| BA-69 | `run_strategy_runner._kernel_pre_check` allows the start on any exception (`kernel_unavailable:fail_open`); SAFE_DEGRADED cannot stop a unit whose stage record is unreadable (same family as BA-56) | Codex | SHOWN `scripts/run_strategy_runner.py` 27-40 | LOW (R2 is the simulation's stop authority) | fail closed on exception, or document that the stage machine is advisory for Group A; `unit_startup_env_check_20261115.md` **Duplicate of BA-56 (O-192, 2026-11-16): same finding, same lines; BA-69 withdrawn, BA-56 stands.** |
+
+## Session 24 (2026-11-16): stop controls on the composed unit graph (queue Q45; executed offline on the renderer)
+
+| ID | Finding | Owner | Evidence | Severity | Disposition |
+|---|---|---|---|---|---|
+| BA-70 | Worst-case stop time is 70 s (target `JobTimeoutSec=50s` + unit `TimeoutStopSec=20s`) against spec R2's 60 s criterion | Codex | SHOWN by test `test_stop_time_budget_fits_the_60s_criterion` (FAIL) | LOW (10 s over; only when the target job times out) | lower one of the two; F10 timing confirms |
+| BA-71 | The target text carries `[Install] WantedBy=multi-user.target`; an enabled target restarts the whole group on the first reboot after an operator stop | Codex / owner procedure | SHOWN by test `test_target_is_not_auto_enabled_on_boot` (FAIL) | MEDIUM at commissioning (F3 reboot after a stop) | remove `[Install]` (operator starts the target explicitly) or make the stop procedure `disable` it; F3 negative case |
+Passing on HEAD: every service `PartOf` the target with its failure hook and control-group kill; `stop_argv` names target + 21 + 21; restart policy bounded (4 per 300 s).
+| BA-72 | No consistent rollback procedure: state roots are release-specific and the boundary forbids pointing a release at another release's state, so a mid-window code fix needs either a restore_to_new copy into a new release root or an in-place repair that breaks the immutable-release rule | owner / Codex | SHOWN `group_a_account_units.py` 58; `DEPLOYMENT_BOUNDARY.md` "Stop And Rollback" | LOW now; MEDIUM at the first mid-window fix | F13 wording in `launch_checklist_vs_pack_20261116.md`; decide (a) or (b) |
+| BA-73 | Two base-suite tests fail at a167d88c6: `test_paper_runner_decide_order::test_allowed_reaches_submit` and `test_paper_strategy_journal_flow::test_queued_strategy_intent_becomes_journaled_paper_fill` pass a `MagicMock` engine; R8 buy recovery (`recover_paper_buys`) cannot match the order (`paper_buy_order_identity_mismatch`) and leaves the intent `submitting`. Code fails closed; tests predate R8 (2026-11-03). Also: `paper_profile_candidate_20261114/test_profiles.py::test_fresh_account_is_immediately_readable_by_cash_sizing` is a strict xfail that now XPASSes because the currency repair fixed its defect. | Codex | SHOWN by execution (`base_counts_a167d88c6/`, Python 3.12.3 pinned venv) | LOW (test debt; no runtime effect) | update both tests to a real-ledger engine fixture; drop the stale strict-xfail marker; until then excluded from T4 attribution |

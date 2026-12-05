@@ -1,0 +1,31 @@
+[Unit]
+Description=CryptKeep E1 v5 public collector (public books, product metadata and trades; no orders, no credentials)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+# Type=exec: the start job completes at exec, so no job stays queued during the ~92 min run (24 h run I2 checks).
+Type=exec
+DynamicUser=yes
+StateDirectory=cryptkeep-e1
+StateDirectoryMode=0700
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -I -B /opt/cryptkeep-e1/e1_collector.py --output-root /var/lib/cryptkeep-e1
+RuntimeMaxSec=7200
+TimeoutStopSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+# ProtectClock= and SystemCallFilter= are deliberately not set: they could block the read-only adjtimex
+# clock-sync reading (owner default D1). The Step 2 precheck proves that reading inside this sandbox.

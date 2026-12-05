@@ -1,0 +1,28 @@
+precheck_start_utc=2026-12-01T22:28:22.787541533Z
+host=ubuntu-4gb-nbg1-3 arch=aarch64 kernel=6.8.0-90-generic
+python3=Python 3.12.3
+systemd=systemd 255 (255.4-1ubuntu8.18)
+ca_bundle=present
+var_avail_bytes=31501385728
+path_absent=/opt/cryptkeep-e1
+path_absent=/etc/systemd/system/cryptkeep-e1-collector.service
+path_absent=/etc/systemd/system/cryptkeep-e1-collector.timer
+path_absent=/var/lib/cryptkeep-e1
+path_absent=/var/lib/private/cryptkeep-e1
+loadstate cryptkeep-e1-collector.service=not-found
+loadstate cryptkeep-e1-collector.timer=not-found
+jobs_queued=0
+timedatectl_root NTPSynchronized=yes NTP=yes
+time_service_active=systemd-timesyncd
+timesyncd_flag=present
+monday_observer_timer=active next=Mon 2026-12-07 00:00:00 UTC
+--- sandbox clock check (collector's own kernel_clock_state and timedatectl_state)
+{"collector_sha256": "b8666fdb8ebd874437c0aa371bacb843c936b43d3b5281c25b6910b85b3c0c6c", "kernel": {"errno": 0, "esterror_us": 0, "maxerror_us": 62000, "method": "adjtimex(modes=0)", "offset": 93920, "return": 0, "sta_unsync": false, "status": 24577, "struct_size": 208, "synchronized": true}, "timedatectl": {"method": "timedatectl show -p NTPSynchronized --value", "returncode": 1, "timesyncd_flag_present": true, "value": ""}, "uid": 64165}
+clock_check_rc=0
+--- sandbox DNS + TLS handshake check (no HTTP request sent)
+{"api.coinbase.com": {"cert_not_after": "Feb  8 06:57:46 2027 GMT", "dns_addresses": 4, "hostname_verified": true, "ok": true, "seconds": 0.026, "tls_version": "TLSv1.3"}, "api.exchange.coinbase.com": {"cert_not_after": "Feb  8 05:51:41 2027 GMT", "dns_addresses": 4, "hostname_verified": true, "ok": true, "seconds": 0.02, "tls_version": "TLSv1.3"}}
+net_check_rc=0
+transient_left cryptkeep-e1-precheck-clock=not-found
+transient_left cryptkeep-e1-precheck-net=not-found
+jobs_queued_after=0
+precheck_end_utc=2026-12-01T22:28:23.329790466Z

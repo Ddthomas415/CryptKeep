@@ -1,0 +1,22 @@
+2026-12-02T01:43:37.707720772Z
+JOB     UNIT              TYPE  STATE
+4301201 apt-daily.service start running
+
+1 jobs listed.
+inactive
+-- No entries --
+2026-12-02T01:43:34.089821+00:00 ubuntu-4gb-nbg1-3 systemd[1]: esm-cache.service: Deactivated successfully.
+2026-12-02T01:43:34.090041+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Finished esm-cache.service - Update the local ESM caches.
+2026-12-02T01:43:34.112296+00:00 ubuntu-4gb-nbg1-3 dbus-daemon[835]: [system] Activating via systemd: service name='org.freedesktop.PackageKit' unit='packagekit.service' requested by ':1.16105' (uid=0 pid=1801245 comm="/usr/bin/gdbus call --system --dest org.freedeskto" label="unconfined")
+2026-12-02T01:43:34.120620+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Starting packagekit.service - PackageKit Daemon...
+2026-12-02T01:43:34.128111+00:00 ubuntu-4gb-nbg1-3 PackageKit[1801249]: daemon start
+2026-12-02T01:43:34.161772+00:00 ubuntu-4gb-nbg1-3 dbus-daemon[835]: [system] Successfully activated service 'org.freedesktop.PackageKit'
+2026-12-02T01:43:34.162364+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Started packagekit.service - PackageKit Daemon.
+2026-12-02T01:43:37.482893+00:00 ubuntu-4gb-nbg1-3 tailscaled[1710521]: ssh-conn-20261202T014337-82622b64dc: handling conn: 100.76.178.88:54847->root@100.86.128.9:22
+2026-12-02T01:43:37.677953+00:00 ubuntu-4gb-nbg1-3 tailscaled[1710521]: ssh-conn-20261202T014337-82622b64dc: starting session: sess-20261202T014337-dad357f66c
+2026-12-02T01:43:37.677953+00:00 ubuntu-4gb-nbg1-3 tailscaled[1710521]: ssh-session(sess-20261202T014337-dad357f66c): handling new SSH connection from hnicqufiness@yahoo.com (100.76.178.88) to ssh-user "root"
+2026-12-02T01:43:37.677953+00:00 ubuntu-4gb-nbg1-3 tailscaled[1710521]: ssh-session(sess-20261202T014337-dad357f66c): access granted to hnicqufiness@yahoo.com as ssh-user "root"
+2026-12-02T01:43:37.677953+00:00 ubuntu-4gb-nbg1-3 tailscaled[1710521]: audit: SSH login: user=root uid=0 from=100.76.178.88 ts_user=hnicqufiness@yahoo.com node=macbook-pro.tail96e93f.ts.net.
+2026-12-02T01:43:37.677953+00:00 ubuntu-4gb-nbg1-3 tailscaled[1710521]: ssh-session(sess-20261202T014337-dad357f66c): starting non-pty command: [/usr/sbin/tailscaled be-child ssh --login-shell=/bin/bash --uid=0 --gid=0 --groups=0 --local-user=root --home-dir=/root --remote-user=hnicqufiness@yahoo.com --remote-ip=100.76.178.88 --has-tty=false --tty-name= --force-v1-behavior --cmd=date -u +%FT%T.%NZ; systemctl list-jobs --no-pager; systemctl is-active cryptkeep-e1-collector.service; journalctl -u cryptkeep-e1-collector.service --no-pager -n 2 | tail -1; journalctl --since "2026-12-02 01:43:00" --until "2026-12-02 01:43:40" --no-pager -o short-iso-precise | tail -15 --env-fd=3]
+2026-12-02T01:43:37.697322+00:00 ubuntu-4gb-nbg1-3 systemd-logind[848]: New session c817 of user root.
+2026-12-02T01:43:37.701416+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Started session-c817.scope - Session c817 of User root.

@@ -1,0 +1,859 @@
+{
+ "artifact_type": "research_only_preregistered_test",
+ "bot_relation": "STANDALONE",
+ "prereg_sha256": "fc81666b422cacaac659d36414f7cce6055a67ff912b00bdb1d0bb8a5946d861",
+ "script_sha256": "0d93b24452827faa1c5a1839b1df30dec8ca31d29fbf0d5bf470b2bc54948eb6",
+ "inputs_sha256": {
+  "scripts/research/rerun_frozen_stress.py": "1f98513ae63c4f84819327746872a9dd0a73b3bc35e5e67364c57458ca395907",
+  "scripts/research/corrected_research_math.py": "d07ae7171e2293cbe60d15ae9bc0973d3ef8bd31b9c7b99105f928c029e29047",
+  "docs/research/majors_trend_20261009/BTC-USD_d1.json": "64cab2cf912244babb251485a9949a266be30fb80840e95b80d4478a9cde07c0",
+  "docs/research/majors_trend_20261009/ETH-USD_d1.json": "9fa81ca8395321dddc5453a2144b5081ada012e74ed3132c9c2c039e5e6206b8",
+  "docs/research/composite_v1_20261013/composite_result.json": "ba49b592039daec74dcdd06aa979600711a3349f77148e0bc9a2d12f1d8c3190"
+ },
+ "gates": [
+  "1 pre-registration names script hash",
+  "2 input and loaded-data hashes match",
+  "3 harness and E8 incumbent rows reproduced exactly (D, H; 0.50%, 0.90%)",
+  "4 look-ahead test passed at 160 decision points (4 configurations)"
+ ],
+ "periods": {
+  "D": [
+   "2017-01-01",
+   "2023-12-31"
+  ],
+  "H": [
+   "2024-01-07",
+   "2026-10-08"
+  ]
+ },
+ "results": {
+  "0.0": {
+   "D": {
+    "donchian_55_20": {
+     "end_usd": 22344.6,
+     "cagr_pct": 55.9,
+     "max_drawdown_pct": 49.1,
+     "longest_underwater_days": 783,
+     "vol_pct": 33.3,
+     "downside_vol_pct": 21.5,
+     "sharpe": 1.499,
+     "turnover_per_year_x": 3.35,
+     "rebalances_per_year": 28.3,
+     "avg_exposure_pct": 31.6
+    },
+    "incumbent": {
+     "end_usd": 58890.27,
+     "cagr_pct": 79.0,
+     "max_drawdown_pct": 49.0,
+     "longest_underwater_days": 497,
+     "vol_pct": 39.2,
+     "downside_vol_pct": 25.2,
+     "sharpe": 1.682,
+     "turnover_per_year_x": 9.26,
+     "rebalances_per_year": 38.7,
+     "avg_exposure_pct": 41.1
+    },
+    "hold_btc": {
+     "end_usd": 42566.6,
+     "cagr_pct": 70.9,
+     "max_drawdown_pct": 83.8,
+     "longest_underwater_days": 1079,
+     "vol_pct": 75.1,
+     "downside_vol_pct": 50.6,
+     "sharpe": 1.093,
+     "turnover_per_year_x": 0.14,
+     "rebalances_per_year": 0.1,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 24901.19,
+     "cagr_pct": 58.3,
+     "max_drawdown_pct": 60.9,
+     "longest_underwater_days": 1026,
+     "vol_pct": 40.7,
+     "downside_vol_pct": 27.5,
+     "sharpe": 1.333,
+     "turnover_per_year_x": 1.44,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 50.2
+    },
+    "exposure_matched_basket": {
+     "end_usd": 8830.67,
+     "cagr_pct": 36.5,
+     "max_drawdown_pct": 43.3,
+     "longest_underwater_days": 930,
+     "vol_pct": 25.8,
+     "downside_vol_pct": 17.4,
+     "sharpe": 1.337,
+     "turnover_per_year_x": 1.13,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 31.8
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   },
+   "H": {
+    "donchian_55_20": {
+     "end_usd": 1352.81,
+     "cagr_pct": 11.6,
+     "max_drawdown_pct": 40.6,
+     "longest_underwater_days": 421,
+     "vol_pct": 29.0,
+     "downside_vol_pct": 18.3,
+     "sharpe": 0.522,
+     "turnover_per_year_x": 4.79,
+     "rebalances_per_year": 26.5,
+     "avg_exposure_pct": 33.6
+    },
+    "incumbent": {
+     "end_usd": 2198.99,
+     "cagr_pct": 33.1,
+     "max_drawdown_pct": 29.7,
+     "longest_underwater_days": 403,
+     "vol_pct": 31.2,
+     "downside_vol_pct": 19.1,
+     "sharpe": 1.073,
+     "turnover_per_year_x": 12.71,
+     "rebalances_per_year": 38.1,
+     "avg_exposure_pct": 47.4
+    },
+    "hold_btc": {
+     "end_usd": 1857.65,
+     "cagr_pct": 25.2,
+     "max_drawdown_pct": 53.1,
+     "longest_underwater_days": 367,
+     "vol_pct": 47.4,
+     "downside_vol_pct": 31.2,
+     "sharpe": 0.711,
+     "turnover_per_year_x": 0.36,
+     "rebalances_per_year": 0.4,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 1360.31,
+     "cagr_pct": 11.8,
+     "max_drawdown_pct": 35.6,
+     "longest_underwater_days": 367,
+     "vol_pct": 27.4,
+     "downside_vol_pct": 18.3,
+     "sharpe": 0.545,
+     "turnover_per_year_x": 1.05,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 50.1
+    },
+    "exposure_matched_basket": {
+     "end_usd": 1256.28,
+     "cagr_pct": 8.6,
+     "max_drawdown_pct": 25.2,
+     "longest_underwater_days": 367,
+     "vol_pct": 18.3,
+     "downside_vol_pct": 12.3,
+     "sharpe": 0.543,
+     "turnover_per_year_x": 0.84,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 33.6
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   }
+  },
+  "0.0025": {
+   "D": {
+    "donchian_55_20": {
+     "end_usd": 21070.8,
+     "cagr_pct": 54.6,
+     "max_drawdown_pct": 49.7,
+     "longest_underwater_days": 783,
+     "vol_pct": 33.3,
+     "downside_vol_pct": 21.5,
+     "sharpe": 1.474,
+     "turnover_per_year_x": 3.35,
+     "rebalances_per_year": 28.3,
+     "avg_exposure_pct": 31.6
+    },
+    "incumbent": {
+     "end_usd": 50078.05,
+     "cagr_pct": 74.9,
+     "max_drawdown_pct": 50.4,
+     "longest_underwater_days": 523,
+     "vol_pct": 39.2,
+     "downside_vol_pct": 25.2,
+     "sharpe": 1.623,
+     "turnover_per_year_x": 9.26,
+     "rebalances_per_year": 38.7,
+     "avg_exposure_pct": 41.1
+    },
+    "hold_btc": {
+     "end_usd": 42460.44,
+     "cagr_pct": 70.8,
+     "max_drawdown_pct": 83.8,
+     "longest_underwater_days": 1079,
+     "vol_pct": 75.1,
+     "downside_vol_pct": 50.6,
+     "sharpe": 1.092,
+     "turnover_per_year_x": 0.14,
+     "rebalances_per_year": 0.1,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 24280.81,
+     "cagr_pct": 57.7,
+     "max_drawdown_pct": 61.0,
+     "longest_underwater_days": 1026,
+     "vol_pct": 40.7,
+     "downside_vol_pct": 27.5,
+     "sharpe": 1.325,
+     "turnover_per_year_x": 1.44,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 50.2
+    },
+    "exposure_matched_basket": {
+     "end_usd": 8658.23,
+     "cagr_pct": 36.1,
+     "max_drawdown_pct": 43.5,
+     "longest_underwater_days": 930,
+     "vol_pct": 25.8,
+     "downside_vol_pct": 17.4,
+     "sharpe": 1.326,
+     "turnover_per_year_x": 1.13,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 31.8
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   },
+   "H": {
+    "donchian_55_20": {
+     "end_usd": 1308.94,
+     "cagr_pct": 10.3,
+     "max_drawdown_pct": 41.3,
+     "longest_underwater_days": 421,
+     "vol_pct": 29.0,
+     "downside_vol_pct": 18.3,
+     "sharpe": 0.481,
+     "turnover_per_year_x": 4.79,
+     "rebalances_per_year": 26.5,
+     "avg_exposure_pct": 33.6
+    },
+    "incumbent": {
+     "end_usd": 2014.76,
+     "cagr_pct": 29.0,
+     "max_drawdown_pct": 30.8,
+     "longest_underwater_days": 421,
+     "vol_pct": 31.1,
+     "downside_vol_pct": 19.2,
+     "sharpe": 0.971,
+     "turnover_per_year_x": 12.7,
+     "rebalances_per_year": 38.1,
+     "avg_exposure_pct": 47.4
+    },
+    "hold_btc": {
+     "end_usd": 1853.01,
+     "cagr_pct": 25.1,
+     "max_drawdown_pct": 53.1,
+     "longest_underwater_days": 367,
+     "vol_pct": 47.4,
+     "downside_vol_pct": 31.2,
+     "sharpe": 0.709,
+     "turnover_per_year_x": 0.36,
+     "rebalances_per_year": 0.4,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 1350.5,
+     "cagr_pct": 11.5,
+     "max_drawdown_pct": 35.7,
+     "longest_underwater_days": 367,
+     "vol_pct": 27.4,
+     "downside_vol_pct": 18.3,
+     "sharpe": 0.535,
+     "turnover_per_year_x": 1.05,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 50.1
+    },
+    "exposure_matched_basket": {
+     "end_usd": 1249.05,
+     "cagr_pct": 8.4,
+     "max_drawdown_pct": 25.3,
+     "longest_underwater_days": 367,
+     "vol_pct": 18.3,
+     "downside_vol_pct": 12.3,
+     "sharpe": 0.532,
+     "turnover_per_year_x": 0.84,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 33.6
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   }
+  },
+  "0.005": {
+   "D": {
+    "donchian_55_20": {
+     "end_usd": 19869.23,
+     "cagr_pct": 53.3,
+     "max_drawdown_pct": 50.2,
+     "longest_underwater_days": 783,
+     "vol_pct": 33.3,
+     "downside_vol_pct": 21.5,
+     "sharpe": 1.449,
+     "turnover_per_year_x": 3.35,
+     "rebalances_per_year": 28.3,
+     "avg_exposure_pct": 31.6,
+     "cost_drag_usd": 2475.37
+    },
+    "incumbent": {
+     "end_usd": 42583.31,
+     "cagr_pct": 70.9,
+     "max_drawdown_pct": 51.9,
+     "longest_underwater_days": 523,
+     "vol_pct": 39.2,
+     "downside_vol_pct": 25.3,
+     "sharpe": 1.564,
+     "turnover_per_year_x": 9.25,
+     "rebalances_per_year": 38.7,
+     "avg_exposure_pct": 41.1,
+     "cost_drag_usd": 16306.96
+    },
+    "hold_btc": {
+     "end_usd": 42354.82,
+     "cagr_pct": 70.8,
+     "max_drawdown_pct": 83.8,
+     "longest_underwater_days": 1079,
+     "vol_pct": 75.1,
+     "downside_vol_pct": 50.6,
+     "sharpe": 1.092,
+     "turnover_per_year_x": 0.14,
+     "rebalances_per_year": 0.1,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 23675.8,
+     "cagr_pct": 57.2,
+     "max_drawdown_pct": 61.2,
+     "longest_underwater_days": 1026,
+     "vol_pct": 40.7,
+     "downside_vol_pct": 27.5,
+     "sharpe": 1.316,
+     "turnover_per_year_x": 1.44,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 50.2
+    },
+    "exposure_matched_basket": {
+     "end_usd": 8489.12,
+     "cagr_pct": 35.7,
+     "max_drawdown_pct": 43.7,
+     "longest_underwater_days": 934,
+     "vol_pct": 25.8,
+     "downside_vol_pct": 17.4,
+     "sharpe": 1.315,
+     "turnover_per_year_x": 1.13,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 31.8
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   },
+   "H": {
+    "donchian_55_20": {
+     "end_usd": 1266.49,
+     "cagr_pct": 9.0,
+     "max_drawdown_pct": 41.9,
+     "longest_underwater_days": 421,
+     "vol_pct": 29.0,
+     "downside_vol_pct": 18.4,
+     "sharpe": 0.439,
+     "turnover_per_year_x": 4.78,
+     "rebalances_per_year": 26.5,
+     "avg_exposure_pct": 33.6,
+     "cost_drag_usd": 86.32
+    },
+    "incumbent": {
+     "end_usd": 1845.93,
+     "cagr_pct": 24.9,
+     "max_drawdown_pct": 32.0,
+     "longest_underwater_days": 421,
+     "vol_pct": 31.1,
+     "downside_vol_pct": 19.3,
+     "sharpe": 0.869,
+     "turnover_per_year_x": 12.69,
+     "rebalances_per_year": 38.1,
+     "avg_exposure_pct": 47.4,
+     "cost_drag_usd": 353.06
+    },
+    "hold_btc": {
+     "end_usd": 1848.4,
+     "cagr_pct": 25.0,
+     "max_drawdown_pct": 53.1,
+     "longest_underwater_days": 367,
+     "vol_pct": 47.3,
+     "downside_vol_pct": 31.2,
+     "sharpe": 0.707,
+     "turnover_per_year_x": 0.36,
+     "rebalances_per_year": 0.4,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 1340.75,
+     "cagr_pct": 11.2,
+     "max_drawdown_pct": 35.8,
+     "longest_underwater_days": 367,
+     "vol_pct": 27.4,
+     "downside_vol_pct": 18.3,
+     "sharpe": 0.526,
+     "turnover_per_year_x": 1.05,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 50.1
+    },
+    "exposure_matched_basket": {
+     "end_usd": 1241.85,
+     "cagr_pct": 8.2,
+     "max_drawdown_pct": 25.4,
+     "longest_underwater_days": 367,
+     "vol_pct": 18.3,
+     "downside_vol_pct": 12.3,
+     "sharpe": 0.521,
+     "turnover_per_year_x": 0.84,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 33.6
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   }
+  },
+  "0.009": {
+   "D": {
+    "donchian_55_20": {
+     "end_usd": 18086.84,
+     "cagr_pct": 51.2,
+     "max_drawdown_pct": 51.0,
+     "longest_underwater_days": 783,
+     "vol_pct": 33.3,
+     "downside_vol_pct": 21.5,
+     "sharpe": 1.409,
+     "turnover_per_year_x": 3.35,
+     "rebalances_per_year": 28.3,
+     "avg_exposure_pct": 31.6
+    },
+    "incumbent": {
+     "end_usd": 32851.93,
+     "cagr_pct": 64.7,
+     "max_drawdown_pct": 54.1,
+     "longest_underwater_days": 526,
+     "vol_pct": 39.2,
+     "downside_vol_pct": 25.4,
+     "sharpe": 1.469,
+     "turnover_per_year_x": 9.24,
+     "rebalances_per_year": 38.7,
+     "avg_exposure_pct": 41.1
+    },
+    "hold_btc": {
+     "end_usd": 42186.91,
+     "cagr_pct": 70.7,
+     "max_drawdown_pct": 83.8,
+     "longest_underwater_days": 1079,
+     "vol_pct": 75.1,
+     "downside_vol_pct": 50.6,
+     "sharpe": 1.091,
+     "turnover_per_year_x": 0.14,
+     "rebalances_per_year": 0.1,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 22738.81,
+     "cagr_pct": 56.3,
+     "max_drawdown_pct": 61.4,
+     "longest_underwater_days": 1027,
+     "vol_pct": 40.7,
+     "downside_vol_pct": 27.5,
+     "sharpe": 1.302,
+     "turnover_per_year_x": 1.44,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 50.2
+    },
+    "exposure_matched_basket": {
+     "end_usd": 8225.3,
+     "cagr_pct": 35.1,
+     "max_drawdown_pct": 43.9,
+     "longest_underwater_days": 942,
+     "vol_pct": 25.8,
+     "downside_vol_pct": 17.4,
+     "sharpe": 1.298,
+     "turnover_per_year_x": 1.13,
+     "rebalances_per_year": 52.1,
+     "avg_exposure_pct": 31.8
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   },
+   "H": {
+    "donchian_55_20": {
+     "end_usd": 1201.42,
+     "cagr_pct": 6.9,
+     "max_drawdown_pct": 42.8,
+     "longest_underwater_days": 421,
+     "vol_pct": 28.9,
+     "downside_vol_pct": 18.4,
+     "sharpe": 0.373,
+     "turnover_per_year_x": 4.78,
+     "rebalances_per_year": 26.5,
+     "avg_exposure_pct": 33.6
+    },
+    "incumbent": {
+     "end_usd": 1604.61,
+     "cagr_pct": 18.7,
+     "max_drawdown_pct": 33.9,
+     "longest_underwater_days": 421,
+     "vol_pct": 31.2,
+     "downside_vol_pct": 19.5,
+     "sharpe": 0.706,
+     "turnover_per_year_x": 12.68,
+     "rebalances_per_year": 38.1,
+     "avg_exposure_pct": 47.4
+    },
+    "hold_btc": {
+     "end_usd": 1841.08,
+     "cagr_pct": 24.8,
+     "max_drawdown_pct": 53.1,
+     "longest_underwater_days": 367,
+     "vol_pct": 47.3,
+     "downside_vol_pct": 31.2,
+     "sharpe": 0.704,
+     "turnover_per_year_x": 0.36,
+     "rebalances_per_year": 0.4,
+     "avg_exposure_pct": 100.0
+    },
+    "mix_25_25_50": {
+     "end_usd": 1325.32,
+     "cagr_pct": 10.8,
+     "max_drawdown_pct": 35.9,
+     "longest_underwater_days": 367,
+     "vol_pct": 27.4,
+     "downside_vol_pct": 18.3,
+     "sharpe": 0.51,
+     "turnover_per_year_x": 1.05,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 50.1
+    },
+    "exposure_matched_basket": {
+     "end_usd": 1230.42,
+     "cagr_pct": 7.8,
+     "max_drawdown_pct": 25.5,
+     "longest_underwater_days": 367,
+     "vol_pct": 18.3,
+     "downside_vol_pct": 12.3,
+     "sharpe": 0.502,
+     "turnover_per_year_x": 0.84,
+     "rebalances_per_year": 52.3,
+     "avg_exposure_pct": 33.6
+    },
+    "cash": {
+     "end_usd": 1000.0,
+     "sharpe": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   }
+  }
+ },
+ "pass_checks": {
+  "0.005": {
+   "D_sharpe_ge_incumbent": false,
+   "D_turnover_le_0.75x": true,
+   "H_sharpe_ge_incumbent_minus_0.05": false,
+   "H_maxdd_le_incumbent_plus_2pp": false
+  },
+  "0.009": {
+   "D_sharpe_ge_incumbent": false,
+   "D_turnover_le_0.75x": true,
+   "H_sharpe_ge_incumbent_minus_0.05": false,
+   "H_maxdd_le_incumbent_plus_2pp": false
+  }
+ },
+ "verdict": "FAIL",
+ "dsr_primary_DH_fee0.50_selection_diagnostic_only": {
+  "N=15": 0.9272,
+  "N=120": 0.65
+ },
+ "sensitivity_reported_only": [
+  {
+   "variant": "sens_20_10",
+   "D_0.005": {
+    "end_usd": 10824.55,
+    "cagr_pct": 40.5,
+    "max_drawdown_pct": 66.4,
+    "longest_underwater_days": 1070,
+    "vol_pct": 39.7,
+    "downside_vol_pct": 27.1,
+    "sharpe": 1.058,
+    "turnover_per_year_x": 5.81,
+    "rebalances_per_year": 40.4,
+    "avg_exposure_pct": 44.1
+   },
+   "D_0.009": {
+    "end_usd": 9196.56,
+    "cagr_pct": 37.3,
+    "max_drawdown_pct": 66.9,
+    "longest_underwater_days": 1079,
+    "vol_pct": 39.7,
+    "downside_vol_pct": 27.1,
+    "sharpe": 0.999,
+    "turnover_per_year_x": 5.81,
+    "rebalances_per_year": 40.4,
+    "avg_exposure_pct": 44.1
+   },
+   "H_0.005": {
+    "end_usd": 1278.66,
+    "cagr_pct": 9.3,
+    "max_drawdown_pct": 33.9,
+    "longest_underwater_days": 421,
+    "vol_pct": 27.5,
+    "downside_vol_pct": 17.2,
+    "sharpe": 0.46,
+    "turnover_per_year_x": 6.95,
+    "rebalances_per_year": 32.0,
+    "avg_exposure_pct": 33.9
+   },
+   "H_0.009": {
+    "end_usd": 1184.25,
+    "cagr_pct": 6.3,
+    "max_drawdown_pct": 35.8,
+    "longest_underwater_days": 421,
+    "vol_pct": 27.5,
+    "downside_vol_pct": 17.3,
+    "sharpe": 0.359,
+    "turnover_per_year_x": 6.94,
+    "rebalances_per_year": 32.0,
+    "avg_exposure_pct": 33.9
+   }
+  },
+  {
+   "variant": "sens_daily_55_20",
+   "D_0.005": {
+    "end_usd": 26737.59,
+    "cagr_pct": 59.9,
+    "max_drawdown_pct": 34.7,
+    "longest_underwater_days": 846,
+    "vol_pct": 30.2,
+    "downside_vol_pct": 18.8,
+    "sharpe": 1.703,
+    "turnover_per_year_x": 7.02,
+    "rebalances_per_year": 174.0,
+    "avg_exposure_pct": 27.1
+   },
+   "D_0.009": {
+    "end_usd": 21961.55,
+    "cagr_pct": 55.5,
+    "max_drawdown_pct": 36.5,
+    "longest_underwater_days": 846,
+    "vol_pct": 30.3,
+    "downside_vol_pct": 18.9,
+    "sharpe": 1.61,
+    "turnover_per_year_x": 7.02,
+    "rebalances_per_year": 174.0,
+    "avg_exposure_pct": 27.1
+   },
+   "H_0.005": {
+    "end_usd": 1135.18,
+    "cagr_pct": 4.7,
+    "max_drawdown_pct": 28.6,
+    "longest_underwater_days": 421,
+    "vol_pct": 23.1,
+    "downside_vol_pct": 15.2,
+    "sharpe": 0.314,
+    "turnover_per_year_x": 8.95,
+    "rebalances_per_year": 162.7,
+    "avg_exposure_pct": 29.0
+   },
+   "H_0.009": {
+    "end_usd": 1028.42,
+    "cagr_pct": 1.0,
+    "max_drawdown_pct": 31.6,
+    "longest_underwater_days": 661,
+    "vol_pct": 23.0,
+    "downside_vol_pct": 15.4,
+    "sharpe": 0.159,
+    "turnover_per_year_x": 8.94,
+    "rebalances_per_year": 162.7,
+    "avg_exposure_pct": 29.0
+   }
+  },
+  {
+   "variant": "sens_novol_55_20",
+   "D_0.005": {
+    "end_usd": 97181.56,
+    "cagr_pct": 92.3,
+    "max_drawdown_pct": 57.0,
+    "longest_underwater_days": 964,
+    "vol_pct": 51.2,
+    "downside_vol_pct": 32.6,
+    "sharpe": 1.532,
+    "turnover_per_year_x": 3.43,
+    "rebalances_per_year": 28.3,
+    "avg_exposure_pct": 43.5
+   },
+   "D_0.009": {
+    "end_usd": 88253.06,
+    "cagr_pct": 89.7,
+    "max_drawdown_pct": 57.9,
+    "longest_underwater_days": 964,
+    "vol_pct": 51.2,
+    "downside_vol_pct": 32.7,
+    "sharpe": 1.506,
+    "turnover_per_year_x": 3.43,
+    "rebalances_per_year": 28.3,
+    "avg_exposure_pct": 43.5
+   },
+   "H_0.005": {
+    "end_usd": 1205.75,
+    "cagr_pct": 7.0,
+    "max_drawdown_pct": 45.1,
+    "longest_underwater_days": 421,
+    "vol_pct": 32.8,
+    "downside_vol_pct": 21.3,
+    "sharpe": 0.37,
+    "turnover_per_year_x": 4.27,
+    "rebalances_per_year": 26.5,
+    "avg_exposure_pct": 38.1
+   },
+   "H_0.009": {
+    "end_usd": 1150.17,
+    "cagr_pct": 5.2,
+    "max_drawdown_pct": 46.0,
+    "longest_underwater_days": 421,
+    "vol_pct": 32.8,
+    "downside_vol_pct": 21.4,
+    "sharpe": 0.317,
+    "turnover_per_year_x": 4.27,
+    "rebalances_per_year": 26.5,
+    "avg_exposure_pct": 38.1
+   }
+  }
+ ],
+ "diagnostic_per_asset_sleeve_fee0.50": {
+  "BTC_D": {
+   "donchian_55_20": {
+    "end_usd": 4006.37,
+    "cagr_pct": 21.9,
+    "max_drawdown_pct": 30.0,
+    "longest_underwater_days": 992,
+    "vol_pct": 18.9,
+    "downside_vol_pct": 12.4,
+    "sharpe": 1.144,
+    "turnover_per_year_x": 1.67,
+    "rebalances_per_year": 24.6,
+    "avg_exposure_pct": 17.4
+   },
+   "incumbent": {
+    "end_usd": 6137.3,
+    "cagr_pct": 29.6,
+    "max_drawdown_pct": 35.3,
+    "longest_underwater_days": 547,
+    "vol_pct": 20.6,
+    "downside_vol_pct": 13.3,
+    "sharpe": 1.36,
+    "turnover_per_year_x": 5.06,
+    "rebalances_per_year": 34.7,
+    "avg_exposure_pct": 22.2
+   }
+  },
+  "BTC_H": {
+   "donchian_55_20": {
+    "end_usd": 900.33,
+    "cagr_pct": -3.7,
+    "max_drawdown_pct": 34.3,
+    "longest_underwater_days": 660,
+    "vol_pct": 14.2,
+    "downside_vol_pct": 9.5,
+    "sharpe": -0.199,
+    "turnover_per_year_x": 2.93,
+    "rebalances_per_year": 22.9,
+    "avg_exposure_pct": 18.6
+   },
+   "incumbent": {
+    "end_usd": 1198.03,
+    "cagr_pct": 6.8,
+    "max_drawdown_pct": 17.5,
+    "longest_underwater_days": 421,
+    "vol_pct": 15.8,
+    "downside_vol_pct": 10.0,
+    "sharpe": 0.494,
+    "turnover_per_year_x": 7.67,
+    "rebalances_per_year": 36.0,
+    "avg_exposure_pct": 26.6
+   }
+  },
+  "ETH_D": {
+   "donchian_55_20": {
+    "end_usd": 5709.6,
+    "cagr_pct": 28.3,
+    "max_drawdown_pct": 33.0,
+    "longest_underwater_days": 964,
+    "vol_pct": 20.1,
+    "downside_vol_pct": 11.7,
+    "sharpe": 1.335,
+    "turnover_per_year_x": 1.75,
+    "rebalances_per_year": 23.1,
+    "avg_exposure_pct": 14.3
+   },
+   "incumbent": {
+    "end_usd": 8517.3,
+    "cagr_pct": 35.8,
+    "max_drawdown_pct": 29.0,
+    "longest_underwater_days": 528,
+    "vol_pct": 23.6,
+    "downside_vol_pct": 14.4,
+    "sharpe": 1.415,
+    "turnover_per_year_x": 4.26,
+    "rebalances_per_year": 35.4,
+    "avg_exposure_pct": 19.1
+   }
+  },
+  "ETH_H": {
+   "donchian_55_20": {
+    "end_usd": 1459.08,
+    "cagr_pct": 14.7,
+    "max_drawdown_pct": 17.7,
+    "longest_underwater_days": 367,
+    "vol_pct": 17.6,
+    "downside_vol_pct": 10.6,
+    "sharpe": 0.867,
+    "turnover_per_year_x": 1.84,
+    "rebalances_per_year": 20.7,
+    "avg_exposure_pct": 15.1
+   },
+   "incumbent": {
+    "end_usd": 1622.98,
+    "cagr_pct": 19.2,
+    "max_drawdown_pct": 20.1,
+    "longest_underwater_days": 391,
+    "vol_pct": 19.0,
+    "downside_vol_pct": 11.2,
+    "sharpe": 1.018,
+    "turnover_per_year_x": 4.98,
+    "rebalances_per_year": 31.6,
+    "avg_exposure_pct": 21.0
+   }
+  }
+ }
+}

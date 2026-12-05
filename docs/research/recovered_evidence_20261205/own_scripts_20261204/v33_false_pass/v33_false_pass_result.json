@@ -1,0 +1,290 @@
+{
+ "artifact": "v33_false_pass_context_exploratory",
+ "fee": 0.005,
+ "slip": 0.0005,
+ "window_days": 182,
+ "first_window": "2016-08-07",
+ "last_window": "2026-04-05",
+ "overlapping": [
+  {
+   "label": "overlapping: all",
+   "n": 505,
+   "pass": 340,
+   "pass_rate": 0.673
+  },
+  {
+   "label": "overlapping: BTC fell",
+   "n": 187,
+   "pass": 123,
+   "pass_rate": 0.658
+  },
+  {
+   "label": "overlapping: BTC rose",
+   "n": 318,
+   "pass": 217,
+   "pass_rate": 0.682
+  },
+  {
+   "label": "overlapping: BTC+ETH mean fell",
+   "n": 187,
+   "pass": 121,
+   "pass_rate": 0.647
+  },
+  {
+   "label": "overlapping: BTC+ETH mean rose",
+   "n": 318,
+   "pass": 219,
+   "pass_rate": 0.689
+  },
+  {
+   "label": "overlapping: start in period A",
+   "n": 178,
+   "pass": 90,
+   "pass_rate": 0.506
+  },
+  {
+   "label": "overlapping: start in period B",
+   "n": 209,
+   "pass": 158,
+   "pass_rate": 0.756
+  },
+  {
+   "label": "overlapping: start in period C",
+   "n": 118,
+   "pass": 92,
+   "pass_rate": 0.78
+  }
+ ],
+ "non_overlapping": [
+  {
+   "label": "non-overlapping: all",
+   "n": 20,
+   "pass": 13,
+   "pass_rate": 0.65
+  },
+  {
+   "label": "non-overlapping: BTC fell",
+   "n": 7,
+   "pass": 4,
+   "pass_rate": 0.571
+  },
+  {
+   "label": "non-overlapping: BTC rose",
+   "n": 13,
+   "pass": 9,
+   "pass_rate": 0.692
+  },
+  {
+   "label": "non-overlapping: BTC+ETH mean fell",
+   "n": 8,
+   "pass": 4,
+   "pass_rate": 0.5
+  },
+  {
+   "label": "non-overlapping: BTC+ETH mean rose",
+   "n": 12,
+   "pass": 9,
+   "pass_rate": 0.75
+  },
+  {
+   "label": "non-overlapping: start in period A",
+   "n": 7,
+   "pass": 3,
+   "pass_rate": 0.429
+  },
+  {
+   "label": "non-overlapping: start in period B",
+   "n": 8,
+   "pass": 6,
+   "pass_rate": 0.75
+  },
+  {
+   "label": "non-overlapping: start in period C",
+   "n": 5,
+   "pass": 4,
+   "pass_rate": 0.8
+  }
+ ],
+ "non_overlapping_windows": [
+  {
+   "start": "2016-08-07",
+   "rule": 0.3583,
+   "mix": 0.1779,
+   "btc": 0.7077,
+   "avg": 0.3661,
+   "pass": true,
+   "per": "A"
+  },
+  {
+   "start": "2017-02-05",
+   "rule": 2.1398,
+   "mix": 2.5555,
+   "btc": 2.1705,
+   "avg": 12.3064,
+   "pass": false,
+   "per": "A"
+  },
+  {
+   "start": "2017-08-06",
+   "rule": 0.8344,
+   "mix": 0.9147,
+   "btc": 1.5349,
+   "avg": 1.8321,
+   "pass": false,
+   "per": "A"
+  },
+  {
+   "start": "2018-02-04",
+   "rule": -0.1799,
+   "mix": -0.1462,
+   "btc": -0.1393,
+   "avg": -0.3222,
+   "pass": false,
+   "per": "A"
+  },
+  {
+   "start": "2018-08-05",
+   "rule": -0.34,
+   "mix": -0.3573,
+   "btc": -0.5143,
+   "avg": -0.6276,
+   "pass": true,
+   "per": "A"
+  },
+  {
+   "start": "2019-02-03",
+   "rule": 0.9315,
+   "mix": 0.682,
+   "btc": 2.2147,
+   "avg": 1.6589,
+   "pass": true,
+   "per": "A"
+  },
+  {
+   "start": "2019-08-04",
+   "rule": -0.2187,
+   "mix": -0.0567,
+   "btc": -0.1507,
+   "avg": -0.1528,
+   "pass": false,
+   "per": "A"
+  },
+  {
+   "start": "2020-02-02",
+   "rule": 0.5364,
+   "mix": 0.3087,
+   "btc": 0.1872,
+   "avg": 0.582,
+   "pass": true,
+   "per": "B"
+  },
+  {
+   "start": "2020-08-02",
+   "rule": 1.3543,
+   "mix": 0.8758,
+   "btc": 1.9939,
+   "avg": 2.262,
+   "pass": true,
+   "per": "B"
+  },
+  {
+   "start": "2021-01-31",
+   "rule": 0.5075,
+   "mix": 0.3465,
+   "btc": 0.203,
+   "avg": 0.5739,
+   "pass": true,
+   "per": "B"
+  },
+  {
+   "start": "2021-08-01",
+   "rule": 0.2115,
+   "mix": 0.0211,
+   "btc": -0.0493,
+   "avg": -0.0153,
+   "pass": true,
+   "per": "B"
+  },
+  {
+   "start": "2022-01-30",
+   "rule": 0.0038,
+   "mix": -0.1806,
+   "btc": -0.385,
+   "avg": -0.3699,
+   "pass": true,
+   "per": "B"
+  },
+  {
+   "start": "2022-07-31",
+   "rule": 0.0133,
+   "mix": 0.0297,
+   "btc": 0.0188,
+   "avg": -0.0008,
+   "pass": false,
+   "per": "B"
+  },
+  {
+   "start": "2023-01-29",
+   "rule": -0.064,
+   "mix": 0.1009,
+   "btc": 0.2331,
+   "avg": 0.1824,
+   "pass": false,
+   "per": "B"
+  },
+  {
+   "start": "2023-07-30",
+   "rule": 0.2852,
+   "mix": 0.1594,
+   "btc": 0.4355,
+   "avg": 0.3238,
+   "pass": true,
+   "per": "B"
+  },
+  {
+   "start": "2024-01-28",
+   "rule": 0.2685,
+   "mix": 0.2634,
+   "btc": 0.6235,
+   "avg": 0.5363,
+   "pass": true,
+   "per": "C"
+  },
+  {
+   "start": "2024-07-28",
+   "rule": 0.2572,
+   "mix": 0.131,
+   "btc": 0.5029,
+   "avg": 0.2456,
+   "pass": true,
+   "per": "C"
+  },
+  {
+   "start": "2025-01-26",
+   "rule": 0.3179,
+   "mix": 0.1207,
+   "btc": 0.1648,
+   "avg": 0.1818,
+   "pass": true,
+   "per": "C"
+  },
+  {
+   "start": "2025-07-27",
+   "rule": -0.1565,
+   "mix": -0.1357,
+   "btc": -0.2754,
+   "avg": -0.2745,
+   "pass": false,
+   "per": "C"
+  },
+  {
+   "start": "2026-01-25",
+   "rule": 0.0138,
+   "mix": -0.1373,
+   "btc": -0.2452,
+   "avg": -0.2756,
+   "pass": true,
+   "per": "C"
+  }
+ ]
+}

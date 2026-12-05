@@ -1,0 +1,5 @@
+PASS test_every_service_is_partof_target_with_failure_hook
+PASS test_restart_policy_is_bounded_and_documented
+PASS test_stop_argv_names_target_every_service_and_every_failure_instance
+FAIL test_stop_time_budget_fits_the_60s_criterion - worst-case stop 70s exceeds the 60 s criterion
+FAIL test_target_is_not_auto_enabled_on_boot - target has an [Install] section; a reboot after a stop can restart the group

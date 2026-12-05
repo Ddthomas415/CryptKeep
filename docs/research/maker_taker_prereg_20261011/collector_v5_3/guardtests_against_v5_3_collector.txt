@@ -1,0 +1,140 @@
+.FFFFFEEEF.FFE...F....
+======================================================================
+ERROR: test_final_records_never_below_reserve (test_e1_collector.DiskGuardTests.test_final_records_never_below_reserve) (free=10737418239)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 756, in test_final_records_never_below_reserve
+    store.run_end({"x": 1})   # would leave free space below DISK_RESERVE
+    ^^^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'run_end'
+
+======================================================================
+ERROR: test_final_records_never_below_reserve (test_e1_collector.DiskGuardTests.test_final_records_never_below_reserve) (free=10737418251)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 756, in test_final_records_never_below_reserve
+    store.run_end({"x": 1})   # would leave free space below DISK_RESERVE
+    ^^^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'run_end'
+
+======================================================================
+ERROR: test_final_records_never_below_reserve (test_e1_collector.DiskGuardTests.test_final_records_never_below_reserve) (free=10737418252)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 751, in test_final_records_never_below_reserve
+    store.run_end({"x": 1})
+    ^^^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'run_end'
+
+======================================================================
+ERROR: test_partial_stop_record_is_charged (test_e1_collector.DiskGuardTests.test_partial_stop_record_is_charged)
+Reviewer fixture: a 2,048-byte ordinary budget and a stop record that fails after 64 bytes.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 738, in test_partial_stop_record_is_charged
+    store._create(os.path.join(store.dir, "f%d" % k), b"z" * 1024)
+  File "<scratch>/before/e1_collector.py", line 211, in _create
+    self._write(os.path.join(self.dir, "disk_guard_stop.json"), rec)
+  File "<scratch>/before/test_e1_collector.py", line 733, in w
+    raise OSError(errno.ENOSPC, "injected after 64 bytes")
+OSError: [Errno 28] injected after 64 bytes
+
+======================================================================
+FAIL: test_defaults (test_e1_collector.DiskGuardTests.test_defaults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 511, in test_defaults
+    self.assertEqual(C.VERSION, "e1-collector-v5-4")
+AssertionError: 'e1-collector-v5-3' != 'e1-collector-v5-4'
+- e1-collector-v5-3
+?                 ^
++ e1-collector-v5-4
+?                 ^
+
+
+======================================================================
+FAIL: test_failed_final_save_never_publishes_run_end (test_e1_collector.DiskGuardTests.test_failed_final_save_never_publishes_run_end) (step='open')
+Fail the run_end save at each step: open, part-way through the write, after the full write (the fsync
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 709, in test_failed_final_save_never_publishes_run_end
+    self.assertEqual(rc, 3)
+AssertionError: 0 != 3
+
+======================================================================
+FAIL: test_failed_final_save_never_publishes_run_end (test_e1_collector.DiskGuardTests.test_failed_final_save_never_publishes_run_end) (step='write')
+Fail the run_end save at each step: open, part-way through the write, after the full write (the fsync
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 709, in test_failed_final_save_never_publishes_run_end
+    self.assertEqual(rc, 3)
+AssertionError: 0 != 3
+
+======================================================================
+FAIL: test_failed_final_save_never_publishes_run_end (test_e1_collector.DiskGuardTests.test_failed_final_save_never_publishes_run_end) (step='fsync')
+Fail the run_end save at each step: open, part-way through the write, after the full write (the fsync
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 709, in test_failed_final_save_never_publishes_run_end
+    self.assertEqual(rc, 3)
+AssertionError: 0 != 3
+
+======================================================================
+FAIL: test_failed_final_save_never_publishes_run_end (test_e1_collector.DiskGuardTests.test_failed_final_save_never_publishes_run_end) (step='rename')
+Fail the run_end save at each step: open, part-way through the write, after the full write (the fsync
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 709, in test_failed_final_save_never_publishes_run_end
+    self.assertEqual(rc, 3)
+AssertionError: 0 != 3
+
+======================================================================
+FAIL: test_final_records_never_below_reserve (test_e1_collector.DiskGuardTests.test_final_records_never_below_reserve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 759, in test_final_records_never_below_reserve
+    with self.assertRaises(C.DiskGuardStop):
+AssertionError: DiskGuardStop not raised
+
+======================================================================
+FAIL: test_no_new_request_after_trip (test_e1_collector.DiskGuardTests.test_no_new_request_after_trip) (trip_at='1/10 of a normal run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 785, in test_no_new_request_after_trip
+    self.assertEqual(late, [], "requests sent after the trip at %d" % trip["ns"])
+AssertionError: Lists differ: [1796864490150000000, 1796864490300000000, 1796864490450000000] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+1796864490150000000
+
+- [1796864490150000000, 1796864490300000000, 1796864490450000000]
++ [] : requests sent after the trip at 1796864490000000000
+
+======================================================================
+FAIL: test_no_new_request_after_trip (test_e1_collector.DiskGuardTests.test_no_new_request_after_trip) (trip_at='1/2 of a normal run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 785, in test_no_new_request_after_trip
+    self.assertEqual(late, [], "requests sent after the trip at %d" % trip["ns"])
+AssertionError: Lists differ: [1796864490600000000, 1796864490750000000, 1796864490900000000] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+1796864490600000000
+
+- [1796864490600000000, 1796864490750000000, 1796864490900000000]
++ [] : requests sent after the trip at 1796864490450000000
+
+======================================================================
+FAIL: test_trip_before_start_records_stop_when_final_allowance_fits (test_e1_collector.DiskGuardTests.test_trip_before_start_records_stop_when_final_allowance_fits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/before/test_e1_collector.py", line 667, in test_trip_before_start_records_stop_when_final_allowance_fits
+    self.assertFalse(os.path.exists(os.path.join(self.root, self.day, "run.json")))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.238s
+
+FAILED (failures=9, errors=4)

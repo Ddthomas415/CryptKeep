@@ -1,0 +1,11 @@
+start=2026-12-02T01:43:31.666642004Z
+Created symlink /etc/systemd/system/timers.target.wants/cryptkeep-e1-collector.timer → /etc/systemd/system/cryptkeep-e1-collector.timer.
+enabled=enabled timer=active service=inactive
+next_elapse=Thu 2026-12-03 00:00:00 UTC
+NEXT                                 LEFT LAST                              PASSED UNIT                           ACTIVATES
+Thu 2026-12-03 00:00:00 UTC           22h -                                      - cryptkeep-e1-collector.timer   cryptkeep-e1-collector.service
+Mon 2026-12-07 00:00:00 UTC        4 days -                                      - cryptkeep-monday-quote.timer   cryptkeep-monday-quote.service
+jobs=1
+state_dir=absent
+-- No entries --
+end=2026-12-02T01:43:32.035518491Z

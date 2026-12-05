@@ -1,0 +1,216 @@
+# Python 3.12.3, pytest 9.2.0; fetcher sha256 8c1479279059a2a23d5d9216c3cd1bfcfbd2213ab70b12507fad8d242ed3c5a5; new tests 665ea266aced7650d174ffff4d7f15630201e63b0c180b7a95c91cf5d4cc990e; existing tests 4c25f73052a576ece65dab4abf2cb02113c222c3f67837a1179dabe892949abb
+# config/candidate_universe.yaml here is a STAND-IN built from research/symbol_coverage.csv; the project config file was not read.
+# command: python -m pytest -v -p no:cacheprovider tests/test_full_history_quote_bases.py tests/test_f2_eur_full_history.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <scratch>/venv312/bin/python
+rootdir: <scratch>
+plugins: anyio-4.13.0
+collecting ... collected 34 items
+tests/test_full_history_quote_bases.py::test_usd_explicit_bases_targets_only_those_usd_products FAILED [  2%]
+tests/test_full_history_quote_bases.py::test_twelve_coin_download_fits_the_150_request_cap PASSED [  5%]
+tests/test_full_history_quote_bases.py::test_bases_mode_reads_no_file FAILED [  8%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra0] PASSED [ 11%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra1] PASSED [ 14%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra2] PASSED [ 17%]
+tests/test_full_history_quote_bases.py::test_argument_combinations_refused[extra3] PASSED [ 20%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[] PASSED [ 23%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[sui] PASSED [ 26%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[SUI,SUI] PASSED [ 29%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[S] PASSED [ 32%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[SUI,,PEPE] PASSED [ 35%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[SU-I] PASSED [ 38%]
+tests/test_full_history_quote_bases.py::test_invalid_bases_refused[bad6] PASSED [ 41%]
+tests/test_full_history_quote_bases.py::test_quote_choices_limited PASSED [ 44%]
+tests/test_full_history_quote_bases.py::test_owner_cap_still_enforced_in_bases_mode PASSED [ 47%]
+tests/test_full_history_quote_bases.py::test_resume_refuses_other_quote_or_bases FAILED [ 50%]
+tests/test_full_history_quote_bases.py::test_default_quote_is_eur_with_unchanged_key_names FAILED [ 52%]
+tests/test_f2_eur_full_history.py::test_mandate_bases_reads_the_25 PASSED [ 55%]
+tests/test_f2_eur_full_history.py::test_full_history_targets_and_coverage PASSED [ 58%]
+tests/test_f2_eur_full_history.py::test_rate_limit_under_three_per_second PASSED [ 61%]
+tests/test_f2_eur_full_history.py::test_products_list_is_one_request_no_retry_and_stops PASSED [ 64%]
+tests/test_f2_eur_full_history.py::test_request_cap_counts_products_list_and_stops PASSED [ 67%]
+tests/test_f2_eur_full_history.py::test_owner_cap_cannot_be_raised PASSED [ 70%]
+tests/test_f2_eur_full_history.py::test_resume_after_budget_does_not_repeat_products_list PASSED [ 73%]
+tests/test_f2_eur_full_history.py::test_products_list_logged_but_state_missing_refuses_repeat PASSED [ 76%]
+tests/test_f2_eur_full_history.py::test_transient_candle_failure_retried_then_product_failed PASSED [ 79%]
+tests/test_f2_eur_full_history.py::test_universe_pin_enforced PASSED     [ 82%]
+tests/test_f2_eur_full_history.py::test_nonempty_output_dir_refused PASSED [ 85%]
+tests/test_f2_eur_full_history.py::test_windows_from_covers_range_contiguously PASSED [ 88%]
+tests/test_f2_eur_full_history.py::test_existing_step_b_entry_unchanged PASSED [ 91%]
+tests/test_f2_eur_full_history.py::test_interrupted_products_request_is_never_repeated PASSED [ 94%]
+tests/test_f2_eur_full_history.py::test_saved_but_unlogged_products_body_is_never_repeated PASSED [ 97%]
+tests/test_f2_eur_full_history.py::test_zero_cap_does_not_crash PASSED   [100%]
+=================================== FAILURES ===================================
+___________ test_usd_explicit_bases_targets_only_those_usd_products ____________
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-30/test_usd_explicit_bases_target0')
+    def test_usd_explicit_bases_targets_only_those_usd_products(tmp_path):
+        fake = Fake()
+>       summary = run(tmp_path / "out", fake, "--bases", "SUI,PEPE,MATIC,XYZ", "--quote", "USD", "--max-requests", "150")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_full_history_quote_bases.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_full_history_quote_bases.py:67: in run
+    return fetch.main_full_history(argv, get=fake, sleep=c.sleep, clock=c.clock, today=TODAY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/research/fetch_coinbase_listing_dates.py:378: in main_full_history
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1908: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1941: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:2190: in _parse_known_args
+    self.error(_('the following arguments are required: %s') %
+/usr/lib/python3.12/argparse.py:2677: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = ArgumentParser(prog='__main__.py', usage=None, description='F2: full daily EUR history for the 25-symbol mandate', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = '__main__.py: error: the following arguments are required: --universe, --universe-sha256\n'
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+/usr/lib/python3.12/argparse.py:2664: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --universe UNIVERSE --universe-sha256 UNIVERSE_SHA256
+                   --output-dir OUTPUT_DIR [--max-requests MAX_REQUESTS]
+                   [--budget-seconds BUDGET_SECONDS] [--start START]
+__main__.py: error: the following arguments are required: --universe, --universe-sha256
+________________________ test_bases_mode_reads_no_file _________________________
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-30/test_bases_mode_reads_no_file0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6637c70e0>
+    def test_bases_mode_reads_no_file(tmp_path, monkeypatch):
+        def refuse(self, *a, **k):
+            if self.suffix in (".yaml", ".yml"):
+                raise AssertionError("a configuration file was read")
+            return original(self, *a, **k)
+        original = Path.read_bytes
+        monkeypatch.setattr(Path, "read_bytes", refuse)
+>       run(tmp_path / "out", Fake(), "--bases", "SUI", "--quote", "USD")
+tests/test_full_history_quote_bases.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_full_history_quote_bases.py:67: in run
+    return fetch.main_full_history(argv, get=fake, sleep=c.sleep, clock=c.clock, today=TODAY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/research/fetch_coinbase_listing_dates.py:378: in main_full_history
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1908: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1941: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:2190: in _parse_known_args
+    self.error(_('the following arguments are required: %s') %
+/usr/lib/python3.12/argparse.py:2677: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = ArgumentParser(prog='__main__.py', usage=None, description='F2: full daily EUR history for the 25-symbol mandate', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = '__main__.py: error: the following arguments are required: --universe, --universe-sha256\n'
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+/usr/lib/python3.12/argparse.py:2664: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --universe UNIVERSE --universe-sha256 UNIVERSE_SHA256
+                   --output-dir OUTPUT_DIR [--max-requests MAX_REQUESTS]
+                   [--budget-seconds BUDGET_SECONDS] [--start START]
+__main__.py: error: the following arguments are required: --universe, --universe-sha256
+___________________ test_resume_refuses_other_quote_or_bases ___________________
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-30/test_resume_refuses_other_quot0')
+    def test_resume_refuses_other_quote_or_bases(tmp_path):
+        out = tmp_path / "out"
+>       first = run(out, Fake(), "--bases", "SUI,PEPE", "--quote", "USD", "--budget-seconds", "-1")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_full_history_quote_bases.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_full_history_quote_bases.py:67: in run
+    return fetch.main_full_history(argv, get=fake, sleep=c.sleep, clock=c.clock, today=TODAY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/research/fetch_coinbase_listing_dates.py:378: in main_full_history
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1908: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1941: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:2190: in _parse_known_args
+    self.error(_('the following arguments are required: %s') %
+/usr/lib/python3.12/argparse.py:2677: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = ArgumentParser(prog='__main__.py', usage=None, description='F2: full daily EUR history for the 25-symbol mandate', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = '__main__.py: error: the following arguments are required: --universe, --universe-sha256\n'
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+/usr/lib/python3.12/argparse.py:2664: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --universe UNIVERSE --universe-sha256 UNIVERSE_SHA256
+                   --output-dir OUTPUT_DIR [--max-requests MAX_REQUESTS]
+                   [--budget-seconds BUDGET_SECONDS] [--start START]
+__main__.py: error: the following arguments are required: --universe, --universe-sha256
+______________ test_default_quote_is_eur_with_unchanged_key_names ______________
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-30/test_default_quote_is_eur_with0')
+    def test_default_quote_is_eur_with_unchanged_key_names(tmp_path):
+>       run(tmp_path / "out", Fake(), "--bases", "BTC,SUI")
+tests/test_full_history_quote_bases.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_full_history_quote_bases.py:67: in run
+    return fetch.main_full_history(argv, get=fake, sleep=c.sleep, clock=c.clock, today=TODAY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/research/fetch_coinbase_listing_dates.py:378: in main_full_history
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1908: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:1941: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/argparse.py:2190: in _parse_known_args
+    self.error(_('the following arguments are required: %s') %
+/usr/lib/python3.12/argparse.py:2677: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+self = ArgumentParser(prog='__main__.py', usage=None, description='F2: full daily EUR history for the 25-symbol mandate', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = '__main__.py: error: the following arguments are required: --universe, --universe-sha256\n'
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+/usr/lib/python3.12/argparse.py:2664: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --universe UNIVERSE --universe-sha256 UNIVERSE_SHA256
+                   --output-dir OUTPUT_DIR [--max-requests MAX_REQUESTS]
+                   [--budget-seconds BUDGET_SECONDS] [--start START]
+__main__.py: error: the following arguments are required: --universe, --universe-sha256
+=============================== warnings summary ===============================
+../../venv312/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  <scratch>/venv312/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_full_history_quote_bases.py::test_usd_explicit_bases_targets_only_those_usd_products
+FAILED tests/test_full_history_quote_bases.py::test_bases_mode_reads_no_file
+FAILED tests/test_full_history_quote_bases.py::test_resume_refuses_other_quote_or_bases
+FAILED tests/test_full_history_quote_bases.py::test_default_quote_is_eur_with_unchanged_key_names
+=================== 4 failed, 30 passed, 1 warning in 0.43s ====================

@@ -544,7 +544,7 @@ startup permissions or financial-model parameters are inferred from takeover.
 ## 1. Bottom line
 - **No demonstrated dependable trading income or validated profitability** in the reviewed evidence. This does not reject all possible edges or the untested universe.
   - **Candidate:** the BTC+ETH 28-day volatility-scaled trend rule has scoped historical risk-reduction evidence at the tested costs. Its registered 1.2% stress rejection stands; lower-cost results remain exploratory, not confirmation.
-  - **Return:** it has no proven return advantage over BTC, and it depends on costs.
+  - **Return, BTC+ETH 28-day candidate only:** the reviewed evidence does not demonstrate a return advantage over holding BTC. The result depends on costs and does not determine the economics of other strategies or symbols.
 - **Literature context:** `crypto_trading_edges_survey_20261013.md` is a research survey, not proof that only one family can survive costs. Existing negative findings apply to their tested rules, assets, periods and assumptions.
 - **Further work:**
   - cost reduction and risk engineering around the candidate;
@@ -605,13 +605,16 @@ Selection accounting: pass2 records a convention-specific floor of 747 configura
 - Operational permission is scoped, not ongoing. The separately authorized October27 V6i attempt is complete and consumed; its limited success is recorded above. No new service, Docker, server, account, credential, schedule or trading-operation change is implied.
 
 ## 5. Research rules (non-negotiable)
+
+**Owner decision (2026-12-03, New York):** Rules 2, 6 and 7 below govern new research, in line with AGENTS.md. This supersedes the earlier hold for those rules only. Existing frozen benchmarks, statistical requirements and verdicts stay unchanged.
+
 1. **Write the rules down before seeing data or results.** Amendments must be dated, made before running, and never replace the original.
-2. **Count every variant tried.** Report all of them, losers included. Correct for selection: DSR at realistic N, with sensitivity.
+2. **Count every variant and validate the hypothesis appropriately.** Record every variant tried in the trial ledger and report all results, including losers. Choose the statistical validation method before evaluation and account for multiple testing and selection bias. Use Deflated Sharpe where applicable, with a defensible trial count and sensitivity to material assumptions. If valid inference is not possible, report descriptive results only. Preserve the statistical requirements of frozen studies.
 3. **Use real costs:** fee + slippage on every trade, for every strategy AND every benchmark. Report results at both the confirmed tier and a higher-cost tier.
 4. **No price filling.** A missing candle is not a tradable price. Failed downloads are recorded as failures, never as "no trading".
 5. **Execution:** decide at a close, trade at the next open (or model limit fills honestly). Executions are labelled modelled unless they are actually observed.
-6. **Benchmarks:** hold BTC, a fixed BTC/ETH/cash mix at comparable exposure, and cash. Label mixes fully (e.g. 25/25/50 means 50% cash).
-7. **Judge new ingredients against the current candidate,** not just against BTC.
+6. **Choose benchmarks for the hypothesis.** Before examining evaluation outcomes, declare the primary decision comparator, any secondary references, why each is appropriate, and which comparisons govern acceptance. Match dates and cost treatment; match exposure or risk where the hypothesis requires it. Cash, buy-and-hold of the tested asset or universe, a fixed portfolio mix, the relevant incumbent, and BTC buy-and-hold are possible controls, not universal requirements. Label portfolio weights and cash explicitly. A reference comparison is not a pass/fail condition unless registered as one.
+7. **Keep economic results, relative performance and registered verdicts separate.** Report trading profitability after trading costs; aggregate operating profitability after infrastructure and other operating expenses at the planned capital; and portfolio-level net return, risk and capital efficiency under shared capital. Separately report relative performance and the frozen verdict. Use an incumbent as a deciding comparator only when the hypothesis tests replacing or improving it, or adding to its portfolio. No symbol, including BTC or ETH, receives default strategic priority. Choose opportunities on evidence of economic potential, not research volume, documentation completeness or incumbent status. Underperforming BTC does not establish a loss; outperforming BTC does not establish profitability or an edge. Preserve existing frozen benchmarks, criteria and verdicts.
 8. **Previously examined history is not untouched holdout data.** In particular 2024-26 was reused in candidate selection and later studies. Preserve original D/H labels as historical artifact labels, but use those periods only for exploration, reproduction or sensitivity. Genuine confirmation requires a dated frozen protocol before unseen observations; do not backdate activation or retune after inspection.
 9. **Preserve originals and registered verdicts.** Exploratory results are labelled exploratory. No profitability claims; DSR is not a profit probability.
 10. **Universe and survivorship:**
@@ -619,12 +622,17 @@ Selection accounting: pass2 records a convention-specific floor of 747 configura
     - Every symbol tested counts as a trial.
     - Every negative result is scoped to its symbols and conditions in `research/symbol_coverage.csv`.
 
+11. **Separate signal eligibility from execution capacity (owner-approved 2026-12-04, New York).**
+    - EUR 1,000 is a reporting unit or modeling scenario, not a ceiling, minimum order size, or signal eligibility screen. Test signals on all otherwise eligible symbols under the declared data and universe rules.
+    - For execution and after-cost analysis, declare the order sizes and liquidity assumptions before evaluation, including smaller sizes where relevant. If execution is not supported at a given size, identify that scenario as unsupported rather than excluding the symbol from signal research or rejecting the hypothesis. Report each modeled outcome at its tested size; do not extrapolate a smaller-size result to EUR 1,000.
+    - This applies to future research only; it does not change frozen studies, the symbol mandate, evaluation authorization, or live capital and risk limits.
+
 ## 6. Accepted next steps (2026-10-16)
 1. Correct this active brief without rewriting frozen registrations or results.
 2. Diagnose and repair the existing research/explanation source path; distinguish local fixture proof, endpoint availability and sustained operation. Operational changes require separate authorization.
 3. Triage is complete for the bounded source/fixture scope, not for whole-suite integration: native Git/audit isolation repaired (8 controlled cases), proxy failure traced to sandbox bind denial, and article-body collection verified in a disposable dependency overlay (6 cases within a 42-test selection). Root `.venv` still lacks `bs4`; retain the original 4,679/2/76/1 broad result. See `research_path_repair_handoff_20261016.md`. Do not repeat this triage as an unstarted task.
 4. Packaging is complete for the independently reviewed V3 slice: exactly 39 allowlisted files, hashes, preserved originals and a clean extracted 33-test receipt. October17 read-only verification confirms every archived/current file still matches. This reproduces independent per-symbol/arm behavior, not a shared-capital portfolio. Preserve the 25-symbol mandate, raw archives and verdicts; do not repackage or rerun failed backtests without new contradictory evidence.
-5. Only after that path is usable, propose one prospectively registered comparison with universe, missingness, carry-forward sizing/cash, costs, benchmarks and acceptance criteria frozen before outcomes. No experiment is authorized by this brief.
+5. **Scope clarified by owner decision (2026-12-03, New York):** Require the existing explanation service only when proposed work depends on it. Standalone research design using existing evidence can proceed within its approved scope. For a prospective comparison, freeze universe, missingness, carry-forward sizing/cash, costs, benchmarks and acceptance criteria before outcomes. New data collection, evaluation and study activation still require separate owner authorization. The existing explanation-service repair remains a separate task.
 
 Completed work is not a new queue: E7/E8/E9/E10 retain their registered FAIL results; tracker v2 and its band10 account already have saved code/review/schedule records. Maker/taker draft v3 still needs its remaining evidence and independent contract review before freeze, not a repetition of earlier unqualified arrival assumptions.
 
