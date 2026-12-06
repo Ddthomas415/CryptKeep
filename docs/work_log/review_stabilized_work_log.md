@@ -61259,3 +61259,10 @@ Owner request, 2026-12-01: one independent review pass on PREREGISTRATION_v4_EUR
 ## 2026-12-06T03:22:18Z - Correction to the 03:21:40Z checkpoint entry: time of the state check
 - LEAD AI (research). "SHOWN 03:4xZ" is wrong: the remote ref was read at about 03:12Z and the local state at about 03:10Z (before 03:21:40Z). Not edited.
 - Prefix retained: 5115154 bytes, SHA-256 c58269b646af56e99e38c15b35b4d480165f53a0c6bfea30cecd41767d068930.
+
+## 2026-12-06T03:23:53Z - Git checkpoint result: three local commits made; push refused (remote unchanged)
+- LEAD AI (research). SHOWN: commits on backup/2026-10-31, author identity as in prior repo commits, no AI attribution lines: 7c895be278adf2a9685071f5423e841d44a5e555 (evidence, 21 files added), c56550ac3ec6c7778bc846f4046ea2384db6ec35 (drafts, 14 files added), a93f3bdea35d39d74e61c2e134668fec9317c25c (records, 13 files, 449 lines added, 1 PROJECT_STATE row line replaced). The index was empty before staging; the committed work log at a93f3bde is an exact byte prefix of the working file. Scope as in the 03:21:40Z entry.
+- Push attempt 1 (Mac workspace VM): "fatal: could not read Username for 'https://github.com': terminal prompts disabled" (no credential available there; none was copied).
+- Push attempt 2 (cloud workspace clone at remote ref 8238a4f0, commits carried by a verified git bundle, fast-forward, no force): HTTP 403; the remote said the session's GitHub access is not installed or linked for this repository. Not retried.
+- Remote ref after both attempts (git ls-remote): 8238a4f0188a77d34d4f96639180749970bb6ab8. Local is four commits ahead (5ccee952 from 17:18:36Z plus the three above), plus this entry. Temporary bundle removed from .git.
+- Prefix retained: 5115514 bytes, SHA-256 0b5f1f3529c0744f323b10853352920fd540d3574444d4e12dd441073f308e04.
