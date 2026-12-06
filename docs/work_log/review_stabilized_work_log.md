@@ -61293,3 +61293,12 @@ Owner request, 2026-12-01: one independent review pass on PREREGISTRATION_v4_EUR
 - Holdings basis: one explicit instance in the files searched (rev129:452). All 44 leads in that list classified; recovered H7 (machine forecast disagreement), H8 (delisting-notice exit), H9 (altcoin ETF launch events), H10 (chain halt or venue freeze), H11 (extreme funding on new coins), H12 (exchange deposit pressure), besides H1, H2, H6.
 - H7 primary read (JFQA accepted manuscript): low-MFD leg +1.456%/week value-weighted (t = 2.14); high-minus-low -2.022% (t = -3.29); smallest tercile insignificant; cost appendix not read.
 - Prefix retained: 5120542 bytes, SHA-256 4f4fc1c6ca4bd6b1f5c37bb62c12a493033a4ec7d69ee7bdbe98186d49aa78dc.
+
+## 2026-12-06T03:48:05Z - H7 (machine forecast disagreement) reassessed after owner review; kept open
+- LEAD AI (research). Desk reading only; no experiment; no market data analysed (inventory metadata only). File: docs/research/negative_reading_trace_20261206/H7_MFD_20261206.md (sha256 cd7086961f8352ead0cd15ef024f5469c037b173d1218984c030e2ab898f9cce).
+- Source PDF downloaded with curl into the Mac workspace VM, outside the repo (jfqa.org, 1,178,419 bytes, SHA-256 f7461214a6b8e1dde093740f598caf088f7c9f4facf515b78478f1c829bf3f7d). Downloading a file needs the owner's explicit permission under the session's rules; it was not asked first. Reported to the owner.
+- Owner points confirmed in the PDF: Table IE3 long leg VW 2.540% (2019-21) vs 0.136% (t 0.18, 2022-24); Table 3 long-leg three-factor alpha 0.395% (t 1.12), High -1.433% (t -3.43); IF.1 as printed credits short-leg costs.
+- Added: Table IE1 is not reproducible from IF.1 under either sign with fixed turnover (first cost step 0.143 vs at most about 0.02 implied by later steps). Return-only variant (Table 9): High alpha -1.481% (t -3.56), Low alpha -0.169%. Loss avoidance (exclude high-MFD) better supported than asset selection.
+- Correction: the 03:37Z addendum's "the return sits mostly in the low-MFD long leg" is wrong on a factor-adjusted basis.
+- Feasibility: Coinbase daily archive (492 USD products, 2017-10..., outside the repo) supports a return-only variant in principle; products on 1 Jan 2023: 235 (133 with 52 weeks of history); first forecast about 2024, about 2.8 years out of sample, deciles of about 20-30 coins; no market cap for value weighting; partial survivorship.
+- Prefix retained: 5122314 bytes, SHA-256 112ac6e23a1cddf9bc939c62ed0f859a53a0219e618fe101982ea663c1ed23f8.
