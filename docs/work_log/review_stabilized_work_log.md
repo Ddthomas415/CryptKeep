@@ -61266,3 +61266,7 @@ Owner request, 2026-12-01: one independent review pass on PREREGISTRATION_v4_EUR
 - Push attempt 2 (cloud workspace clone at remote ref 8238a4f0, commits carried by a verified git bundle, fast-forward, no force): HTTP 403; the remote said the session's GitHub access is not installed or linked for this repository. Not retried.
 - Remote ref after both attempts (git ls-remote): 8238a4f0188a77d34d4f96639180749970bb6ab8. Local is four commits ahead (5ccee952 from 17:18:36Z plus the three above), plus this entry. Temporary bundle removed from .git.
 - Prefix retained: 5115514 bytes, SHA-256 0b5f1f3529c0744f323b10853352920fd540d3574444d4e12dd441073f308e04.
+
+## 2026-12-06T03:24:35Z - Correction to the 03:23:53Z entry: line count
+- LEAD AI (research). Commit a93f3bde has 444 added, 1 deleted lines (git show --numstat), not "449 lines added". That entry was itself committed as 336e0aea; local is now five commits ahead of the remote before this correction's commit. Not edited.
+- Prefix retained: 5116894 bytes, SHA-256 3b0404719165e7429a12ddd588773e7465b446bfa88a7d7a7f29e31c1cf2d2cb.
