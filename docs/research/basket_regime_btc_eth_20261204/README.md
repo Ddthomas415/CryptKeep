@@ -30,3 +30,11 @@ Bot relation: STANDALONE; runtime configuration not checked (offline backtest on
 
 ## What would reopen it
 A stated reason why a basket-level design should handle 2024-26 differently (not a search over these periods), a test on forward data, or an owner decision on the 7-coin version (D5).
+
+## Correction 2026-12-05: development-period risk attribution is not established
+
+At the 0.50% fee in D, the [saved comparison](basket_regime_result.json) has the regime rule at $251,077.98
+and its approximately exposure-matched basket at $22,805.55. Realized average exposures are 49.3% and 49.5%,
+drawdowns 62.6% and 60.6%, and annualized volatilities 57.9% and 40.1%, respectively. The two paths did not
+take identical risks. These fields do not establish that greater risk alone explains the ending-value gap,
+or that the regime rule has a durable edge. The H acceptance checks and the registered FAIL stand.

@@ -615,3 +615,17 @@ Unchanged:
 - Breakout's execution-policy problems do not establish a profitable underlying edge.
 - E6 and the E10 aggregate FAIL stand; the E10 survivorship bias remains unmeasured.
 - The BTC+ETH candidate remains unproven pending the v3.3 forward test.
+
+## Correction 2026-12-05: the withdrawn ES interval is not strategy evidence
+
+Do not use the -$1.05 to -$0.09 interval in section 3d to estimate corrected SMA200 performance.
+The [independent verification](../second_stage_review_20261112/CODEX_VERIFICATION_20261113.md#f1-a-withdrawn-es-confidence-interval-is-presented-again-as-strategy-evidence)
+traces the withdrawal and cohort mismatch. There were zero qualified paper observations of the corrected
+SMA200 policy in that cohort. The eight historical records, the original report and the separate in-sample
+exit-policy comparison are preserved. This links the existing O-136 correction at the report that reused
+the interval; it does not create a new incident or promote SMA200.
+
+For the 24 breakout fills cited in the same report, the original +$3.07 is superseded by the
+fee-reconciled +$2.5136. The [per-fill reconciliation](../trade_record_qualification_and_fee_reconciliation_20261007.md)
+records zero slippage across 40 combined paper fills (24 breakout and 16 ES), not the 5-bps assertion in section 3d.
+That observation is specific to those records and does not establish a general paper, live, or backtest cost assumption.

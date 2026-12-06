@@ -24,3 +24,10 @@
 - **What the evidence supports:** halving turnover is valuable (D), and the band was not the failure point.
 - **Next:** a separate pre-registered test of the band alone on the unchanged candidate (cost reduction only).
 - **Caveat:** 2024-26 is not a true holdout for the candidate itself, because that period was inside the windows used when the candidate was selected.
+
+## Correction 2026-12-05: turnover observation is not a cost attribution
+
+The saved composite had lower turnover in D, but it differed from the incumbent in both its signal and its use of a
+band. The band can suppress entries and exits as well as resizes, as explained in the [E9 correction](../candidate_band_20261013/README.md#correction-2026-12-05-the-band-changes-exposure-as-well-as-turnover).
+These results do not isolate the economic value of lower turnover. The no-band sensitivity still failed the H Sharpe
+comparison, and the registered E8 FAIL stands.

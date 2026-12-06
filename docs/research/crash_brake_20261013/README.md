@@ -23,3 +23,14 @@ Pre-registered in `PREREGISTRATION.md` before any funding-vs-price analysis.
   - Its advantage there is the smaller worst drop (33.9% vs 53.1%).
   - At 0.50% its Sharpe is 0.869 vs 0.707.
   - Confirming the real fee tier is therefore material. This was a single run at the registered holdout with nothing tuned.
+
+## Correction 2026-12-05: price provenance and hypothesis scope
+
+The [E7 script](crash_brake.py) verifies and records the hashes of repository price copies. It delegates
+loading to [the harness](../../../scripts/research/rerun_frozen_stress.py), which reads the price files
+under the supplied directory. The recorded price hashes alone do not bind those loaded files. This is a
+provenance gap, not evidence that other price data were used. The original result remains preserved.
+
+The recorded FAIL is for a conditional exposure cut using extreme perpetual funding, with an
+unchanged worst drawdown in D. This did not test dated-futures basis or establish that funding is
+economically redundant in other policies. No replay or change to the frozen test was made.

@@ -24,3 +24,15 @@
   - What the band removes is the frequent small resizing trades. That halves the number of trades but not their volume.
   - Both periods have now been seen, so re-testing the band on this history with a different criterion would be post-hoc.
 - **The honest way forward is forward evidence:** track "candidate + band 0.10" as a separate account beside the unbanded candidate in tracker v2, starting from its first live decision. That needs a code change, tests and review.
+
+## Correction 2026-12-05: the band changes exposure as well as turnover
+
+The [pre-registration](PREREGISTRATION.md) explicitly applies the band to entries from zero and exits to zero, as well
+as to resizes. In [the simulator](band.py), a target below the band can suppress a new entry, and a holding below the
+band can survive a zero target. The target signal is unchanged, but execution and realized exposure are not. The
+original cost-only interpretation and the statement that a band cannot avoid entries and exits do not follow.
+
+In the [saved exploratory sensitivity](band_result.json), at a 0.50% fee plus 0.05% adverse price per side, the 0.20
+band raised D ending value from $42,583.31 to $68,377.60 and deepened D maximum drawdown from 51.9% to 56.2%.
+Sharpe rose from 1.564 to 1.690 in D and from 0.869 to 0.905 in H. This reused history cannot separate trading-cost
+savings from changes in the timing or size of exposure. The registered 0.10-band FAIL and the original criteria stand.

@@ -481,3 +481,17 @@ The sections above are kept as first written. These entries correct or add to th
    counting in averages) is already covered: SMAs average the last L values (line 76) and D1 forbids any internal gap
    in the 210-day lookback (lines 101-102), so averages always span L calendar days. Two open points remain
    (coverage reporting, redenomination screen). See `../ctrend_oos_20261022/DRAFT_r3_CHANGES.md`.
+9. **Data inventory was incomplete (O-236).** `docs/research/raw_archives_20261009/README.md` also lists Binance daily
+   candles for all 677 USDT pairs ever listed, including delisted, since 2017-08-01 (quote volume included), and
+   Coinbase hourly candles for 395 USD products over about 12 months to 2026-10-08 (current-listed at fetch, INFERRED
+   from the leader studies). Consequences: P09 can draw delisting events from a second venue and earlier years; P10
+   can be tested on the same venue as its source paper, after the paper's 2018-2021 sample; P04 has an hourly form
+   (the hourly archive has already been used by the 2026-10-09 strategy search, short-hold and leader studies, so
+   those trials count); cross-venue listing and liquidity timing becomes testable offline.
+10. **P02 status (2026-12-05, 11:10 AM New York [16:10Z]).** Supersedes the earlier
+    "not run" status and the proposed decision to authorize that first run. The one
+    approved 12-pair historical EUR screen is closed: 56/56 complete monthly pairs and
+    `FRESH_VALIDATION_CANDIDATE` under the frozen criteria. See
+    [`result.json`](../lowvol_1_eur_20261205/result.json), its trial-ledger row and the
+    16:10:04Z work-log entry. This is not fresh validation, a tested top-100 result,
+    or authorization to run a follow-up. The original review is preserved above.

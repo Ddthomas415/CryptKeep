@@ -383,6 +383,15 @@ Exactly **1** role is active per stage:
 A single Lead AI thread may switch roles across stages.
 A single stage may not contain multiple active roles.
 
+**Two Lead AIs (owner clarification, 2026-12-05).** Owner: "just to clarify you are either lead or acting lead
+depending on the work thats is being performed". Both agents are Lead AIs. The agent that owns a piece of work is its
+Lead AI; an agent covering the other's area is acting Lead AI for that work. This changes labels only: the Trust
+rule below and the review rules in this file apply unchanged, including their reviewer options and low-risk rules.
+Record labels (proposed default until the
+owner sets others): "Lead AI (research)" for the agent earlier called research AI or former research AI, and
+"Lead AI (engineering)" for the implementation agent, with "acting" added when covering. Earlier records keep their
+labels.
+
 ## Trust rule
 A single Lead AI thread may perform different roles across stages.
 

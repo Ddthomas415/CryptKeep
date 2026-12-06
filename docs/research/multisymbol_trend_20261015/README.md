@@ -45,3 +45,10 @@
   - other families on the untested tier-2 and watchlist symbols;
   - forward tracking of the ETH/AVAX/DOT standalone results.
   Each would need its own pre-registration.
+
+## Correction 2026-12-05: portfolio result, not a correlation finding
+
+The tested allocation had lower Sharpe than the incumbent in D and H at both fee settings, and a deeper H drawdown.
+The study did not measure whether crash correlation caused the shortfall. Preserve the E10 portfolio FAIL and the
+standalone classifications as registered. This comparison does not settle what other weights, symbols or strategy
+families could contribute.

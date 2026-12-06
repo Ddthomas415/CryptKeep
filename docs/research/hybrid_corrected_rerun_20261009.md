@@ -47,3 +47,14 @@ Outage mode cannot rescue the four LUNA cases: each stops at the identity break 
 - "Test" here is the second half of one continuous account, previously studied: not fresh holdout evidence.
 
 Status: READY_FOR_INDEPENDENT_REVIEW. No economic acceptance or promotion claim.
+
+## Correction 2026-12-05: count the intervals from the saved rows
+
+At the primary 0.50% fee in strict mode, excluding BTC hold, **four** of the 11 strategy variants have a
+90% Sharpe-difference interval entirely below zero, **three** include zero, and **four** are incomplete.
+The four strict runs stopped at a missing held LUNAUSDT close on 2022-05-14; the matching outage runs
+stopped later at the LUNA/Terra identity break. The 28-day top-5 momentum with BTC filter is the additional
+interval crossing zero (approximately -1.87 to +0.11). At this fee in strict mode its TEST return was
+-70.6%, while its full modeled return was +118.2%. The table above and
+the [saved results](../../research/research_corrections_20261009/hybrid_corrected_v1.json) support these counts;
+the "five others" sentence does not. No output, criterion or original status has changed.

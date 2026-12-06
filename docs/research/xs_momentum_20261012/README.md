@@ -43,3 +43,12 @@ Pre-registered in `PREREGISTRATION.md` before any download. Amendment 1 (deliste
   - This differs from the earlier majors windows that start in 2016, where it trailed BTC on return. The 2016-17 BTC run dominates those.
   - Its advantage is start-date and regime dependent: it mostly comes from sidestepping the 2018 and 2022 crashes.
   - This cross-check is not new confirmatory evidence. The earlier DSR and registered-REJECT findings still apply.
+
+## Correction 2026-12-05: scope of the E6 failure
+
+The [corrected-rule rerun contract](../integrity_audit_20261015/E6_CORRECTED_RULE_prestated.md) preserves the E6 FAIL.
+The tested rule bundled cross-sectional ranking, a positive-momentum filter, selection by dollar volume and weekly
+allocation. Its failure does not establish the effectiveness of any of those mechanisms in isolation or reject the
+whole strategy family. The source archive included 89 delisted products before eligibility filters. The direction
+of any remaining selection bias was not established; do not use the older "DISPROVEN" or bias wording to extend the
+verdict beyond the tested bundle, costs, universe and periods.
