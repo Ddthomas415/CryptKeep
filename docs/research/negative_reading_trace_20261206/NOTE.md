@@ -78,3 +78,6 @@ The owner can open either SSRN page in a normal browser session.
 Sources: https://newyorkfed.org/medialibrary/media/research/staff_reports/sr1153.pdf ;
 https://downloads.coindesk.com/cd3/CDI/CADLI-Methodology.pdf ; https://arxiv.org/pdf/2602.11708.pdf ;
 https://ideas.repec.org/a/eee/jbfina/v182y2026ics0378426625002122.html
+
+## Correction 2026-12-06T03:32Z
+Section 4 search counts are wrong: Guo, five web searches (not three); Jia et al., four (not two). Text above unchanged.

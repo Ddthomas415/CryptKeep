@@ -61281,3 +61281,7 @@ Owner request, 2026-12-01: one independent review pass on PREREGISTRATION_v4_EUR
 - E1 receipts already in Git at 7c895be2: 10 files, full 314-line host manifest, copy manifest, off-server output (338a32d7...) and stderr; evaluator collector_v5_4/e1_eval.py (3a37287e...) tracked.
 - Remote check before this entry: backup/2026-10-31 at 56a294a618fefcdbfdc25ad526f7637455fd8943 = local HEAD (pushed by the owner).
 - Prefix retained: 5117325 bytes, SHA-256 4a061934f2260be288239b01e6e721da3949fd6929088f3c061ed8646a3f5477.
+
+## 2026-12-06T03:31:57Z - Correction to the 03:31:12Z entry: search counts
+- LEAD AI (research). "No alternative copy found in five searches" combined two papers: Guo had five web searches, Jia et al. four. NOTE.md section 4 said three and two; a dated correction is appended there. Commit 51fa2ebf is local only: the push from the Mac workspace failed ("could not read Username", no credentials there).
+- Prefix retained: 5120029 bytes, SHA-256 934a5a27e4ba9c4e4f5e43b7c5f130f0f9e00310c5a0ec37d83bead5bed3a844.
