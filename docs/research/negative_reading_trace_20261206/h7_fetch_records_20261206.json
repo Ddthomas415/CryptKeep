@@ -1,0 +1,46 @@
+{
+ "note": "Verbatim tool call and result records for the two fetches of the JFQA PDF (2026-12-06). Excerpted from the session record file; the full file is not stored here.",
+ "session_record_sha256_at_excerpt": "6bd7ea0cf76744a9faac77cac72a6c7bc9ab4ffb63be3b10df6975e3b7ec4fd1",
+ "session_record_bytes_at_excerpt": 3760335,
+ "records": [
+  {
+   "record_line": 643,
+   "timestamp": "2026-12-06T03:35:02.199Z",
+   "kind": "tool_use",
+   "tool": "WebFetch",
+   "input": {
+    "url": "https://jfqa.org/wp-content/uploads/2026/07/26316_Machine_Forecast_Disagreement.pdf",
+    "prompt": "Give title and authors (is it about cryptocurrency?). Then extract: sample (coins, period, data source, filters), how MFD is built, the portfolio sort results: long leg (low MFD) and short leg (high MFD) returns separately for value- and equal-weighted with t-stats, the high-minus-low spread, results among large/liquid coins or excluding small coins, holding period decay, and any transaction-cost analysis (cost assumptions and net returns). Quote table numbers exactly."
+   },
+   "content": null
+  },
+  {
+   "record_line": 644,
+   "timestamp": "2026-12-06T03:35:15.519Z",
+   "kind": "tool_result",
+   "tool": null,
+   "input": null,
+   "content": "**Title and authors:** \"Machine Forecast Disagreement in the Cryptocurrency Market,\" by Gang Chu, Dehua Shen, and Zhaobo Zhu (June 2026). Yes, it is about cryptocurrencies.\n\n**Sample**\n- 3,024 cryptocurrencies, January 2013 to June 2024. Sample begins January 2015 (the text says most coins were listed after 2014).\n- MFD out-of-sample: January 2017 to June 2024. Asset-pricing tests: January 2019 to June 2024.\n- Data source: CoinMarketCap daily prices, volume, and market cap.\n- Filters: exclude coins priced under $0.1, daily volume under $100,000, market cap under $1 million, or trading history under 52 weeks. (The Table 1 note gives different thresholds, $1 billion and $10 thousand, so this is inconsistent.)\n\n**How MFD is built**\n- 40 crypto characteristics form the full information set. Each of 100 simulated investors sees a random subset of 24.\n- Each investor fits a random forest (max depth 3, 2,000 trees) on a 104-week rolling window, refit every 12 weeks.\n- MFD is the cross-sectional standard deviation of the 100 forecasts for each coin in each week.\n\n**Portfolio sort results (Table 3, weekly excess returns, Newey-West t-stats)**\n\n| | Equal-weighted | Value-weighted |\n|---|---|---|\n| Low-MFD leg | 1.196* (1.74) | 1.456** (2.14) |\n| High-MFD leg | –0.027 (–0.04) | –0.565 (–0.90) |\n| High–Low | –1.223*** (–2.60) | –2.022*** (–3.29) |\n\nThe text says the value-weighted High–Low market-adjusted spread is 1.79% per week. Table 3's CAPM alpha spread is –1.786*** (–3.22). The text also describes the trade as shorting the low-MFD decile and buying the high-MFD decile. That is the reverse of the negative High–Low spread, so the implied strategy is long Low, short High.\n\n**Large/liquid coins and small-coin exclusion**\n- The paper says the negative relation is stronger on value-weighted returns, and that large coins show \"more persistent mispricing\" over horizons.\n- Size-tercile bivariate results (Panel C of Table 10, partly cut off in the page): the smallest-coin tercile's High–Low return spread is –0.615 (t = –0.85), insignificant. The middle tercile's spread is –1.510*** (alpha –1.294***).\n- The paper says that after winsorizing returns, the smallest-coin relation becomes stronger and significant. Robustness to alternative size screens is reported in Internet Appendix E4, which is not in the page.\n\n**Holding-period decay (Table 5, High–Low, weeks ahead)**\n- Value-weighted excess returns: t+2 –1.555** (–2.29); t+3 –1.273** (–2.14); t+4 –2.057*** (–3.03); t+5 –0.980 (–1.61); t+6 0.850 (0.50); t+8 –1.939*** (–3.41).\n- Equal-weighted spreads are insignificant beyond the first week.\n- The text says value-weighted predictability lasts \"up to 5 weeks,\" but t+5 is insignificant and t+8 is significant, so the text and table don't fully match.\n\n**Transaction costs**\nThe visible text does not give cost assumptions or net returns. It says only that the long-short strategy \"remains economically profitable after accounting for conservative estimates of transaction costs,\" with details in Internet Appendix E1, which is not included in the page.\n\n[WebFetch note: the answer above covers characters 0 to 100000 of this page's 163626 characters. Next offset: 100000.]\n\n[WebFetch note: retrieved_at: 2026-12-05 22:47 UTC (stored copy)]"
+  },
+  {
+   "record_line": 696,
+   "timestamp": "2026-12-06T03:45:06.814Z",
+   "kind": "tool_use",
+   "tool": "WebFetch",
+   "input": {
+    "url": "https://jfqa.org/wp-content/uploads/2026/07/26316_Machine_Forecast_Disagreement.pdf",
+    "offset": 100000,
+    "prompt": "Quote verbatim: (1) the transaction cost section of the Internet Appendix (section F or E1), including equation IF.1 exactly as written (all symbols, signs) and the definitions of each term, and the text explaining how costs are deducted for long and short legs; (2) Table IE1 (net returns after costs) with all numbers; (3) Table IE3 subperiod results: long leg, short leg, high-minus-low for 2019-2021 and 2022-2024 with t-stats, both weightings; (4) Appendix B description of the return-only / price-only MFD variant (which characteristics, data frequency); (5) any statement about daily vs weekly data. Give numbers exactly."
+   },
+   "content": null
+  },
+  {
+   "record_line": 697,
+   "timestamp": "2026-12-06T03:45:23.143Z",
+   "kind": "tool_result",
+   "tool": null,
+   "input": null,
+   "content": "**(1) Transaction costs (Internet Appendix E1)**\n\n- The extracted text garbles Equation IF.1, so I can't give its exact symbols or signs. The page shows a net return for week *t* built from long and short legs, with each leg's return reduced by a cost rate times a change in holdings.\n- Definitions from the text: \"where *i* ∈ *L* and ∈ *S* denote that the cryptocurrency belongs to the long or short leg, respectively.\" It also says \"indicate the transaction cost rates applied to the long and short positions.\"\n- Cost levels: the authors cite \"conservative transaction cost assumptions of 30 basis points for long positions\" from Bianchi et al. (2022). They then test 30/40, 40/50, and 50/60 bps for long/short legs.\n\n**(2) Table IE1 (value-weighted and equal-weighted, excess return / alpha, %)**\n\nThe column headers are garbled. I read the first pair as the no-cost baseline, then scenarios I, II, III.\n\n- Equal-weighted: baseline –1.223*** / –1.063**; I –1.085** / –0.926**; II –1.075** / –0.917**; III –1.066** / –0.908**\n- Value-weighted: baseline –2.022*** / –1.828***; I –1.879*** / –1.690***; II –1.874*** / –1.685***; III –1.868*** / –1.680***\n\nThe text reports alphas as positive (e.g., 1.063%), but the table shows negative values. The sign convention is inconsistent.\n\n**(3) Table IE3 (Sample Split, 2019–2021 and 2022–2024; t-stats in parentheses)**\n\nEqual-weighted:\n- Low decile: 2.207** (1.99) in 2019–2021; –0.036 (–0.05) in 2022–2024\n- High decile: 0.852 (0.99); –1.098 (–1.16)\n- High–Low: –1.355* (–1.72); –1.062** (–2.56)\n\nValue-weighted:\n- Low decile: 2.540** (2.47); 0.136 (0.18)\n- High decile: –0.128 (–0.18); –1.098 (–1.04)\n- High–Low: –2.668*** (–2.83); –1.234* (–1.72)\n\nTable IE3 labels the deciles Low and High, not long and short legs.\n\n**(4) Return-based vs. non-return MFD variants**\n\nThe page has no \"return-only / price-only\" variant in the Appendix B you named. Appendix B of the main text covers change in turnover (ΔT). The MFD variants appear in Internet Appendix B. The return information set is described as \"13 characteristics related to past returns and price dynamics.\" Return-based MFD uses all 13. Non-return MFD uses 13 randomly chosen from the other 27. Return-plus MFD combines 13 return characteristics with 11 non-return ones.\n\n**(5) Daily vs. weekly data**\n\n- Internet Appendix D builds a daily ΔT measure: \"constructing the daily turnover–based disagreement measure.\"\n- For weekly ΔT, the page says it finds no predictive power: \"both the return and alpha spreads for weekly\" ΔT-sorted portfolios are insignificant.\n- The MFD portfolios are weekly: \"Each week, cryptocurrencies are sorted into decile portfolios by MFD\" (Table IB1 caption).\n- Table IE1 portfolios are \"rebalanced weekly.\"\n\n[WebFetch note: retrieved_at: 2026-12-05 22:47 UTC (stored copy)]"
+  }
+ ]
+}
