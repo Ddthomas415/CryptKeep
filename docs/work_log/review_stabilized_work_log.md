@@ -61302,3 +61302,7 @@ Owner request, 2026-12-01: one independent review pass on PREREGISTRATION_v4_EUR
 - Correction: the 03:37Z addendum's "the return sits mostly in the low-MFD long leg" is wrong on a factor-adjusted basis.
 - Feasibility: Coinbase daily archive (492 USD products, 2017-10..., outside the repo) supports a return-only variant in principle; products on 1 Jan 2023: 235 (133 with 52 weeks of history); first forecast about 2024, about 2.8 years out of sample, deciles of about 20-30 coins; no market cap for value weighting; partial survivorship.
 - Prefix retained: 5122314 bytes, SHA-256 112ac6e23a1cddf9bc939c62ed0f859a53a0219e618fe101982ea663c1ed23f8.
+
+## 2026-12-06T03:48:49Z - Correction to the 03:48:05Z entry: archive dates
+- LEAD AI (research). "2017-10..." is a typo: the Coinbase daily archive spans 2017-01-01 to 2026-10-11 (PROVENANCE.md, INVENTORY.csv); H7_MFD_20261206.md states it correctly. Not edited.
+- Prefix retained: 5124082 bytes, SHA-256 18c44f03d2268c96bc279f39cafea3e08258763255ce77f64c309bad73aaaa5f.
