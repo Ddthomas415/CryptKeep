@@ -2,7 +2,7 @@
 
 The single source of truth for priorities, decisions and status. Item tags: [research], [safety], [operations]. The owner orders it; agents propose changes.
 Rules: `AGENTS.md`, "Primary Objective Protection (POP)".
-Last updated: 2026-11-30 12:36Z by the former research AI weekly status (POP), "Evidence now" first bullet refreshed with facts only; previous line: 2026-11-23 12:36Z by the former research AI weekly status (POP). HEAD d70682565 (2026-11-30, local; 7 commits ahead of origin/backup/2026-10-31, not pushed) on branch backup/2026-10-31; `git status --porcelain`: 94 lines.
+Last updated: 2026-12-07 12:40Z by the weekly status (POP), "Evidence now" first bullet refreshed and one coverage bullet added, facts only; previous line: 2026-11-30 12:36Z by the former research AI weekly status (POP). HEAD 3dac6ef04 (2026-12-06; 6 commits ahead of the locally recorded upstream, not pushed) on branch backup/2026-10-31; `git status --porcelain`: 28 lines.
 
 Cross-review update 2026-11-03 UTC (The Lead AI, owner-directed continuation): the timestamp/HEAD/count above are historical, not current inventory. Independent saved-result diagnosis finished with separate ACCEPTED_WITH_RISK for reporting only; captured the former research AI chat read 350/350 by the audit team, original-content certification INCOMPLETE because attachment/code/tool bodies are missing. Evidence and dated corrections: `docs/research/claude_conversation_audit_20261102/`. No queue reordering, strategy/configuration, operations or trading change.
 
@@ -149,16 +149,21 @@ work now, but this handoff grants no production-code, market-data, server, R10 o
 **Account (owner fact, stated 2026-11-30).** The owner's Coinbase trading account is EUR-denominated. Its observed spot fee tier is 0.25% maker / 0.50% taker (`research/coinbase_fee_observation_20261008.json`, `..._20261011_review_followup_1.json`; neither records currency, and the raw responses were not saved). Research, tracker v2/v3.3, the smoke drill and the Monday quote observer use the USD products BTC-USD/ETH-USD by design; BTC-EUR/ETH-EUR spreads and depth, and any EUR conversion cost, are UNMEASURED and matter only for live-cost evidence. Do not re-derive fees from location or from other venues' schedules.
 
 ## Evidence now
-- No strategy has shown an advantage on forward data yet. Tracker v2 (checked 2026-11-30T12:35Z, SHOWN in
-  `paper_btc_eth_trend_v2_20261012/state/`, generated 2026-11-30T03:27:14Z): 42 days of marks (2026-10-19 to 11-29),
-  last_completed_day 2026-11-29; NAV rule 982.70, rule_band10 982.70, hold_btc 726.90, mix_25_25_50 842.35, cash 1000.00
-  (rule and rule_band10 targets empty, i.e. all cash, at the 11-29 decision). Decisions recorded on time: 2026-10-25
-  (0.87 h), 11-15 (2.06 h), 11-22 (1.84 h) and 11-29 (3.45 h); 2026-10-18, 11-01 and 11-08 rows reconstructed late
-  (169/338/170 h), not prospective evidence. Frozen v3.3 window: baseline A 2026-11-16T00:00Z, owner acceptance record
-  `btc_eth_forward_experiment_20261112/week01_20261116/OWNER_ACCEPTANCE_20261129.md`; week 1 ON_TIME; 11-22 and 11-29
-  decisions recorded, no week-2 or week-3 classification file at 12:35Z. Tracker v1 (SHOWN,
-  `paper_btc_eth_trend_20261009/paper_state.json`): last generated 2026-11-23 00:47:49Z (last_completed_day 11-22), no
-  newer run at 12:35Z; at that date rule $941.21 (all cash) against holding BTC $730.93.
+- No strategy has shown an advantage on forward data yet. Tracker v2 (checked 2026-12-07T12:35Z, SHOWN in
+  `paper_btc_eth_trend_v2_20261012/state/`): state.json still generated 2026-11-30T03:27:14Z; 42 days of marks (2026-10-19 to
+  11-29), last_completed_day 2026-11-29; NAV rule 982.70, rule_band10 982.70, hold_btc 726.90, mix_25_25_50 842.35, cash 1000.00.
+  The run at 2026-12-07T01:43:37Z halted on a discrepancy (anomalies.jsonl, one row): the recomputed 2026-10-18 rule decision
+  differs from the ledger only in its vol30_annual inputs (BTC 0.321856 vs 0.321843, ETH 0.356063 vs 0.356061); closes and
+  target are identical. Nothing else was written, so the 2026-12-06 decision and marks after 11-29 are not recorded.
+  Decisions recorded on time: 10-25 (0.87 h), 11-15 (2.06 h), 11-22 (1.84 h), 11-29 (3.45 h); 10-18, 11-01 and 11-08
+  reconstructed late (169/338/170 h), not prospective evidence. Frozen v3.3 window: baseline A 2026-11-16T00:00Z; weeks 1-3
+  decision records within 24 h (work log 2026-12-05T12:56:28Z). Tracker v1 (`paper_btc_eth_trend_20261009/paper_state.json`):
+  last generated 2026-11-23T00:47:49Z (last_completed_day 11-22), no newer run at 2026-12-07T12:35Z.
+- Coverage 2026-12-07 (SHOWN, `research/symbol_coverage.csv`, updated 2026-12-05): 75 rows; all 25 mandate symbols have at
+  least one tested row (INCONCLUSIVE 49, REJECTED_UNDER_TESTED_CONDITIONS 17, CANDIDATE 7, IN_PROGRESS 2). Standalone 28-day
+  trend CANDIDATE rows added for FIL (2026-12-04) and OP (2026-12-05): risk reduction, not a return edge; exploratory.
+  E1 v5: 3-day validation FAIL 2026-12-05 (BTC-USD page cap); amended collector installed 2026-12-05; restarted series
+  day 2026-12-06 day_pass true; day 2026-12-07 not inspected (host access timed out, work log 2026-12-07T01:52:48Z).
 - BTC+ETH 28-day trend rule, historical and in-sample: higher Sharpe than holding BTC and than fixed BTC/ETH/cash
   mixes in every window at 0.50% per side, and smaller drawdowns (risk reduction). No return edge over holding BTC
   since 2016; rejected at the 1.2% stress fee. Sources: `btc_eth_corrected_comparison_20261012/`, `dsr_btc_eth_trend_20261011/`.
