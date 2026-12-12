@@ -1,0 +1,15 @@
+stop argv head: ['/usr/bin/systemctl', '--system', '--no-ask-password', 'stop', '--']
+stop targets == the six smoke units: True | count 6
+cutoff timer/service in stop list: False
+drop-ins cover exactly the six: True
+timer: '[Unit]\nDescription=Frozen single-account paper cutoff\n[Timer]\nOnCalendar=2026-11-25 11:58:00 UTC\nAccuracySec=1s\nRandomizedDelaySec=0\nPersistent=true\nRemainAfterElapse=no\nUnit=cbp-smoke-smoke001-cutoff.service\n'
+action: '[Unit]\nDescription=Stop only this paper smoke release\nRefuseManualStart=yes\n[Service]\nType=oneshot\nUser=cbp-ga-paper\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nCapabilityBoundingSet=\nRestart=no\nTimeoutStartSec=75s\nStandardOutput=journal\nStandardError=journal\nExecStart=/usr/bin/systemctl --system --no-ask-password stop -- cbp-smoke-smoke001-breakout-default-btc-paper.service cbp-smoke-smoke001-breakout-default-btc-strategy.service cbp-smoke-smoke001-publisher.service cbp-smoke-smoke001-rules-refresh.service cbp-smoke-smoke001-rules-refresh.timer cbp-smoke-smoke001.target\n'
+cutoff units have PartOf/Requisite/WantedBy/Install: []
+anchor 2026-11-24T12:00:00+00:00 -> OnCalendar=2026-11-25 11:58:00 UTC (expected 2026-11-25 11:58:00 UTC)
+anchor 2028-02-28T00:01:07+00:00 -> OnCalendar=2028-02-28 23:59:07 UTC (expected 2028-02-28 23:59:07 UTC)
+anchor 2026-12-31T23:59:59+00:00 -> OnCalendar=2027-01-01 23:57:59 UTC (expected 2027-01-01 23:57:59 UTC)
+anchor 2026-03-29T01:30:00+00:00 -> OnCalendar=2026-03-30 01:28:00 UTC (expected 2026-03-30 01:28:00 UTC)
+ZoneInfo('UTC'): refused (require_whole_second_utc_anchor)
+timezone(timedelta(0)): ACCEPTED
+past anchor 2020: ACCEPTED
+wrote 14 files to /opt/cout/units

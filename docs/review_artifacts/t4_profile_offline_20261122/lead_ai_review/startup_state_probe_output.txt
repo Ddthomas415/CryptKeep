@@ -1,0 +1,24 @@
+=== t4base
+{"case": "missing", "entry": "engine", "cash": {"cash_quote": "10000.0", "quote_currency": "USDT"}, "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "missing", "entry": "runner", "result": "runner_started_still_running_after_8s", "files_present": ["data/paper_trading.sqlite", "runtime/flags/paper_engine.status.json", "runtime/locks/paper_engine.lock"]}
+{"case": "corrupt", "entry": "engine", "cash": {"cash_quote": "10000.0", "quote_currency": "USDT"}, "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "corrupt", "entry": "runner", "result": "runner_started_still_running_after_8s", "files_present": ["data/paper_trading.sqlite", "runtime/flags/paper_engine.status.json", "runtime/locks/paper_engine.lock"]}
+{"case": "list", "entry": "engine", "cash": {"cash_quote": "10000.0", "quote_currency": "USDT"}, "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "list", "entry": "runner", "result": "runner_started_still_running_after_8s", "files_present": ["data/paper_trading.sqlite", "runtime/flags/paper_engine.status.json", "runtime/locks/paper_engine.lock"]}
+{"case": "empty", "entry": "engine", "cash": {"cash_quote": "10000.0", "quote_currency": "USDT"}, "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "empty", "entry": "runner", "result": "runner_started_still_running_after_8s", "files_present": ["data/paper_trading.sqlite", "runtime/flags/paper_engine.status.json", "runtime/locks/paper_engine.lock"]}
+{"case": "valid", "entry": "engine", "cash": {"cash_quote": "1234.0", "quote_currency": "USD"}, "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "valid", "entry": "runner_valid", "status_while_running": "running", "lock_held_while_running": true, "thread_alive_after_stop": false, "runner_errors": [], "status_after": "stopped", "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "valid", "entry": "runner_engine_fails", "raised": "RuntimeError", "msg_tail": "synthetic engine failure", "db_exists": false, "lock_exists_after": true}
+=== t4r
+{"case": "missing", "entry": "engine", "raised": "ConfigLoadError", "msg_tail": "missing", "db_exists": false, "lock_exists_after": false}
+{"case": "missing", "entry": "runner", "raised": "ConfigLoadError", "msg_tail": "missing", "db_exists": false, "lock_exists_after": false}
+{"case": "corrupt", "entry": "engine", "raised": "ConfigLoadError", "msg_tail": "ParserError", "db_exists": false, "lock_exists_after": false}
+{"case": "corrupt", "entry": "runner", "raised": "ConfigLoadError", "msg_tail": "ParserError", "db_exists": false, "lock_exists_after": false}
+{"case": "list", "entry": "engine", "raised": "ConfigLoadError", "msg_tail": "not_mapping", "db_exists": false, "lock_exists_after": false}
+{"case": "list", "entry": "runner", "raised": "ConfigLoadError", "msg_tail": "not_mapping", "db_exists": false, "lock_exists_after": false}
+{"case": "empty", "entry": "engine", "raised": "ConfigLoadError", "msg_tail": "not_mapping", "db_exists": false, "lock_exists_after": false}
+{"case": "empty", "entry": "runner", "raised": "ConfigLoadError", "msg_tail": "not_mapping", "db_exists": false, "lock_exists_after": false}
+{"case": "valid", "entry": "engine", "cash": {"cash_quote": "1234.0", "quote_currency": "USD"}, "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "valid", "entry": "runner_valid", "status_while_running": "running", "lock_held_while_running": true, "thread_alive_after_stop": false, "runner_errors": [], "status_after": "stopped", "raised": null, "db_exists": true, "db_tables": 5, "lock_exists_after": false}
+{"case": "valid", "entry": "runner_engine_fails", "raised": "RuntimeError", "msg_tail": "synthetic engine failure", "db_exists": false, "lock_exists_after": false}

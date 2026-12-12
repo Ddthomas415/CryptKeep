@@ -1,0 +1,17 @@
+2026-11-29T15:30:25Z
+total 8
+total 24
+smoke_units=0 jobs=0 sleeps=0
+2026-11-29T15:30:10.190796+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Reloading rules
+2026-11-29T15:30:10.190915+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Loading rules from directory /etc/polkit-1/rules.d
+2026-11-29T15:30:10.190958+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Loading rules from directory /usr/share/polkit-1/rules.d
+2026-11-29T15:30:10.192429+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 5 rules
+2026-11-29T15:30:10.192535+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Reloading rules
+2026-11-29T15:30:10.192567+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Loading rules from directory /etc/polkit-1/rules.d
+2026-11-29T15:30:10.192605+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Loading rules from directory /usr/share/polkit-1/rules.d
+2026-11-29T15:30:10.193566+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 5 rules
+2026-11-29T15:30:11.141941+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Reloading rules
+2026-11-29T15:30:11.142110+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Loading rules from directory /etc/polkit-1/rules.d
+2026-11-29T15:30:11.142171+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Loading rules from directory /usr/share/polkit-1/rules.d
+2026-11-29T15:30:11.142980+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 4 rules
+exit 0

@@ -1,0 +1,22 @@
+1 names printed == renderer's six units: True | count 6
+1 RELEASE='smoke-01': exit 1, continued=False
+1 RELEASE='SMOKE001': exit 1, continued=False
+1 RELEASE='short': exit 1, continued=False
+1 RELEASE='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': exit 1, continued=False
+1 RELEASE='smoke001;rm': exit 1, continued=False
+1 RELEASE='*': exit 1, continued=False
+2 smoke_quiet [all loaded+inactive, no jobs]: RC=0
+2 smoke_quiet [all inactive, legacy 'No jobs running.' text]: RC=0
+2 smoke_quiet [strategy crashed earlier (ActiveState=failed, Restart=no)]: RC=1
+2 smoke_quiet [last refresh run exited 1 (oneshot failed)]: RC=1
+2 smoke_quiet [publisher still deactivating]: RC=1
+2 smoke_quiet [one unit not-found (wrong release / unit files removed)]: RC=1
+2 smoke_quiet [pending stop job on paper]: RC=1
+2 smoke_quiet [pending start job for refresh (timer fired)]: RC=1
+2 smoke_quiet [job on an unrelated full-group unit only]: RC=0
+2 smoke_quiet [manager unreachable (loss of access / bus down)]: RC=1
+3 stop [normal stop]: STOP_RC=0 | systemctl argv: --system stop -- cbp-smoke-smoke001.target cbp-smoke-smoke001-rules-refresh.time... (6 unit args)
+3 stop [manager hangs 70 s]: STOP_RC=124 | systemctl argv: --system stop -- cbp-smoke-smoke001.target cbp-smoke-smoke001-rules-refresh.time... (6 unit args)
+3 stop [stop denied rc 4]: STOP_RC=4 | systemctl argv: --system stop -- cbp-smoke-smoke001.target cbp-smoke-smoke001-rules-refresh.time... (6 unit args)
+4 monitoring block: rc 0 | one show call naming 7 args | props: --property=Id,LoadState,ActiveState,SubState,Result,NRestarts
+5 journal argv: cbp-smoke-smoke001.target cbp-smoke-smoke001-rules-refresh.timer cbp-smoke-smoke001-rules-refresh.service cbp-smoke-smoke001-breakout-default-btc-strategy.service cbp-smoke-smoke001-breakout-default-btc-paper.service cbp-smoke-smoke001-publisher.service --since 2026-11-23 01:00:00 --until 2026-11-24 01:00:00 --utc --no-pager -u cbp-smoke-smoke001.target -u cbp-smoke-smoke001-rules-refresh.timer -u cbp-smoke-smoke001-rules-refresh.service -u cbp-smoke-smoke001-breakout-default-btc-strategy.service -u cbp-smoke-smoke001-breakout-default-btc-paper.service -u cbp-smoke-smoke001-publisher.service

@@ -1,0 +1,20 @@
+2026-11-29T16:19:48Z
+NEXT                            LEFT LAST                             PASSED UNIT                           ACTIVATES
+Sun 2026-11-29 16:20:00 UTC      11s Sun 2026-11-29 16:10:00 UTC    9min ago sysstat-collect.timer          sysstat-collect.service
+Sun 2026-11-29 16:59:22 UTC    39min Sun 2026-11-29 15:59:22 UTC   20min ago cbp-edge-cadence.timer         cbp-edge-cadence.service
+Sun 2026-11-29 22:57:25 UTC       6h Sun 2026-11-29 09:17:10 UTC      7h ago apt-daily.timer                apt-daily.service
+Sun 2026-11-29 23:11:00 UTC       6h Sat 2026-11-28 23:11:00 UTC     17h ago update-notifier-download.timer update-notifier-download.service
+Sun 2026-11-29 23:29:30 UTC       7h Sat 2026-11-28 23:29:30 UTC     16h ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Mon 2026-11-30 00:00:00 UTC       7h Sun 2026-11-29 00:00:00 UTC     16h ago dpkg-db-backup.timer           dpkg-db-backup.service
+Mon 2026-11-30 00:00:00 UTC       7h Sun 2026-11-29 00:00:00 UTC     16h ago logrotate.timer                logrotate.service
+Mon 2026-11-30 00:07:00 UTC       7h Sun 2026-11-29 00:07:00 UTC     16h ago sysstat-summary.timer          sysstat-summary.service
+Mon 2026-11-30 00:44:27 UTC       8h Mon 2026-11-23 00:24:00 UTC  6 days ago fstrim.timer                   fstrim.service
+Mon 2026-11-30 01:21:03 UTC       9h Sun 2026-11-29 05:15:48 UTC     11h ago man-db.timer                   man-db.service
+Mon 2026-11-30 06:21:45 UTC      14h Sun 2026-11-29 06:17:00 UTC     10h ago apt-daily-upgrade.timer        apt-daily-upgrade.service
+Mon 2026-11-30 10:46:12 UTC      18h Sun 2026-11-29 16:17:43 UTC 2min 4s ago motd-news.timer                motd-news.service
+Mon 2026-11-30 18:16:21 UTC 1 day 1h Fri 2026-11-27 14:16:00 UTC  2 days ago update-notifier-motd.timer     update-notifier-motd.service
+Sun 2026-12-06 03:10:42 UTC   6 days Sun 2026-11-29 03:11:00 UTC     13h ago e2scrub_all.timer              e2scrub_all.service
+-                                  - -                                     - apport-autoreport.timer        apport-autoreport.service
+-                                  - -                                     - ua-timer.timer                 ua-timer.service
+
+16 timers listed.

@@ -1,0 +1,5 @@
+<p>-publisher.service.d/90-neg.conf:5: Unknown key name 'BogusKey' in section 'Service', ignoring.
+<p>-cutoff.timer:4: Failed to parse calendar specification, ignoring: not-a-date UTC
+<p>-cutoff.timer: Timer unit lacks value setting. Refusing.
+Unit <p>-cutoff.timer has a bad unit file setting.
+<p>-publisher.service: Failed to create <p>-publisher.service/start: Unit missing-arming.timer not found.

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="9" time="0.125" timestamp="2026-11-21T16:51:47.429608+00:00" hostname="vm"><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_every_service_is_partof_target_with_failure_hook" time="0.001" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_stop_argv_names_target_every_service_and_every_failure_instance" time="0.000" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_restart_policy_is_bounded_and_documented" time="0.000" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_stop_time_budget_fits_the_60s_criterion" time="0.001" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_target_is_not_auto_enabled_on_boot" time="0.000" /><testcase classname="t2drafts.test_group_a_integration_draft" name="test_ba58_operator_stop_everything_names_the_group_a_target" time="0.000" /><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t2_stop_everything_step_uses_rendered_stop_argv" time="0.003"><failure message="TypeError: main() takes 0 positional arguments but 1 was given">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fca02a6f650&gt;
+
+    def test_t2_stop_everything_step_uses_rendered_stop_argv(monkeypatch):
+        """T2: op.py's Group A stop step must execute exactly render_group_a_policy(release).stop_argv."""
+        from services.control.group_a_systemd_policy import render_group_a_policy
+        import importlib
+        try:
+            ctl = importlib.import_module("scripts.run_group_a_ctl")
+        except ModuleNotFoundError:
+            pytest.fail("T2 not implemented: scripts/run_group_a_ctl.py missing")
+        calls = []
+        monkeypatch.setattr(ctl.subprocess, "run", lambda argv, **kw: calls.append(tuple(argv)) or type("R", (), {"returncode": 0, "stdout": b"", "stderr": b""})())
+&gt;       ctl.main(["stop", RELEASE])
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+../t2drafts/test_t1_t5_verification_draft.py:71: TypeError</failure></testcase><testcase classname="t2drafts.test_stop_semantics_and_group_b_draft" name="test_a8_support_unit_failure_semantics[exempt]" time="0.001"><failure message="AssertionError: publisher: OnFailure still targets the propagating failure template&#10;assert ('OnFailure=' in '[Unit]\nPartOf=cbp-group-a-frozen42.target\nJobTimeoutSec=40s\nOnFailure=cbp-group-a-frozen42-failed@cbp-group-a-froz...\nRestartSec=2s\nRestartSteps=3\nRestartMaxDelaySec=12s\nKillMode=control-group\nTimeoutStopSec=20s\nSendSIGKILL=yes\n' and 'cbp-group-a...en42-failed@' not in 'cbp-group-a...sher.service'&#10;  &#10;  'cbp-group-a-frozen42-failed@' is contained here:&#10;[+1 more line; full report in element text]">semantics = 'exempt'
+
+    @pytest.mark.parametrize("semantics", ["exempt", "whole_target"])
+    def test_a8_support_unit_failure_semantics(semantics):
+        """exempt: a support unit's failure instance must NOT be PartOf the target (its failure logs/alerts only);
+        whole_target: as composed today (hook PartOf target). Exactly one of the two must hold after the decision."""
+        p = gap.render_group_a_policy(RELEASE)
+        prefix = p.target.removesuffix(".target")
+        hook = dict(p.files)[f"{prefix}-failed@.service.d/50-group-a-lifecycle.conf"]
+        for comp in SUPPORT:
+            unit = f"{prefix}-{comp}.service"
+            text = _dropin(p, unit)
+            assert f"PartOf={p.target}" in text, "support units must still stop with the target"
+            if semantics == "exempt":
+                # Expected shape after T2 (owner default): support units point at a non-propagating failure instance.
+&gt;               assert "OnFailure=" in text and f"{prefix}-failed@" not in text.split("OnFailure=")[1].split("\n")[0], \
+                    f"{comp}: OnFailure still targets the propagating failure template"
+E               AssertionError: publisher: OnFailure still targets the propagating failure template
+E               assert ('OnFailure=' in '[Unit]\nPartOf=cbp-group-a-frozen42.target\nJobTimeoutSec=40s\nOnFailure=cbp-group-a-frozen42-failed@cbp-group-a-froz...\nRestartSec=2s\nRestartSteps=3\nRestartMaxDelaySec=12s\nKillMode=control-group\nTimeoutStopSec=20s\nSendSIGKILL=yes\n' and 'cbp-group-a...en42-failed@' not in 'cbp-group-a...sher.service'
+E                 
+E                 'cbp-group-a-frozen42-failed@' is contained here:
+E                   cbp-group-a-frozen42-failed@cbp-group-a-frozen42-publisher.service)
+
+../t2drafts/test_stop_semantics_and_group_b_draft.py:30: AssertionError</failure></testcase><testcase classname="t2drafts.test_stop_semantics_and_group_b_draft" name="test_a8_support_unit_failure_semantics[whole_target]" time="0.001" /></testsuite></testsuites>

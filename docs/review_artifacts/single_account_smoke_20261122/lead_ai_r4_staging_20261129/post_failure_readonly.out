@@ -1,0 +1,31 @@
+2026-11-29T16:19:33Z
+OnCalendar=00,12:00:00
+RandomizedDelaySec=12h
+Persistent=true
+NextElapseUSecRealtime=Mon 2026-11-30 10:46:12 UTC
+LastTriggerUSec=Sun 2026-11-29 16:17:43 UTC
+Result=success
+ExecMainStartTimestamp=Sun 2026-11-29 16:17:43 UTC
+ExecMainExitTimestamp=Sun 2026-11-29 16:17:44 UTC
+ActiveState=inactive
+2026-11-28T21:03:18+00:00 ubuntu-4gb-nbg1-3 systemd[1]: motd-news.service: Deactivated successfully.
+2026-11-28T21:03:18+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Finished motd-news.service - Message of the Day.
+2026-11-29T06:20:40+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Starting motd-news.service - Message of the Day...
+2026-11-29T06:20:41+00:00 ubuntu-4gb-nbg1-3 systemd[1]: motd-news.service: Deactivated successfully.
+2026-11-29T06:20:41+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Finished motd-news.service - Message of the Day.
+2026-11-29T16:17:43+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Starting motd-news.service - Message of the Day...
+2026-11-29T16:17:44+00:00 ubuntu-4gb-nbg1-3 systemd[1]: motd-news.service: Deactivated successfully.
+2026-11-29T16:17:44+00:00 ubuntu-4gb-nbg1-3 systemd[1]: Finished motd-news.service - Message of the Day.
+---
+0
+ls: cannot access '/srv/cryptkeep-smoke/releases/sm261129d01': No such file or directory
+drwx------  5 root root    4096 2026-11-28T01:21:21Z cbp-drill-sm261129d01-arm64-isolated-incoming
+-rw-------  1 root root 5741814 2026-11-28T01:21:37Z cbp-drill-sm261129d01-ledger.tsv
+-rw-------  1 root root   33256 2026-11-28T01:21:39Z cbp-drill-sm261129d01-receipt.log
+-rw-------  1 root root 5735781 2026-11-29T16:17:43Z cbp-drill-sm261129d01-recovery-r1-ledger.tsv
+-rw-------  1 root root   25213 2026-11-29T16:17:43Z cbp-drill-sm261129d01-recovery-r1-receipt.log
+drwx------  4 root root    4096 2026-11-28T03:20:25Z cbp-drill-sm261129d01-recovery-r3-incoming
+drwx------  4 root root    4096 2026-11-29T16:15:50Z cbp-drill-sm261129d01-recovery-r4-incoming
+602837cd-e44d-4443-a664-cffa34255c2a
+b0a16a1bc1fd5cddcb6982bc373c6783108bb770dbd312d2a7e73868b836066b  /root/cbp-drill-sm261129d01-recovery-r1-ledger.tsv
+74fdcbb635d116ada9f2a340cde98f028a8d51159ae127a3c547289c9682e45f  /root/cbp-drill-sm261129d01-recovery-r1-receipt.log

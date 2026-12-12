@@ -1,0 +1,12 @@
+== negative byte
+FAIL manifest bytes == rendered bytes (all 14) | ['/etc/systemd/system/cbp-smoke-sm261126a7d9-cutoff.service']
+FAIL stored sha256 == sha256(stored bytes) | ['/etc/systemd/system/cbp-smoke-sm261126a7d9-cutoff.service']
+RESULT FAIL 14/16
+== negative extra-path
+FAIL manifest has 14 entries, unique paths | 15 entries, 15 unique
+FAIL generated set == manifest set | gen 14; only-gen []; only-manifest ['/etc/systemd/system/cbp-smoke-sm261126a7d9-breakout-default-btc-x.service.d/80-cutoff.conf']
+RESULT FAIL 14/16
+== negative cutoff-time
+FAIL timer OnCalendar == manifest cutoff_utc | ['OnCalendar=2026-12-02 11:58:00 UTC'] vs cutoff_utc 2026-12-02T11:59:00Z
+FAIL cutoff == earliest_start + 23h58m
+RESULT FAIL 14/16

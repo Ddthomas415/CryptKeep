@@ -1,0 +1,51 @@
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1, 2], "matched": true, "phase": "baseline", "role": "stop", "status": 2, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "stop"}
+{"event": "RULE_PUBLISHED", "filename": "49-cbp-smoke-sm261129d01-stop.rules", "sha256": "8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [0], "matched": true, "phase": "load", "role": "stop", "status": 0, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "stop"}
+{"event": "RULE_LOAD_VERIFIED", "evidence": "same subject and request changes from nonallow to allow"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [0], "matched": true, "phase": "matrix", "role": "stop", "status": 0, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "start"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "restart"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": null}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "unknown"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": false, "phase": "matrix", "role": "paper", "status": 2, "stderr": [], "stdout": ["{\"type\": \"(bba{ss})\", \"data\": [[false, true, {}]], \"redacted_fields\": 2}"], "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [0], "matched": true, "phase": "matrix", "role": "stop", "status": 0, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "verb": "start"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "verb": "restart"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "verb": null}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "verb": "unknown"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": false, "phase": "matrix", "role": "paper", "status": 2, "stderr": [], "stdout": ["{\"type\": \"(bba{ss})\", \"data\": [[false, true, {}]], \"redacted_fields\": 2}"], "unit": "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [0], "matched": true, "phase": "matrix", "role": "stop", "status": 0, "unit": "cbp-smoke-sm261129d01-publisher.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-publisher.service", "verb": "start"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-publisher.service", "verb": "restart"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-publisher.service", "verb": null}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-publisher.service", "verb": "unknown"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": false, "phase": "matrix", "role": "paper", "status": 2, "stderr": [], "stdout": ["{\"type\": \"(bba{ss})\", \"data\": [[false, true, {}]], \"redacted_fields\": 2}"], "unit": "cbp-smoke-sm261129d01-publisher.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [0], "matched": true, "phase": "matrix", "role": "stop", "status": 0, "unit": "cbp-smoke-sm261129d01-rules-refresh.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.service", "verb": "start"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.service", "verb": "restart"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.service", "verb": null}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.service", "verb": "unknown"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": false, "phase": "matrix", "role": "paper", "status": 2, "stderr": [], "stdout": ["{\"type\": \"(bba{ss})\", \"data\": [[false, true, {}]], \"redacted_fields\": 2}"], "unit": "cbp-smoke-sm261129d01-rules-refresh.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [0], "matched": true, "phase": "matrix", "role": "stop", "status": 0, "unit": "cbp-smoke-sm261129d01-rules-refresh.timer", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.timer", "verb": "start"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.timer", "verb": "restart"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.timer", "verb": null}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-rules-refresh.timer", "verb": "unknown"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": false, "phase": "matrix", "role": "paper", "status": 2, "stderr": [], "stdout": ["{\"type\": \"(bba{ss})\", \"data\": [[false, true, {}]], \"redacted_fields\": 2}"], "unit": "cbp-smoke-sm261129d01-rules-refresh.timer", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [0], "matched": true, "phase": "matrix", "role": "stop", "status": 0, "unit": "cbp-smoke-sm261129d01.target", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01.target", "verb": "start"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01.target", "verb": "restart"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01.target", "verb": null}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01.target", "verb": "unknown"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": false, "phase": "matrix", "role": "paper", "status": 2, "stderr": [], "stdout": ["{\"type\": \"(bba{ss})\", \"data\": [[false, true, {}]], \"redacted_fields\": 2}"], "unit": "cbp-smoke-sm261129d01.target", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-cutoff.timer", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "cbp-smoke-sm261129d01-cutoff.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "ssh.service", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": null, "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": "unknown", "verb": "stop"}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [1], "matched": true, "phase": "matrix", "role": "stop", "status": 1, "unit": null, "verb": null}
+{"event": "MATRIX_RESULT", "matched": 36, "total": 42}
+{"clean": true, "event": "RULE_CLEANUP", "watched_path_present": false}
+{"client_rc": 0, "event": "AUTH_CHECK", "expected": [2], "matched": true, "phase": "after_cleanup", "role": "stop", "status": 2, "unit": "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "verb": "stop"}
+{"event": "RULE_UNLOAD_VERIFIED"}
+{"event": "RULE_ONLY_STOP", "reason": "permission matrix did not pass"}

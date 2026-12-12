@@ -1,0 +1,7 @@
+Claude entrypoint probe (T4 review), patched tree, temporary CBP_STATE_DIR, corrupt user.yaml ("paper_trading: [")
+command: python -B scripts/run_paper_engine.py run
+exit code: 1
+last lines:
+    raise _config_load_error(CONFIG_PATH, type(e).__name__) from None
+services.admin.config_editor.ConfigLoadError: config_load_failed:/tmp/tmp.st0YI7Ce9P/runtime/config/user.yaml:ParserError
+data/ and runtime/locks/: empty

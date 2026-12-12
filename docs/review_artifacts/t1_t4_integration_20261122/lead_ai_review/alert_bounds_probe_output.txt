@@ -1,0 +1,18 @@
+== i1
+    body = protocol.summary_body(release, epoch, allf, h, protocol.ALL_HEALTH)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/i1/services/alerts/group_a_summary_protocol.py", line 178, in summary_body
+    raise ValueError("invalid_group_a_summary")
+ValueError: invalid_group_a_summary
+== i2
+account rules 10 x accounts 9 = 90 ; host 3 ; T2 codes 2 ; total 95
+rules_refresh codes present: []
+max body bytes 17617 cap 24576; headroom 6959
+114 (one extra): refused invalid_group_a_summary
+unknown code: refused invalid_group_a_summary_finding
+== iint
+account rules 12 x accounts 9 = 108 ; host 3 ; T2 codes 2 ; total 113
+rules_refresh codes present: ['rules_refresh_failing', 'rules_refresh_stale']
+max body bytes 20665 cap 24576; headroom 3911
+114 (one extra): refused invalid_group_a_summary
+unknown code: refused invalid_group_a_summary_finding

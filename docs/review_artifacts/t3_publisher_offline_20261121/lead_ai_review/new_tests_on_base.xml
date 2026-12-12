@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="7" time="0.582" timestamp="2026-11-22T01:08:27.160627+00:00" hostname="vm"><testcase classname="tests.test_t3_publisher_failures" name="test_delayed_response_not_fresh[True]" time="0.001"><failure message="AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1d269c980&gt;
+batch = True
+
+    @pytest.mark.parametrize("batch", [True, False])
+    def test_delayed_response_not_fresh(markets, monkeypatch, batch):
+        clock = [1700000000.]
+        calls = []
+        class Exchange:
+            has = {"fetchTickers": batch}
+            def fetch_tickers(self, symbols):
+                clock[0] += 6
+                return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
+            def fetch_ticker(self, symbol):
+                if symbol == quotes.MARKETS[-1]:
+                    clock[0] += 6
+                return {"symbol": symbol, "bid": 1., "ask": 1.01}
+            def close(self):
+                calls.append("close")
+        def make(*args, timeout, **kwargs):
+            calls.append(timeout)
+            return Exchange()
+        monkeypatch.setattr(publisher, "make_exchange", make)
+        monkeypatch.setattr(publisher.time, "time", lambda: clock[0])
+&gt;       with publisher.publisher_session(quiet=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'
+
+tests/test_t3_publisher_failures.py:34: AttributeError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_delayed_response_not_fresh[False]" time="0.000"><failure message="AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1d26aecc0&gt;
+batch = False
+
+    @pytest.mark.parametrize("batch", [True, False])
+    def test_delayed_response_not_fresh(markets, monkeypatch, batch):
+        clock = [1700000000.]
+        calls = []
+        class Exchange:
+            has = {"fetchTickers": batch}
+            def fetch_tickers(self, symbols):
+                clock[0] += 6
+                return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
+            def fetch_ticker(self, symbol):
+                if symbol == quotes.MARKETS[-1]:
+                    clock[0] += 6
+                return {"symbol": symbol, "bid": 1., "ask": 1.01}
+            def close(self):
+                calls.append("close")
+        def make(*args, timeout, **kwargs):
+            calls.append(timeout)
+            return Exchange()
+        monkeypatch.setattr(publisher, "make_exchange", make)
+        monkeypatch.setattr(publisher.time, "time", lambda: clock[0])
+&gt;       with publisher.publisher_session(quiet=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'
+
+tests/test_t3_publisher_failures.py:34: AttributeError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_constructor_and_rate_limit_recover_without_request_fanout" time="0.000"><failure message="AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1d269edb0&gt;
+
+    def test_constructor_and_rate_limit_recover_without_request_fanout(markets, monkeypatch):
+        attempts, closed = [], []
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                if len(attempts) == 2:
+                    raise RuntimeError("429")
+                return {s: {"symbol": s, "bid": 1., "ask": 1.01} for s in symbols}
+            def fetch_ticker(self, symbol):
+                pytest.fail("rate-limited batch must not fan out")
+            def close(self):
+                closed.append(True)
+        def make(*args, **kwargs):
+            attempts.append(True)
+            if len(attempts) == 1:
+                raise OSError("constructor failed")
+            return Exchange()
+        monkeypatch.setattr(publisher, "make_exchange", make)
+&gt;       with publisher.publisher_session():
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'services.market_data.system_status_publisher' has no attribute 'publisher_session'
+
+tests/test_t3_publisher_failures.py:60: AttributeError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_four_io_failures_reset_then_five_exit" time="0.006"><failure message="assert 1 == 10&#10; +  where 1 = len([1])">tmp_path = PosixPath('/tmp/pytest-of-t1rev/pytest-19/test_four_io_failures_reset_th0')
+markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1d269c4a0&gt;
+
+    def test_four_io_failures_reset_then_five_exit(tmp_path, markets, monkeypatch):
+        from scripts import run_group_a_quote_publisher as cli
+        root = tmp_path / "publisher"
+        for name in ("locks", "snapshots"):
+            (root / "runtime" / name).mkdir(parents=True)
+        monkeypatch.setenv("CBP_STATE_DIR", str(root))
+        monkeypatch.setattr(cli, "Path", lambda unused: root)
+        calls = []
+        def publish(*args, **kwargs):
+            calls.append(1)
+            if len(calls) != 5:
+                raise PermissionError("read-only")
+        monkeypatch.setattr(cli, "publish_once", publish)
+        monkeypatch.setattr(cli.time, "sleep", lambda _: None)
+        assert cli.main(["frozen42"]) == 1
+&gt;       assert len(calls) == 10
+E       assert 1 == 10
+E        +  where 1 = len([1])
+
+tests/test_t3_publisher_failures.py:82: AssertionError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_verified_fallback_requests_only_missing_symbols[False]" time="0.344"><failure message="AssertionError: assert [] == ['ETH/USD', 'SOL/USD']&#10;  &#10;  Right contains 2 more items, first extra item: 'ETH/USD'&#10;  Use -v to get more diff">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1d2673c20&gt;
+unsupported = False
+
+    @pytest.mark.parametrize("unsupported", [False, True])
+    def test_verified_fallback_requests_only_missing_symbols(markets, monkeypatch, unsupported):
+        from ccxt.base.errors import NotSupported
+        requested = []
+        def tick(s):
+            return {"symbol": s, "bid": 2., "ask": 2.01}
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                if unsupported:
+                    raise NotSupported("batch not supported")
+                return {symbols[0]: tick(symbols[0])}
+            def fetch_ticker(self, symbol):
+                requested.append(symbol)
+                return tick(symbol)
+        monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+        result = publisher.fetch_status()
+&gt;       assert requested == list(quotes.MARKETS if unsupported else quotes.MARKETS[1:])
+E       AssertionError: assert [] == ['ETH/USD', 'SOL/USD']
+E         
+E         Right contains 2 more items, first extra item: 'ETH/USD'
+E         Use -v to get more diff
+
+tests/test_t3_publisher_failures.py:101: AssertionError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_verified_fallback_requests_only_missing_symbols[True]" time="0.001"><failure message="AssertionError: assert [] == ['BTC/USD', '...D', 'SOL/USD']&#10;  &#10;  Right contains 3 more items, first extra item: 'BTC/USD'&#10;  Use -v to get more diff">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1d2673890&gt;
+unsupported = True
+
+    @pytest.mark.parametrize("unsupported", [False, True])
+    def test_verified_fallback_requests_only_missing_symbols(markets, monkeypatch, unsupported):
+        from ccxt.base.errors import NotSupported
+        requested = []
+        def tick(s):
+            return {"symbol": s, "bid": 2., "ask": 2.01}
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                if unsupported:
+                    raise NotSupported("batch not supported")
+                return {symbols[0]: tick(symbols[0])}
+            def fetch_ticker(self, symbol):
+                requested.append(symbol)
+                return tick(symbol)
+        monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+        result = publisher.fetch_status()
+&gt;       assert requested == list(quotes.MARKETS if unsupported else quotes.MARKETS[1:])
+E       AssertionError: assert [] == ['BTC/USD', '...D', 'SOL/USD']
+E         
+E         Right contains 3 more items, first extra item: 'BTC/USD'
+E         Use -v to get more diff
+
+tests/test_t3_publisher_failures.py:101: AssertionError</failure></testcase><testcase classname="tests.test_t3_publisher_failures" name="test_malformed_batch_row_does_not_hide_other_markets" time="0.001"><failure message="AssertionError: assert [] == ['ETH/USD', 'SOL/USD']&#10;  &#10;  Right contains 2 more items, first extra item: 'ETH/USD'&#10;  Use -v to get more diff">markets = None
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1cfc467b0&gt;
+
+    def test_malformed_batch_row_does_not_hide_other_markets(markets, monkeypatch):
+        class Exchange:
+            def fetch_tickers(self, symbols):
+                data = {s: {"symbol": s, "bid": 2., "ask": 2.01} for s in symbols}
+                data[symbols[0]]["timestamp"] = "invalid"
+                return data
+        monkeypatch.setattr(publisher, "make_exchange", lambda *a, **k: Exchange())
+        result = publisher.fetch_status()
+&gt;       assert [r["symbol"] for r in result["ticks"]] == list(quotes.MARKETS[1:])
+E       AssertionError: assert [] == ['ETH/USD', 'SOL/USD']
+E         
+E         Right contains 2 more items, first extra item: 'ETH/USD'
+E         Use -v to get more diff
+
+tests/test_t3_publisher_failures.py:113: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,18 @@
+=== sb
+full mode, nine accounts: ok = True accounts = <9 ok> | fetch calls = ['BTC-USD', 'BTC-USD', 'BTC-USD', 'ETH-USD', 'ETH-USD', 'ETH-USD', 'SOL-USD', 'SOL-USD', 'SOL-USD'] | dirs changed = ['breakout-default-btc', 'breakout-default-eth', 'breakout-default-sol', 'ema-cross-default-btc', 'ema-cross-default-eth', 'ema-cross-default-sol', 'mean-reversion-default-btc', 'mean-reversion-default-eth', 'mean-reversion-default-sol', 'support']
+full-group composition digest over 3 releases x 2 users: b147458e56719a99b4318984d06b361761dd249c04c205d3ae80405ae2ccee48
+T2 stop_argv for release smoke001: units 46 | any cbp-smoke unit: False | first: cbp-group-a-smoke001.target
+=== sp
+smoke mode, all nine account dirs present: result accounts = {'breakout-default-btc': 'ok'} | fetch calls = ['BTC-USD'] | top-level dirs changed = ['breakout-default-btc', 'support']
+smoke mode, BTC dir missing: {'raised': 'ValueError', 'msg': 'existing_state_directory_required'} | fetch calls = [] | dirs changed = []
+full mode, nine accounts: ok = True accounts = <9 ok> | fetch calls = ['BTC-USD', 'BTC-USD', 'BTC-USD', 'ETH-USD', 'ETH-USD', 'ETH-USD', 'SOL-USD', 'SOL-USD', 'SOL-USD'] | dirs changed = ['breakout-default-btc', 'breakout-default-eth', 'breakout-default-sol', 'ema-cross-default-btc', 'ema-cross-default-eth', 'ema-cross-default-sol', 'mean-reversion-default-btc', 'mean-reversion-default-eth', 'mean-reversion-default-sol', 'support']
+full-group composition digest over 3 releases x 2 users: b147458e56719a99b4318984d06b361761dd249c04c205d3ae80405ae2ccee48
+T2 stop_argv for release smoke001: units 46 | any cbp-smoke unit: False | first: cbp-group-a-smoke001.target
+smoke units: 6 | dangling unit refs: []
+  <p>-breakout-default-btc-paper.service: JobTimeoutSec=40 TimeoutStopSec=20 Restart=['no'] OnFailure=False
+  <p>-breakout-default-btc-strategy.service: JobTimeoutSec=40 TimeoutStopSec=20 Restart=['no'] OnFailure=False
+  <p>-publisher.service: JobTimeoutSec=40 TimeoutStopSec=20 Restart=['no'] OnFailure=False
+  <p>-rules-refresh.service: JobTimeoutSec=- TimeoutStopSec=20 Restart=- OnFailure=False
+  <p>-rules-refresh.timer: JobTimeoutSec=40 TimeoutStopSec=- Restart=- OnFailure=False
+  <p>.target: JobTimeoutSec=40 TimeoutStopSec=- Restart=- OnFailure=False
+render_smoke accepts any valid release string (no full-group collision guard)

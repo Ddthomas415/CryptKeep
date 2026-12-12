@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.310" timestamp="2026-11-22T01:37:29.548548+00:00" hostname="vm"><testcase classname="t4probe.test_t4_reload_probe_20261122" name="test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger" time="0.084"><failure message="Failed: DID NOT RAISE ConfigLoadError">tmp_path = PosixPath('/tmp/pytest-of-t1rev/pytest-27/test_t4_paper_engine_refuses_c0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f1d0442e690&gt;
+
+    def test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger(tmp_path, monkeypatch):
+        """T4 / BA-60: a corrupt user.yaml must raise ConfigLoadError before initialize_account runs."""
+        monkeypatch.setenv("CBP_STATE_DIR", str(tmp_path))
+        cfg_dir = tmp_path / "runtime" / "config"; cfg_dir.mkdir(parents=True)
+        (cfg_dir / "user.yaml").write_text("paper_trading: [unclosed\n")
+        (tmp_path / "data").mkdir()
+        from services.admin.config_editor import ConfigLoadError
+        import importlib
+        import services.os.app_paths as ap
+        importlib.reload(ap)
+        import services.admin.config_editor as ce
+        importlib.reload(ce)
+        import services.execution.paper_engine as pe
+        importlib.reload(pe)
+        assert ConfigLoadError is not ce.ConfigLoadError
+&gt;       with pytest.raises(ce.ConfigLoadError):
+E       Failed: DID NOT RAISE ConfigLoadError
+
+../t4probe/test_t4_reload_probe_20261122.py:18: Failed</failure></testcase></testsuite></testsuites>

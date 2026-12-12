@@ -1,0 +1,18 @@
+host=ubuntu-4gb-nbg1-3 utc=2026-11-29T15:29:06Z euid=0
+polkitd=124-2ubuntu1.24.04.4
+rule_absent=yes
+smoke_units=0 smoke_unit_files=0 smoke_jobs=0
+r3_sums=7a83d8047c31a1695055bcb74bb9693f8301b237989cc15c375283fff06fc8fa
+r3_files=ok
+lock_dir=root:root:700
+subject user=cbp-ga-paper uid=996 uids=996 996 996 996
+probe user=cbp-ga-paper unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=stop rc=2
+probe user=cbp-ga-paper unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service verb=stop rc=2
+probe user=cbp-ga-paper unit=cbp-smoke-sm261129d01-publisher.service verb=stop rc=2
+probe user=cbp-ga-paper unit=cbp-smoke-sm261129d01-rules-refresh.service verb=stop rc=2
+probe user=cbp-ga-paper unit=cbp-smoke-sm261129d01-rules-refresh.timer verb=stop rc=2
+probe user=cbp-ga-paper unit=cbp-smoke-sm261129d01.target verb=stop rc=2
+subject user=cbp-smoke-stop uid=995 uids=995 995 995 995
+probe user=cbp-smoke-stop unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=stop rc=2
+DONE utc=2026-11-29T15:29:08Z
+exit 0

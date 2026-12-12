@@ -1,0 +1,4 @@
+no record: (True, 'stage:paper')
+safe_degraded record: (False, 'stage:safe_degraded — strategy acct2 is in safe_degraded mode; promote before running')
+corrupt record: (True, 'stage:paper')
+unknown stage value: (False, 'kernel_check_failed:ValueError')

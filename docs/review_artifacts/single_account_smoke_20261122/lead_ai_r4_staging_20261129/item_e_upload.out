@@ -1,0 +1,8 @@
+digest=fd64788615d9fa43a8321058272557d2e9a7c4c0cd2382d8ab493d5da846c41b
+host_item_e_ok
+600 root:root README.md
+600 root:root SHA256SUMS
+600 root:root emergency_stop.sh
+600 root:root test_emergency_stop.py
+syntax_ok
+2026-11-29T16:40:01Z

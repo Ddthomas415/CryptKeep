@@ -1,0 +1,462 @@
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: ['sysstat-collect.timer']
+timers due within 420 s: none
+2026-11-29T16:30:04.707Z timer-quiet window confirmed after 420s: no systemd timer elapses in the next 420 s
+2026-11-29T16:30:05.236Z preflight OK: host, window, R4 47 files, empty queue, no rule, no smoke unit files
+2026-11-29T16:30:05.272Z archived prior attempt 602837cd-e44d-4443-a664-cffa34255c2a byte-for-byte to /root/cbp-drill-sm261129d01-recovery-r4-incoming/prior-attempt-602837cd-e44d-4443-a664-cffa34255c2a
+2026-11-29T16:30:05.281Z running accepted complete_inactive.sh (R4) once
+Local target compatible: Linux ARM64, CPython 3.12.3, glibc >= 2.34
+('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin'])
+('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin'])
+('group', ['cbp-ga-paper', 'x', '987', ''])
+('group', ['cbp-smoke-stop', 'x', '986', ''])
+('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])
+Original Stage 1 receipts, locked identities, and flat paper state match.
+2026-11-29T16:30:11Z recovery preflight OK; original receipts, identities and flat state are read-only
+2026-11-29T16:31:39Z RECOVERY RELEASE COMPLETE; release 9071974664fcc49d1286908dfe083910e0c95f2b943971ec23cbe50cfbbef28e; venv 771857087ee26c78fa3c4fbd33ae4352d45e5443b08852b6ddceb1e85f73afa9; no accounts or state written
+('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin'])
+('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin'])
+('group', ['cbp-ga-paper', 'x', '987', ''])
+('group', ['cbp-smoke-stop', 'x', '986', ''])
+('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])
+RULE_PUBLISHED_ATOMIC /etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules sha256=8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a mode=0644 links=1
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.Id="cbp-smoke-sm261129d01-breakout-default-btc-paper.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.After=["cbp-smoke-sm261129d01-cutoff.timer", "systemd-journald.socket", "sysinit.target", "system.slice", "basic.target", "systemd-tmpfiles-setup.service", "tmp.mount", "-.mount"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.Type="exec"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc", "CBP_COMPONENT_VENUE=coinbase", "CBP_COMPONENT_SYMBOLS=BTC/USD", "CBP_LOG_COMPONENT=paper", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_paper_engine.py", "run"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.Id="cbp-smoke-sm261129d01-breakout-default-btc-strategy.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.After=["basic.target", "system.slice", "cbp-smoke-sm261129d01-cutoff.timer", "systemd-tmpfiles-setup.service", "systemd-journald.socket", "sysinit.target", "-.mount", "tmp.mount"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.Type="exec"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc", "CBP_COMPONENT_VENUE=coinbase", "CBP_COMPONENT_SYMBOLS=BTC/USD", "CBP_LOG_COMPONENT=strategy", "CBP_STRATEGY_NAME=breakout_donchian", "CBP_STRATEGY_ID=breakout_donchian", "CBP_STRATEGY_PRESET=breakout_default", "CBP_STRATEGY_SIGNAL_SOURCE=public_ohlcv_1h", "CBP_CAPTURE_RUNNER_DECISIONS=1", "CBP_CAPTURE_GROUP_A_FETCH_HEALTH=1", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_strategy_runner.py", "run"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.Id="cbp-smoke-sm261129d01-cutoff.service"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.service"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.DropInPaths=[]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-cutoff.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-cutoff.service Service.Type="oneshot"
+manager cbp-smoke-sm261129d01-cutoff.service Service.User="cbp-smoke-stop"
+manager cbp-smoke-sm261129d01-cutoff.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-cutoff.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-cutoff.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-cutoff.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-cutoff.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStartEx=[["/usr/bin/systemctl", ["/usr/bin/systemctl", "--system", "--no-ask-password", "stop", "--", "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "cbp-smoke-sm261129d01-publisher.service", "cbp-smoke-sm261129d01-rules-refresh.service", "cbp-smoke-sm261129d01-rules-refresh.timer", "cbp-smoke-sm261129d01.target"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.RefuseManualStart=true
+manager cbp-smoke-sm261129d01-cutoff.service Unit.TriggeredBy=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.Description="Stop only this paper smoke release"
+manager cbp-smoke-sm261129d01-cutoff.service Service.CapabilityBoundingSet=0
+manager cbp-smoke-sm261129d01-cutoff.service Service.TimeoutStartUSec=75000000
+manager cbp-smoke-sm261129d01-cutoff.service Service.StandardOutput="journal"
+manager cbp-smoke-sm261129d01-cutoff.service Service.StandardError="journal"
+manager cbp-smoke-sm261129d01-cutoff.service Service.RemainAfterExit=false
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecCondition=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStartPre=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStartPost=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecReload=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStop=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStopPost=[]
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.Id="cbp-smoke-sm261129d01-cutoff.timer"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.timer"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.DropInPaths=[]
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.Triggers=["cbp-smoke-sm261129d01-cutoff.service"]
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.Unit="cbp-smoke-sm261129d01-cutoff.service"
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.TimersMonotonic=[]
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.TimersCalendar=[["OnCalendar", "2026-11-30 11:58:00 UTC", 0]]
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.Description="Frozen single-account paper cutoff"
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.AccuracyUSec=1000000
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.RandomizedDelayUSec=0
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.Persistent=true
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.RemainAfterElapse=false
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.OnClockChange=false
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.OnTimezoneChange=false
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.WakeSystem=false
+manager cbp-smoke-sm261129d01-publisher.service Unit.Id="cbp-smoke-sm261129d01-publisher.service"
+manager cbp-smoke-sm261129d01-publisher.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-publisher.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-publisher.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-publisher.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service"
+manager cbp-smoke-sm261129d01-publisher.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-publisher.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-publisher.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-publisher.service Unit.After=["system.slice", "basic.target", "systemd-tmpfiles-setup.service", "-.mount", "tmp.mount", "sysinit.target", "cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-publisher.service Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-publisher.service Service.Type="exec"
+manager cbp-smoke-sm261129d01-publisher.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-publisher.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-publisher.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-publisher.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-publisher.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-publisher.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-publisher.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher", "CBP_COMPONENT_VENUE=coinbase", "CBP_COMPONENT_SYMBOLS=BTC/USD,ETH/USD,SOL/USD", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_group_a_quote_publisher.py", "sm261129d01", "--smoke-btc"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.Id="cbp-smoke-sm261129d01-rules-refresh.service"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.After=["systemd-journald.socket", "cbp-smoke-sm261129d01-cutoff.timer", "cbp-smoke-sm261129d01.target", "system.slice", "cbp-smoke-sm261129d01-rules-refresh.timer", "tmp.mount", "sysinit.target", "basic.target", "-.mount", "systemd-tmpfiles-setup.service"]
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.Requisite=["cbp-smoke-sm261129d01.target", "cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.Type="oneshot"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-I", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_group_a_rules_refresh.py", "sm261129d01", "--smoke-btc"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.Id="cbp-smoke-sm261129d01-rules-refresh.timer"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.After=["cbp-smoke-sm261129d01-cutoff.timer", "sysinit.target"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.Triggers=["cbp-smoke-sm261129d01-rules-refresh.service"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Timer.Unit="cbp-smoke-sm261129d01-rules-refresh.service"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Timer.TimersMonotonic=[["OnUnitActiveUSec", 7200000000, 0], ["OnActiveUSec", 120000000, 0]]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Timer.TimersCalendar=[]
+manager cbp-smoke-sm261129d01.target Unit.Id="cbp-smoke-sm261129d01.target"
+manager cbp-smoke-sm261129d01.target Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01.target Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01.target Unit.SubState="dead"
+manager cbp-smoke-sm261129d01.target Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01.target"
+manager cbp-smoke-sm261129d01.target Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01.target.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01.target Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01.target Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01.target Unit.After=["cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "cbp-smoke-sm261129d01-publisher.service", "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "cbp-smoke-sm261129d01-cutoff.timer", "cbp-smoke-sm261129d01-rules-refresh.timer"]
+manager cbp-smoke-sm261129d01.target Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=stop rc=0 allow
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=start rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=restart rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=None rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=unknown rc=1 deny
+pkcheck 1789580,2019883624,996 unit=cbp-smoke-sm261129d01-breakout-default-btc-paper.service verb=stop rc=2 challenge (noninteractive nonauthorization)
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service verb=stop rc=0 allow
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service verb=start rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service verb=restart rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service verb=None rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service verb=unknown rc=1 deny
+pkcheck 1789580,2019883624,996 unit=cbp-smoke-sm261129d01-breakout-default-btc-strategy.service verb=stop rc=2 challenge (noninteractive nonauthorization)
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-publisher.service verb=stop rc=0 allow
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-publisher.service verb=start rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-publisher.service verb=restart rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-publisher.service verb=None rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-publisher.service verb=unknown rc=1 deny
+pkcheck 1789580,2019883624,996 unit=cbp-smoke-sm261129d01-publisher.service verb=stop rc=2 challenge (noninteractive nonauthorization)
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.service verb=stop rc=0 allow
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.service verb=start rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.service verb=restart rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.service verb=None rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.service verb=unknown rc=1 deny
+pkcheck 1789580,2019883624,996 unit=cbp-smoke-sm261129d01-rules-refresh.service verb=stop rc=2 challenge (noninteractive nonauthorization)
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.timer verb=stop rc=0 allow
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.timer verb=start rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.timer verb=restart rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.timer verb=None rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-rules-refresh.timer verb=unknown rc=1 deny
+pkcheck 1789580,2019883624,996 unit=cbp-smoke-sm261129d01-rules-refresh.timer verb=stop rc=2 challenge (noninteractive nonauthorization)
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01.target verb=stop rc=0 allow
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01.target verb=start rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01.target verb=restart rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01.target verb=None rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01.target verb=unknown rc=1 deny
+pkcheck 1789580,2019883624,996 unit=cbp-smoke-sm261129d01.target verb=stop rc=2 challenge (noninteractive nonauthorization)
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-cutoff.timer verb=stop rc=1 deny
+pkcheck 1789579,2019883624,995 unit=cbp-smoke-sm261129d01-cutoff.service verb=stop rc=1 deny
+pkcheck 1789579,2019883624,995 unit=ssh.service verb=stop rc=1 deny
+pkcheck 1789579,2019883624,995 unit=None verb=stop rc=1 deny
+pkcheck 1789579,2019883624,995 unit=unknown verb=stop rc=1 deny
+pkcheck 1789579,2019883624,995 unit=None verb=None rc=1 deny
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.Id="cbp-smoke-sm261129d01-breakout-default-btc-paper.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.After=["-.mount", "systemd-journald.socket", "basic.target", "system.slice", "sysinit.target", "cbp-smoke-sm261129d01-cutoff.timer", "tmp.mount", "systemd-tmpfiles-setup.service"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.Type="exec"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-paper.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc", "CBP_COMPONENT_VENUE=coinbase", "CBP_COMPONENT_SYMBOLS=BTC/USD", "CBP_LOG_COMPONENT=paper", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_paper_engine.py", "run"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.Id="cbp-smoke-sm261129d01-breakout-default-btc-strategy.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.After=["system.slice", "-.mount", "tmp.mount", "systemd-journald.socket", "cbp-smoke-sm261129d01-cutoff.timer", "systemd-tmpfiles-setup.service", "basic.target", "sysinit.target"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.Type="exec"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-breakout-default-btc-strategy.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/breakout-default-btc", "CBP_COMPONENT_VENUE=coinbase", "CBP_COMPONENT_SYMBOLS=BTC/USD", "CBP_LOG_COMPONENT=strategy", "CBP_STRATEGY_NAME=breakout_donchian", "CBP_STRATEGY_ID=breakout_donchian", "CBP_STRATEGY_PRESET=breakout_default", "CBP_STRATEGY_SIGNAL_SOURCE=public_ohlcv_1h", "CBP_CAPTURE_RUNNER_DECISIONS=1", "CBP_CAPTURE_GROUP_A_FETCH_HEALTH=1", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_strategy_runner.py", "run"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.Id="cbp-smoke-sm261129d01-cutoff.service"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.service"
+manager cbp-smoke-sm261129d01-cutoff.service Unit.DropInPaths=[]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-cutoff.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-cutoff.service Service.Type="oneshot"
+manager cbp-smoke-sm261129d01-cutoff.service Service.User="cbp-smoke-stop"
+manager cbp-smoke-sm261129d01-cutoff.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-cutoff.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-cutoff.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-cutoff.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-cutoff.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStartEx=[["/usr/bin/systemctl", ["/usr/bin/systemctl", "--system", "--no-ask-password", "stop", "--", "cbp-smoke-sm261129d01-breakout-default-btc-paper.service", "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "cbp-smoke-sm261129d01-publisher.service", "cbp-smoke-sm261129d01-rules-refresh.service", "cbp-smoke-sm261129d01-rules-refresh.timer", "cbp-smoke-sm261129d01.target"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.RefuseManualStart=true
+manager cbp-smoke-sm261129d01-cutoff.service Unit.TriggeredBy=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-cutoff.service Unit.Description="Stop only this paper smoke release"
+manager cbp-smoke-sm261129d01-cutoff.service Service.CapabilityBoundingSet=0
+manager cbp-smoke-sm261129d01-cutoff.service Service.TimeoutStartUSec=75000000
+manager cbp-smoke-sm261129d01-cutoff.service Service.StandardOutput="journal"
+manager cbp-smoke-sm261129d01-cutoff.service Service.StandardError="journal"
+manager cbp-smoke-sm261129d01-cutoff.service Service.RemainAfterExit=false
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecCondition=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStartPre=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStartPost=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecReload=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStop=[]
+manager cbp-smoke-sm261129d01-cutoff.service Service.ExecStopPost=[]
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.Id="cbp-smoke-sm261129d01-cutoff.timer"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.timer"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.DropInPaths=[]
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.Triggers=["cbp-smoke-sm261129d01-cutoff.service"]
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.Unit="cbp-smoke-sm261129d01-cutoff.service"
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.TimersMonotonic=[]
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.TimersCalendar=[["OnCalendar", "2026-11-30 11:58:00 UTC", 0]]
+manager cbp-smoke-sm261129d01-cutoff.timer Unit.Description="Frozen single-account paper cutoff"
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.AccuracyUSec=1000000
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.RandomizedDelayUSec=0
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.Persistent=true
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.RemainAfterElapse=false
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.OnClockChange=false
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.OnTimezoneChange=false
+manager cbp-smoke-sm261129d01-cutoff.timer Timer.WakeSystem=false
+manager cbp-smoke-sm261129d01-publisher.service Unit.Id="cbp-smoke-sm261129d01-publisher.service"
+manager cbp-smoke-sm261129d01-publisher.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-publisher.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-publisher.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-publisher.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service"
+manager cbp-smoke-sm261129d01-publisher.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-publisher.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-publisher.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-publisher.service Unit.After=["sysinit.target", "basic.target", "systemd-tmpfiles-setup.service", "system.slice", "-.mount", "cbp-smoke-sm261129d01-cutoff.timer", "tmp.mount"]
+manager cbp-smoke-sm261129d01-publisher.service Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-publisher.service Service.Type="exec"
+manager cbp-smoke-sm261129d01-publisher.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-publisher.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-publisher.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-publisher.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-publisher.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-publisher.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-publisher.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "CBP_STATE_DIR=/srv/cryptkeep-smoke/state/sm261129d01/support/publisher", "CBP_COMPONENT_VENUE=coinbase", "CBP_COMPONENT_SYMBOLS=BTC/USD,ETH/USD,SOL/USD", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_group_a_quote_publisher.py", "sm261129d01", "--smoke-btc"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.Id="cbp-smoke-sm261129d01-rules-refresh.service"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.After=["system.slice", "tmp.mount", "cbp-smoke-sm261129d01-cutoff.timer", "sysinit.target", "basic.target", "cbp-smoke-sm261129d01.target", "cbp-smoke-sm261129d01-rules-refresh.timer", "systemd-journald.socket", "-.mount", "systemd-tmpfiles-setup.service"]
+manager cbp-smoke-sm261129d01-rules-refresh.service Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer", "cbp-smoke-sm261129d01.target"]
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.Type="oneshot"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.User="cbp-ga-paper"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.Restart="no"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.ProtectSystem="strict"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.ProtectHome="yes"
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.NoNewPrivileges=true
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.PrivateTmp=true
+manager cbp-smoke-sm261129d01-rules-refresh.service Service.ExecStartEx=[["/usr/bin/env", ["/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "/srv/cryptkeep-smoke/releases/sm261129d01/.venv/bin/python", "-I", "-B", "/srv/cryptkeep-smoke/releases/sm261129d01/scripts/run_group_a_rules_refresh.py", "sm261129d01", "--smoke-btc"], [], 0, 0, 0, 0, 0, 0, 0]]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.Id="cbp-smoke-sm261129d01-rules-refresh.timer"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.SubState="dead"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.After=["sysinit.target", "cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Unit.Triggers=["cbp-smoke-sm261129d01-rules-refresh.service"]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Timer.Unit="cbp-smoke-sm261129d01-rules-refresh.service"
+manager cbp-smoke-sm261129d01-rules-refresh.timer Timer.TimersMonotonic=[["OnUnitActiveUSec", 7200000000, 0], ["OnActiveUSec", 120000000, 0]]
+manager cbp-smoke-sm261129d01-rules-refresh.timer Timer.TimersCalendar=[]
+manager cbp-smoke-sm261129d01.target Unit.Id="cbp-smoke-sm261129d01.target"
+manager cbp-smoke-sm261129d01.target Unit.LoadState="loaded"
+manager cbp-smoke-sm261129d01.target Unit.ActiveState="inactive"
+manager cbp-smoke-sm261129d01.target Unit.SubState="dead"
+manager cbp-smoke-sm261129d01.target Unit.FragmentPath="/etc/systemd/system/cbp-smoke-sm261129d01.target"
+manager cbp-smoke-sm261129d01.target Unit.DropInPaths=["/etc/systemd/system/cbp-smoke-sm261129d01.target.d/80-cutoff.conf"]
+manager cbp-smoke-sm261129d01.target Unit.NeedDaemonReload=false
+manager cbp-smoke-sm261129d01.target Unit.UnitFileState="static"
+manager cbp-smoke-sm261129d01.target Unit.After=["cbp-smoke-sm261129d01-publisher.service", "cbp-smoke-sm261129d01-breakout-default-btc-strategy.service", "cbp-smoke-sm261129d01-rules-refresh.timer", "cbp-smoke-sm261129d01-cutoff.timer", "cbp-smoke-sm261129d01-breakout-default-btc-paper.service"]
+manager cbp-smoke-sm261129d01.target Unit.Requisite=["cbp-smoke-sm261129d01-cutoff.timer"]
+Policy sample only; not a proof of absence of broader grants.
+2026-11-29T16:32:01Z STAGE2 COMPLETE: inactive definitions and sampled policy outcomes only; no stop or timer firing tested
+1a351443c39af9a056d003e4575b3813d8776274ac2744072b5704d82e0f26a8  /root/cbp-drill-sm261129d01-recovery-r1-ledger.tsv
+57bc170d20203f20de1a31114ae321abfb858774dcd3688c332abae66aa135a7  /root/cbp-drill-sm261129d01-recovery-r1-receipt.log
+INACTIVE_STAGING_PASS eight_static_inactive=yes timers_armed=no staged_user_processes=no
+2026-11-29T16:32:02.065Z complete_inactive exit 0
+2026-11-29T16:32:02.067Z postflight (read-only):
+cbp-smoke-sm261129d01-breakout-default-btc-paper.service    static          -
+cbp-smoke-sm261129d01-breakout-default-btc-strategy.service static          -
+cbp-smoke-sm261129d01-cutoff.service                        static          -
+cbp-smoke-sm261129d01-publisher.service                     static          -
+cbp-smoke-sm261129d01-rules-refresh.service                 static          -
+cbp-smoke-sm261129d01.target                                static          -
+cbp-smoke-sm261129d01-cutoff.timer                          static          -
+cbp-smoke-sm261129d01-rules-refresh.timer                   static          -
+jobs=[] timers=[0]
+/etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules root:root 644 1 905
+8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a  /etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules
+no hidden temp rule files
+2026-11-29T16:17:43+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 5 rules
+2026-11-29T16:17:53+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 4 rules
+2026-11-29T16:31:57+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 5 rules
+2026-11-29T16:31:57+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 5 rules
+user_procs=0

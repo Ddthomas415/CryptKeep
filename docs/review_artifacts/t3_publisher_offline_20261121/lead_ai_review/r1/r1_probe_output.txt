@@ -1,0 +1,22 @@
+=== t3r
+tree: /opt/t3r
+A RequestTimeout on BTC fallback poll1: published=[] tick_ts_offset_from_poll_start_s={} snapshot_offset_s=0.0 venue_ok=False
+A RequestTimeout on BTC fallback: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+B BadSymbol on BTC fallback poll1: published=[] tick_ts_offset_from_poll_start_s={} snapshot_offset_s=0.0 venue_ok=False
+B BadSymbol on BTC fallback: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+F no extra request: BTC+ETH missing, BTC fallback fails poll1: published=[] tick_ts_offset_from_poll_start_s={} snapshot_offset_s=0.0 venue_ok=False
+F no extra request: BTC+ETH missing, BTC fallback fails: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+G timestamps: batch 1.0 s, failing BTC fallback 1.5 s poll1: published=[] tick_ts_offset_from_poll_start_s={} snapshot_offset_s=0.0 venue_ok=False
+G timestamps: batch 1.0 s, failing BTC fallback 1.5 s: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+H one session, 2 polls: poll1 published=[] poll2 published=['BTC/USD', 'ETH/USD', 'SOL/USD'] calls=[(1, 'batch'), (1, 'single:BTC/USD'), (2, 'batch')] clients_made=2 closed=[1, 2]
+=== t3r1
+tree: /opt/t3r1
+A RequestTimeout on BTC fallback poll1: published=['ETH/USD', 'SOL/USD'] tick_ts_offset_from_poll_start_s={'ETH/USD': 0.0, 'SOL/USD': 0.0} snapshot_offset_s=0.0 venue_ok=True
+A RequestTimeout on BTC fallback: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+B BadSymbol on BTC fallback poll1: published=['ETH/USD', 'SOL/USD'] tick_ts_offset_from_poll_start_s={'ETH/USD': 0.0, 'SOL/USD': 0.0} snapshot_offset_s=0.0 venue_ok=True
+B BadSymbol on BTC fallback: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+F no extra request: BTC+ETH missing, BTC fallback fails poll1: published=['SOL/USD'] tick_ts_offset_from_poll_start_s={'SOL/USD': 0.0} snapshot_offset_s=0.0 venue_ok=True
+F no extra request: BTC+ETH missing, BTC fallback fails: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+G timestamps: batch 1.0 s, failing BTC fallback 1.5 s poll1: published=['ETH/USD', 'SOL/USD'] tick_ts_offset_from_poll_start_s={'ETH/USD': 0.0, 'SOL/USD': 0.0} snapshot_offset_s=0.0 venue_ok=True
+G timestamps: batch 1.0 s, failing BTC fallback 1.5 s: calls=[(1, 'batch'), (1, 'single:BTC/USD')] clients_made=1 closed=[1]
+H one session, 2 polls: poll1 published=['ETH/USD', 'SOL/USD'] poll2 published=['BTC/USD', 'ETH/USD', 'SOL/USD'] calls=[(1, 'batch'), (1, 'single:BTC/USD'), (2, 'batch')] clients_made=2 closed=[1, 2]

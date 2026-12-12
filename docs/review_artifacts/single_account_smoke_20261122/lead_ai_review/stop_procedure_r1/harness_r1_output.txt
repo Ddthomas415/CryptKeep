@@ -1,0 +1,26 @@
+== orig
+  [clean: all six inactive, no jobs] RC=0 token=- stderr_failed=-
+  [crashed strategy (failed), no jobs] RC=1 token=- stderr_failed=-
+  [last refresh exited 1 (failed), no jobs] RC=1 token=- stderr_failed=-
+  [two failed units] RC=1 token=- stderr_failed=-
+  [failed strategy + pending stop job on it] RC=1 token=- stderr_failed=-
+  [failed strategy + pending start job on refresh] RC=1 token=- stderr_failed=-
+  [inactive + pending stop job] RC=1 token=- stderr_failed=-
+  [failed strategy, publisher deactivating] RC=1 token=- stderr_failed=-
+  [failed target unit, rest inactive] RC=1 token=- stderr_failed=-
+  [one unit not-found] RC=1 token=- stderr_failed=-
+  [manager unreachable] RC=1 token=- stderr_failed=-
+  [unrelated full-group job only] RC=0 token=- stderr_failed=-
+== r1
+  [clean: all six inactive, no jobs] RC=0 token=['ALL_INACTIVE'] stderr_failed=-
+  [crashed strategy (failed), no jobs] RC=0 token=['FAILED_PRESENT'] stderr_failed=['<p>-breakout-default-btc-strategy.service']
+  [last refresh exited 1 (failed), no jobs] RC=0 token=['FAILED_PRESENT'] stderr_failed=['<p>-rules-refresh.service']
+  [two failed units] RC=0 token=['FAILED_PRESENT'] stderr_failed=['<p>-breakout-default-btc-strategy.service', '<p>-breakout-default-btc-paper.service']
+  [failed strategy + pending stop job on it] RC=1 token=- stderr_failed=['<p>-breakout-default-btc-strategy.service']
+  [failed strategy + pending start job on refresh] RC=1 token=- stderr_failed=['<p>-breakout-default-btc-strategy.service']
+  [inactive + pending stop job] RC=1 token=- stderr_failed=-
+  [failed strategy, publisher deactivating] RC=1 token=- stderr_failed=['<p>-breakout-default-btc-strategy.service']
+  [failed target unit, rest inactive] RC=0 token=['FAILED_PRESENT'] stderr_failed=['<p>.target']
+  [one unit not-found] RC=1 token=- stderr_failed=-
+  [manager unreachable] RC=1 token=- stderr_failed=-
+  [unrelated full-group job only] RC=0 token=['ALL_INACTIVE'] stderr_failed=-

@@ -1,0 +1,17 @@
+PASS manifest has 14 entries, unique paths | 14 entries, 14 unique
+PASS generated set == manifest set | gen 14; only-gen []; only-manifest []
+PASS manifest bytes == rendered bytes (all 14) | []
+PASS stored sha256 == sha256(stored bytes) | []
+PASS stored sha256 == sha256(rendered bytes)
+PASS base roster: 6 units | cbp-smoke-sm261126a7d9-breakout-default-btc-paper.service cbp-smoke-sm261126a7d9-breakout-default-btc-strategy.service cbp-smoke-sm261126a7d9-publisher.service cbp-smoke-sm261126a7d9-rules-refresh.service cbp-smoke-sm261126a7d9-rules-refresh.timer cbp-smoke-sm261126a7d9.target
+PASS stop argv head | ['/usr/bin/systemctl', '--system', '--no-ask-password', 'stop', '--']
+PASS stop operands == the six base units, nothing else | cbp-smoke-sm261126a7d9-breakout-default-btc-paper.service cbp-smoke-sm261126a7d9-breakout-default-btc-strategy.service cbp-smoke-sm261126a7d9-publisher.service cbp-smoke-sm261126a7d9-rules-refresh.service cbp-smoke-sm261126a7d9-rules-refresh.timer cbp-smoke-sm261126a7d9.target
+PASS timer OnCalendar == manifest cutoff_utc | ['OnCalendar=2026-12-02 11:58:00 UTC'] vs cutoff_utc 2026-12-02T11:58:00Z
+PASS cutoff == earliest_start + 23h58m
+PASS outer_limit == earliest_start + 24h
+PASS identity in rendered units | ['User=cbp-ga-paper']
+PASS drop-ins on exactly the six
+PASS proposed metadata uniform root:root 0644 (proposal, not renderer output) | [('root:root', '0644')]
+PASS all paths under /etc/systemd/system with release prefix
+PASS release name in manifest == every path
+RESULT PASS 16/16

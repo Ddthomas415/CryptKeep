@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="19" time="1.040" timestamp="2026-11-22T07:45:51.881326+00:00" hostname="vm"><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_every_service_is_partof_target_with_failure_hook" time="0.001" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_stop_argv_names_target_every_service_and_every_failure_instance" time="0.000" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_restart_policy_is_bounded_and_documented" time="0.000" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_stop_time_budget_fits_the_60s_criterion" time="0.000" /><testcase classname="t2drafts.test_stop_controls_unit_graph_draft" name="test_target_is_not_auto_enabled_on_boot" time="0.000" /><testcase classname="t2drafts.test_group_a_integration_draft" name="test_ba58_operator_stop_everything_names_the_group_a_target" time="0.000" /><testcase classname="t2drafts.test_group_a_integration_draft" name="test_blocker1_group_a_roster_has_a_market_rules_refresh_role" time="0.001" /><testcase classname="t2drafts.test_group_a_integration_draft" name="test_ba57_publisher_loop_survives_one_publish_io_error" time="0.014" /><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t1_transport_failure_keeps_valid_row" time="0.514" /><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t1_product_inactive_is_written_fail_closed" time="0.009" /><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t2_stop_everything_step_uses_rendered_stop_argv" time="0.002"><failure message="TypeError: main() takes 0 positional arguments but 1 was given">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fc7c63d15e0&gt;
+
+    def test_t2_stop_everything_step_uses_rendered_stop_argv(monkeypatch):
+        """T2: op.py's Group A stop step must execute exactly render_group_a_policy(release).stop_argv."""
+        from services.control.group_a_systemd_policy import render_group_a_policy
+        import importlib
+        try:
+            ctl = importlib.import_module("scripts.run_group_a_ctl")
+        except ModuleNotFoundError:
+            pytest.fail("T2 not implemented: scripts/run_group_a_ctl.py missing")
+        calls = []
+        monkeypatch.setattr(ctl.subprocess, "run", lambda argv, **kw: calls.append(tuple(argv)) or type("R", (), {"returncode": 0, "stdout": b"", "stderr": b""})())
+&gt;       ctl.main(["stop", RELEASE])
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+../t2drafts/test_t1_t5_verification_draft.py:71: TypeError</failure></testcase><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t3_publish_once_writes_no_stdout_under_group_a_entrypoint" time="0.061" /><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t3_snapshot_marks_stale_when_one_fetch_is_slow" time="0.001" /><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger" time="0.052"><failure message="services.admin.config_editor.ConfigLoadError: config_load_failed:/tmp/pytest-of-t1rev/pytest-31/test_t4_paper_engine_refuses_c0/runtime/config/user.yaml:ParserError">tmp_path = PosixPath('/tmp/pytest-of-t1rev/pytest-31/test_t4_paper_engine_refuses_c0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fc7c62ebe00&gt;
+
+    def test_t4_paper_engine_refuses_corrupt_profile_without_initialising_ledger(tmp_path, monkeypatch):
+        """T4 / BA-60: a corrupt user.yaml must raise ConfigLoadError before initialize_account runs."""
+        monkeypatch.setenv("CBP_STATE_DIR", str(tmp_path))
+        cfg_dir = tmp_path / "runtime" / "config"; cfg_dir.mkdir(parents=True)
+        (cfg_dir / "user.yaml").write_text("paper_trading: [unclosed\n")
+        (tmp_path / "data").mkdir()
+        from services.admin.config_editor import ConfigLoadError
+        import importlib
+        import services.os.app_paths as ap
+        importlib.reload(ap)
+        import services.admin.config_editor as ce
+        importlib.reload(ce)
+        import services.execution.paper_engine as pe
+        importlib.reload(pe)
+        with pytest.raises(ConfigLoadError):
+&gt;           pe.PaperEngine()
+
+../t2drafts/test_t1_t5_verification_draft.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/execution/paper_engine.py:113: in __init__
+    self.cfg = _cfg()
+               ^^^^^^
+services/execution/paper_engine.py:84: in _cfg
+    cfg = load_user_yaml()
+          ^^^^^^^^^^^^^^^^
+services/admin/config_editor.py:48: in load_required_paper_profile
+    return load_user_yaml(strict=True, require_file=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+strict = True, require_file = True
+
+    def load_user_yaml(*, strict: bool = False, require_file: bool = False) -&gt; Dict[str, Any]:
+        try:
+            with CONFIG_PATH.open("r", encoding="utf-8") as f:
+                data = yaml.safe_load(f)
+                if isinstance(data, dict):
+                    return data
+                if strict:
+                    raise _config_load_error(CONFIG_PATH, "not_mapping")
+                return {}
+        except ConfigLoadError:
+            raise
+        except FileNotFoundError:
+            if require_file:
+                raise _config_load_error(CONFIG_PATH, "missing") from None
+            return {}
+        except Exception as e:
+            if require_file:
+&gt;               raise _config_load_error(CONFIG_PATH, type(e).__name__) from None
+E               services.admin.config_editor.ConfigLoadError: config_load_failed:/tmp/pytest-of-t1rev/pytest-31/test_t4_paper_engine_refuses_c0/runtime/config/user.yaml:ParserError
+
+services/admin/config_editor.py:39: ConfigLoadError</failure></testcase><testcase classname="t2drafts.test_t1_t5_verification_draft" name="test_t5_prefix_reference_record_replays_and_is_small" time="0.002"><failure message="AssertionError: record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)&#10;assert (False)&#10; +  where False = isinstance([{'complete': True, 'index': 0, 'timestamp': 1793664000000}, {'complete': True, 'index': 1, 'timestamp': 1793667600000...plete': True, 'index': 4, 'timestamp': 1793678400000}, {'complete': True, 'index': 5, 'timestamp': 1793682000000}, ...], dict)">def test_t5_prefix_reference_record_replays_and_is_small():
+        """T5 / BA-59 option C: the demo stream's records, re-encoded with the prefix reference, must replay 100% and be
+        &lt;= 2,900 bytes each. Fails on HEAD because the reader expects the full layout."""
+        from services.strategies.signal_input_capture import iter_runner_records, replay_runner_decision
+        demo = Path("docs/review_artifacts/paper_simulation_r6r9_20261103/offline_cli_demo_corrected")
+        journal = next((demo / "runner_decisions").rglob("*.jsonl"))
+        matched = total = 0
+        for envelope in iter_runner_records(journal, object_directory=demo / "signal_inputs"):
+            payload = envelope["payload"]
+            layout = payload["ohlcv"]
+&gt;           assert isinstance(layout, dict) and layout.get("v") == 3 and {"completed_count", "first_timestamp", "bar_step_ms", "forming"} &lt;= set(layout), \
+                "record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)"
+E           AssertionError: record still carries the v2 list layout (T5 not implemented; schema per t5_option_c_design_20261116.md)
+E           assert (False)
+E            +  where False = isinstance([{'complete': True, 'index': 0, 'timestamp': 1793664000000}, {'complete': True, 'index': 1, 'timestamp': 1793667600000...plete': True, 'index': 4, 'timestamp': 1793678400000}, {'complete': True, 'index': 5, 'timestamp': 1793682000000}, ...], dict)
+
+../t2drafts/test_t1_t5_verification_draft.py:147: AssertionError</failure></testcase><testcase classname="t2drafts.test_stop_semantics_and_group_b_draft" name="test_a8_support_unit_failure_semantics[exempt]" time="0.001"><failure message="AssertionError: publisher: OnFailure still targets the propagating failure template&#10;assert ('OnFailure=' in '[Unit]\nPartOf=cbp-group-a-frozen42.target\nJobTimeoutSec=40s\nOnFailure=cbp-group-a-frozen42-failed@cbp-group-a-froz...=12s\nKillMode=control-group\nTimeoutStopSec=20s\nSendSIGKILL=yes\nLogRateLimitIntervalSec=30s\nLogRateLimitBurst=50\n' and 'cbp-group-a...en42-failed@' not in 'cbp-group-a...sher.service'&#10;  &#10;  'cbp-group-a-frozen42-failed@' is contained here:&#10;[+1 more line; full report in element text]">semantics = 'exempt'
+
+    @pytest.mark.parametrize("semantics", ["exempt", "whole_target"])
+    def test_a8_support_unit_failure_semantics(semantics):
+        """exempt: a support unit's failure instance must NOT be PartOf the target (its failure logs/alerts only);
+        whole_target: as composed today (hook PartOf target). Exactly one of the two must hold after the decision."""
+        p = gap.render_group_a_policy(RELEASE)
+        prefix = p.target.removesuffix(".target")
+        hook = dict(p.files)[f"{prefix}-failed@.service.d/50-group-a-lifecycle.conf"]
+        for comp in SUPPORT:
+            unit = f"{prefix}-{comp}.service"
+            text = _dropin(p, unit)
+            assert f"PartOf={p.target}" in text, "support units must still stop with the target"
+            if semantics == "exempt":
+                # Expected shape after T2 (owner default): support units point at a non-propagating failure instance.
+&gt;               assert "OnFailure=" in text and f"{prefix}-failed@" not in text.split("OnFailure=")[1].split("\n")[0], \
+                    f"{comp}: OnFailure still targets the propagating failure template"
+E               AssertionError: publisher: OnFailure still targets the propagating failure template
+E               assert ('OnFailure=' in '[Unit]\nPartOf=cbp-group-a-frozen42.target\nJobTimeoutSec=40s\nOnFailure=cbp-group-a-frozen42-failed@cbp-group-a-froz...=12s\nKillMode=control-group\nTimeoutStopSec=20s\nSendSIGKILL=yes\nLogRateLimitIntervalSec=30s\nLogRateLimitBurst=50\n' and 'cbp-group-a...en42-failed@' not in 'cbp-group-a...sher.service'
+E                 
+E                 'cbp-group-a-frozen42-failed@' is contained here:
+E                   cbp-group-a-frozen42-failed@cbp-group-a-frozen42-publisher.service)
+
+../t2drafts/test_stop_semantics_and_group_b_draft.py:30: AssertionError</failure></testcase><testcase classname="t2drafts.test_stop_semantics_and_group_b_draft" name="test_a8_support_unit_failure_semantics[whole_target]" time="0.000" /><testcase classname="t2drafts.test_ba65_alternatives_simulated" name="test_ba65_alternative_properties[whole_target]" time="0.000" /><testcase classname="t2drafts.test_ba65_alternatives_simulated" name="test_ba65_alternative_properties[exempt]" time="0.000" /></testsuite></testsuites>

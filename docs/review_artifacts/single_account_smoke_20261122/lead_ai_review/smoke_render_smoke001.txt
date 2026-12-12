@@ -1,0 +1,117 @@
+===== cbp-smoke-smoke001-breakout-default-btc-paper.service
+[Unit]
+PartOf=cbp-smoke-smoke001.target
+JobTimeoutSec=40s
+Description=CryptKeep Group A breakout-default-btc paper
+AssertPathIsDirectory=/srv/cryptkeep/state/smoke001/breakout-default-btc
+AssertPathExists=/srv/cryptkeep/state/smoke001/breakout-default-btc/runtime/config/user.yaml
+
+[Service]
+Type=exec
+User=cbp-ga-paper
+WorkingDirectory=/srv/cryptkeep/releases/smoke001
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+ReadWritePaths=/srv/cryptkeep/state/smoke001/breakout-default-btc
+ReadOnlyPaths=/srv/cryptkeep/state/smoke001/breakout-default-btc/runtime/config/user.yaml
+UnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR
+BindReadOnlyPaths=/srv/cryptkeep/state/smoke001/support/publisher/runtime/snapshots:/srv/cryptkeep/state/smoke001/breakout-default-btc/runtime/snapshots:norbind
+Restart=no
+KillMode=control-group
+TimeoutStopSec=20s
+ExecStart="/usr/bin/env" "-i" "PATH=/usr/bin:/bin" "CBP_STATE_DIR=/srv/cryptkeep/state/smoke001/breakout-default-btc" "CBP_COMPONENT_VENUE=coinbase" "CBP_COMPONENT_SYMBOLS=BTC/USD" "CBP_LOG_COMPONENT=paper" "/srv/cryptkeep/releases/smoke001/.venv/bin/python" "-B" "/srv/cryptkeep/releases/smoke001/scripts/run_paper_engine.py" "run"
+
+===== cbp-smoke-smoke001-breakout-default-btc-strategy.service
+[Unit]
+PartOf=cbp-smoke-smoke001.target
+JobTimeoutSec=40s
+Description=CryptKeep Group A breakout-default-btc strategy
+AssertPathIsDirectory=/srv/cryptkeep/state/smoke001/breakout-default-btc
+AssertPathExists=/srv/cryptkeep/state/smoke001/breakout-default-btc/runtime/config/user.yaml
+
+[Service]
+Type=exec
+User=cbp-ga-paper
+WorkingDirectory=/srv/cryptkeep/releases/smoke001
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+ReadWritePaths=/srv/cryptkeep/state/smoke001/breakout-default-btc
+ReadOnlyPaths=/srv/cryptkeep/state/smoke001/breakout-default-btc/runtime/config/user.yaml
+UnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR
+BindReadOnlyPaths=/srv/cryptkeep/state/smoke001/support/publisher/runtime/snapshots:/srv/cryptkeep/state/smoke001/breakout-default-btc/runtime/snapshots:norbind
+Restart=no
+KillMode=control-group
+TimeoutStopSec=20s
+ExecStart="/usr/bin/env" "-i" "PATH=/usr/bin:/bin" "CBP_STATE_DIR=/srv/cryptkeep/state/smoke001/breakout-default-btc" "CBP_COMPONENT_VENUE=coinbase" "CBP_COMPONENT_SYMBOLS=BTC/USD" "CBP_LOG_COMPONENT=strategy" "CBP_STRATEGY_NAME=breakout_donchian" "CBP_STRATEGY_ID=breakout_donchian" "CBP_STRATEGY_PRESET=breakout_default" "CBP_STRATEGY_SIGNAL_SOURCE=public_ohlcv_1h" "CBP_CAPTURE_RUNNER_DECISIONS=1" "CBP_CAPTURE_GROUP_A_FETCH_HEALTH=1" "/srv/cryptkeep/releases/smoke001/.venv/bin/python" "-B" "/srv/cryptkeep/releases/smoke001/scripts/run_strategy_runner.py" "run"
+
+===== cbp-smoke-smoke001-publisher.service
+[Unit]
+PartOf=cbp-smoke-smoke001.target
+JobTimeoutSec=40s
+Description=CryptKeep Group A public quote publisher
+AssertPathIsDirectory=/srv/cryptkeep/state/smoke001/support/publisher/runtime/snapshots
+AssertPathIsDirectory=/srv/cryptkeep/state/smoke001/support/publisher/runtime/locks
+
+[Service]
+Type=exec
+User=cbp-ga-paper
+WorkingDirectory=/srv/cryptkeep/releases/smoke001
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+StandardOutput=null
+ReadWritePaths=/srv/cryptkeep/state/smoke001/support/publisher/runtime/snapshots /srv/cryptkeep/state/smoke001/support/publisher/runtime/locks
+UnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR
+Restart=no
+KillMode=control-group
+TimeoutStopSec=20s
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=50
+ExecStart="/usr/bin/env" "-i" "PATH=/usr/bin:/bin" "CBP_STATE_DIR=/srv/cryptkeep/state/smoke001/support/publisher" "CBP_COMPONENT_VENUE=coinbase" "CBP_COMPONENT_SYMBOLS=BTC/USD,ETH/USD,SOL/USD" "/srv/cryptkeep/releases/smoke001/.venv/bin/python" "-B" "/srv/cryptkeep/releases/smoke001/scripts/run_group_a_quote_publisher.py" "smoke001"
+
+===== cbp-smoke-smoke001-rules-refresh.service
+[Unit]
+PartOf=cbp-smoke-smoke001.target
+Requisite=cbp-smoke-smoke001.target
+After=cbp-smoke-smoke001.target
+Description=Group A public market rules refresh
+[Service]
+Type=oneshot
+User=cbp-ga-paper
+WorkingDirectory=/srv/cryptkeep/releases/smoke001
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+CapabilityBoundingSet=
+LimitCORE=0
+ReadWritePaths=/srv/cryptkeep/state/smoke001/support/rules_refresh.flock /srv/cryptkeep/state/smoke001/breakout-default-btc/data /srv/cryptkeep/state/smoke001/breakout-default-btc/runtime/status
+UnsetEnvironment=GCONV_PATH GETCONF_DIR GLIBC_TUNABLES HOSTALIASES LD_ASSUME_KERNEL LD_AUDIT LD_BIND_NOT LD_BIND_NOW LD_DEBUG LD_DEBUG_OUTPUT LD_DYNAMIC_WEAK LD_HWCAP_MASK LD_LIBRARY_PATH LD_ORIGIN_PATH LD_PRELOAD LD_PROFILE LD_PROFILE_OUTPUT LD_SHOW_AUXV LD_TRACE_LOADED_OBJECTS LD_TRACE_PRELINKING LD_USE_LOAD_BIAS LD_VERBOSE LD_WARN LD_PREFER_MAP_32BIT_EXEC LOCALDOMAIN LOCPATH MALLOC_ARENA_MAX MALLOC_ARENA_TEST MALLOC_CHECK_ MALLOC_MMAP_MAX_ MALLOC_MMAP_THRESHOLD_ MALLOC_PERTURB_ MALLOC_TOP_PAD_ MALLOC_TRACE MALLOC_TRIM_THRESHOLD_ NIS_PATH NLSPATH RESOLV_HOST_CONF RES_OPTIONS TMPDIR TZDIR
+TimeoutStartSec=90s
+TimeoutStopSec=20s
+ExecStart="/usr/bin/env" "-i" "PATH=/usr/bin:/bin" "/srv/cryptkeep/releases/smoke001/.venv/bin/python" "-I" "-B" "/srv/cryptkeep/releases/smoke001/scripts/run_group_a_rules_refresh.py" "smoke001" "--smoke-btc"
+
+===== cbp-smoke-smoke001-rules-refresh.timer
+[Unit]
+PartOf=cbp-smoke-smoke001.target
+JobTimeoutSec=40s
+[Timer]
+OnActiveSec=2min
+OnUnitActiveSec=2h
+Unit=cbp-smoke-smoke001-rules-refresh.service
+
+===== cbp-smoke-smoke001.target
+[Unit]
+Description=Single-account paper smoke
+Wants=cbp-smoke-smoke001-breakout-default-btc-strategy.service cbp-smoke-smoke001-breakout-default-btc-paper.service cbp-smoke-smoke001-publisher.service cbp-smoke-smoke001-rules-refresh.timer
+JobTimeoutSec=40s
+

@@ -1,0 +1,90 @@
+2026-11-29T16:15:50.831Z preflight OK: host, window, R4 47 files, empty queue, no rule, no smoke unit files
+2026-11-29T16:15:50.864Z archived prior attempt 11532448-bb9d-4413-84b9-5cbc1bea6129 byte-for-byte to /root/cbp-drill-sm261129d01-recovery-r4-incoming/prior-attempt-11532448-bb9d-4413-84b9-5cbc1bea6129
+2026-11-29T16:15:50.873Z running accepted complete_inactive.sh (R4) once
+Local target compatible: Linux ARM64, CPython 3.12.3, glibc >= 2.34
+('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin'])
+('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin'])
+('group', ['cbp-ga-paper', 'x', '987', ''])
+('group', ['cbp-smoke-stop', 'x', '986', ''])
+('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])
+Original Stage 1 receipts, locked identities, and flat paper state match.
+2026-11-29T16:15:56Z recovery preflight OK; original receipts, identities and flat state are read-only
+2026-11-29T16:17:25Z RECOVERY RELEASE COMPLETE; release 9071974664fcc49d1286908dfe083910e0c95f2b943971ec23cbe50cfbbef28e; venv 771857087ee26c78fa3c4fbd33ae4352d45e5443b08852b6ddceb1e85f73afa9; no accounts or state written
+('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin'])
+('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin'])
+('group', ['cbp-ga-paper', 'x', '987', ''])
+('group', ['cbp-smoke-stop', 'x', '986', ''])
+('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])
+RULE_PUBLISHED_ATOMIC /etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules sha256=8bcfbbee6458ab6732cde3a705c4ff65611cc6dc3007ce551de74a7b5495c42a mode=0644 links=1
+Traceback (most recent call last):
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/stage2_verify.py", line 337, in <module>
+    main()
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/stage2_verify.py", line 328, in main
+    manager(m)
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/stage2_verify.py", line 194, in manager
+    equal(ctl("list-jobs").strip(), "", "queued jobs")
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/stage2_verify.py", line 63, in equal
+    need(type(actual) is type(expected) and actual == expected, f"{name}: {actual!r} != {expected!r}")
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/stage2_verify.py", line 40, in need
+    raise ValueError(message)
+ValueError: queued jobs: '4248820 motd-news.service start running' != ''
+INACTIVE_STAGING_STOP exit=1
+/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service
+/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service.d
+/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-paper.service.d/80-cutoff.conf
+/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service
+/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service.d
+/etc/systemd/system/cbp-smoke-sm261129d01-breakout-default-btc-strategy.service.d/80-cutoff.conf
+/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.service
+/etc/systemd/system/cbp-smoke-sm261129d01-cutoff.timer
+/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service
+/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service.d
+/etc/systemd/system/cbp-smoke-sm261129d01-publisher.service.d/80-cutoff.conf
+/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service
+/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service.d
+/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.service.d/80-cutoff.conf
+/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer
+/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer.d
+/etc/systemd/system/cbp-smoke-sm261129d01-rules-refresh.timer.d/80-cutoff.conf
+/etc/systemd/system/cbp-smoke-sm261129d01.target
+/etc/systemd/system/cbp-smoke-sm261129d01.target.d
+/etc/systemd/system/cbp-smoke-sm261129d01.target.d/80-cutoff.conf
+/etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules
+('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin'])
+('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin'])
+('group', ['cbp-ga-paper', 'x', '987', ''])
+('group', ['cbp-smoke-stop', 'x', '986', ''])
+('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])
+('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin'])
+('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin'])
+('group', ['cbp-ga-paper', 'x', '987', ''])
+('group', ['cbp-smoke-stop', 'x', '986', ''])
+('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])
+residual: /srv/cryptkeep-smoke/state/sm261129d01
+Traceback (most recent call last):
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/r2_guard.py", line 602, in <module>
+    inventory(args[0], args[1:])
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/r2_guard.py", line 436, in inventory
+    require(not identity, str(identity))
+  File "/root/cbp-drill-sm261129d01-recovery-r4-incoming/packet/r2_guard.py", line 26, in require
+    raise ValueError(message)
+ValueError: [('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin']), ('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin']), ('group', ['cbp-ga-paper', 'x', '987', '']), ('group', ['cbp-smoke-stop', 'x', '986', '']), ('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])]
+STOP: INCOMPLETE: retained objects/identities or final baseline not established; ledger retained
+REVIEWED_ROLLBACK_EXIT 3
+('passwd', ['cbp-ga-paper', 'x', '996', '987', '', '/nonexistent', '/usr/sbin/nologin'])
+('passwd', ['cbp-smoke-stop', 'x', '995', '986', '', '/nonexistent', '/usr/sbin/nologin'])
+('group', ['cbp-ga-paper', 'x', '987', ''])
+('group', ['cbp-smoke-stop', 'x', '986', ''])
+('group', ['cbp-rs-a4653e91113030a802ec', 'x', '985', ''])
+Original Stage 1 receipts, locked identities, and flat paper state match.
+RETAINED_BASELINE_VERIFIED
+2026-11-29T16:18:16.611Z complete_inactive exit 1
+2026-11-29T16:18:16.613Z postflight (read-only):
+jobs=[] timers=[0]
+stat: cannot statx '/etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules': No such file or directory
+sha256sum: /etc/polkit-1/rules.d/49-cbp-smoke-sm261129d01-stop.rules: No such file or directory
+no hidden temp rule files
+2026-11-29T16:17:43+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 5 rules
+2026-11-29T16:17:43+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 5 rules
+2026-11-29T16:17:53+00:00 ubuntu-4gb-nbg1-3 polkitd[1765334]: Finished loading, compiling and executing 4 rules
+user_procs=0

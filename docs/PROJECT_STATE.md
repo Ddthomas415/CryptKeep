@@ -348,7 +348,7 @@ scope, priorities, security restrictions and live trading.
 **Owner direction 2026-11-15T18:50Z (recorded by the former research AI; owner's words):** "Continue with everything that is safe and within the
 existing authorization. Do not commit, deploy, change live-money settings, rotate credentials, delete data or start commissioning
 without the required approval. But please stop treating the absence of those approvals as a reason to stop all other work."
-The former research AI keeps a continuous queue (`docs/checkpoints/claude_work_queue_20261115.md`) split into: safe to execute independently /
+The former research AI keeps a continuous queue (`docs/checkpoints/lead_ai_work_queue_20261115.md`) split into: safe to execute independently /
 requires code review / requires owner approval / requires the Lead AI / requires server access / blocked externally, and moves to the
 next available task without a new instruction. Explicitly authorised as independent work: repository and architecture audits,
 simulation readiness audit, backlog investigation (the six open items broken into actionable work), integration and regression
