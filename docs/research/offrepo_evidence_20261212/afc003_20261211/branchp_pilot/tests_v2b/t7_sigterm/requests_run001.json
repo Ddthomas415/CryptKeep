@@ -1,0 +1,25 @@
+{
+ "endpoint": "https://eth.drpc.org",
+ "attempts_total": 10,
+ "attempts_by_method": {
+  "eth_getLogs": 10
+ },
+ "success_by_method": {
+  "eth_getLogs": 9
+ },
+ "rpc_error_by_method": {},
+ "http_status": {
+  "429": 1
+ },
+ "rate_limited_429": 1,
+ "transport_failures": 0,
+ "retries": 0,
+ "range_splits": 0,
+ "logs_returned": 0,
+ "cache_hits": 0,
+ "est_credits": 2550,
+ "credit_budget": 0,
+ "started_utc": "2026-12-11T16:06:43.000471+00:00",
+ "finished_utc": "2026-12-11T16:06:50.979943+00:00",
+ "exit_status": 3
+}

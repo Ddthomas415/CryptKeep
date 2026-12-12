@@ -1,0 +1,75 @@
+currencies file: Coinbase /currencies retrieved 2026-10-19T06:02Z (sha256 8de25dcc...), entries 511 status counts Counter({'online': 422, 'delisted': 89})
+archive products after NEAR-1 exclusions: 466 {'ETH_ERC20_DEFAULT': 274, 'NON_ETHEREUM': 190, 'ETH_NATIVE_COIN': 1, 'ETH_CONTRACT_NOT_DEFAULT': 1}
+ETH_ERC20_DEFAULT 274 00 1INCH A8 AAVE ABT ACH ACX AERGO AGLD AI AIOZ ALCX ALEPH ALICE ALLO ALT AMP ANKR ANT APE API3 APR ARKM ARPA ASM AST ATA ATH AUCTION AUDIO AURORA AVT AXS AZTEC BADGER BAL BAND BARD BASED1 BAT
+NON_ETHEREUM 190 2Z ACS ADA AERO AKT ALEO ALGO ALIGN APT ARB ARX ASTER ATOM AVAX AVNT AWE AXL B3 BASECAT BCH BERA BIRB BLAST BLUECHIP BNB BNKR BONK BTC CGLD CHECK CHIP CLANKER COOKIE CORECHAIN COSMOSDYDX CP CTR DASH DATA DBR
+ETH_NATIVE_COIN 1 ETH
+ETH_CONTRACT_NOT_DEFAULT 1 POL
+
+Weekly eligible counts (XSECT-CHAR-1 section 4 rules), first Sunday of each quarter shown:
+date        total  ERC20_default  ETH_contract_not_default  ETH_native  non_ETH  missing
+2020-01-05    13              3                        0           1        9        0
+2020-04-05    14              3                        0           1       10        0
+2020-07-05    17              5                        0           1       11        0
+2020-10-04    18              6                        0           1       11        0
+2021-01-03    23             10                        0           1       12        0
+2021-04-04    29             17                        0           1       11        0
+2021-07-04    35             21                        0           1       13        0
+2021-10-03    55             38                        0           1       16        0
+2022-01-02    84             65                        0           1       18        0
+2022-04-03   111             89                        0           1       21        0
+2022-07-03   134            111                        0           1       22        0
+2022-10-02   123             94                        0           1       28        0
+2023-01-01    99             70                        0           1       28        0
+2023-04-02   128             93                        0           1       34        0
+2023-07-02    98             63                        0           1       34        0
+2023-10-01    87             57                        0           1       29        0
+2024-01-07   192            138                        0           1       53        0
+2024-04-07   211            151                        0           1       59        0
+2024-07-07   171            111                        0           1       59        0
+2024-10-06   167            105                        0           1       61        0
+2025-01-05   224            153                        1           1       69        0
+2025-04-06   195            118                        1           1       75        0
+2025-07-06   172             90                        1           1       80        0
+2025-10-05   196            102                        1           1       92        0
+2026-01-04   173             80                        1           1       91        0
+2026-04-05   160             76                        1           1       82        0
+2026-07-05   162             64                        1           1       96        0
+2026-10-04   190             90                        1           1       98        0
+
+ERC20_default eligible per week by year: min / median / max
+2019 3 3 3 weeks>=30: 0 of 1
+2020 3 5 10 weeks>=30: 0 of 52
+2021 10 21 62 weeks>=30: 21 of 52
+2022 65 100 115 weeks>=30: 52 of 52
+2023 52 73 141 weeks>=30: 53 of 53
+2024 92 127 161 weeks>=30: 52 of 52
+2025 78 119 153 weeks>=30: 52 of 52
+2026 45 80 97 weeks>=30: 41 of 41
+
+ERC20_default bases in archive (incl. excluded stables): 297 ; with >1 supported network on Coinbase: 8
+multi-network examples: CBETH(base/ethereum) DAI(arbitrum/ethereum/optimism) EURC(base/ethereum/solana) GHST(base/ethereum) MATIC(ethereum/polygon) PYUSD(ethereum/solana) USDT(arbitrum/ethereum/polygon/tempo) WBTC(arbitrum/ethereum/optimism)
+RNDR delisted default ethereum nets ['ethereum']
+RENDER online default solana nets ['solana']
+MATIC online default ethereum nets ['ethereum', 'polygon']
+POL online default polygon nets ['ethereum', 'polygon']
+UNI online default ethereum nets ['ethereum']
+AAVE online default ethereum nets ['ethereum']
+CRV online default ethereum nets ['ethereum']
+MKR delisted default ethereum nets ['ethereum']
+SKY online default ethereum nets ['ethereum']
+LINK online default ethereum nets ['ethereum']
+SHIB online default ethereum nets ['ethereum']
+PEPE online default ethereum nets ['ethereum']
+ONDO online default ethereum nets ['ethereum']
+ENA online default ethereum nets ['ethereum']
+PUMP online default solana nets ['solana']
+JTO online default solana nets ['solana']
+W online default solana nets ['solana']
+PYTH online default solana nets ['solana']
+ZRO online default ethereum nets ['ethereum']
+ARB online default arbitrum nets ['arbitrum']
+OP online default optimism nets ['optimism']
+LDO online default ethereum nets ['ethereum']
+EIGEN online default ethereum nets ['ethereum']
+SYRUP online default ethereum nets ['ethereum']
+MPL delisted default ethereum nets ['ethereum']

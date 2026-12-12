@@ -1,0 +1,24 @@
+{
+ "attempt": 1,
+ "body_file": "0053_trades_r0048_a1.body",
+ "bytes": 119687,
+ "cursor": "1170034454",
+ "error": null,
+ "headers": {
+  "cache-control": "public, max-age=5, must-revalidate",
+  "cb-after": "1170033454",
+  "cb-before": "1170034453",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sun, 06 Dec 2026 01:01:43 GMT"
+ },
+ "http_status": 200,
+ "kind": "older",
+ "label": "trades_r0048_a1",
+ "method": "GET",
+ "parsed_ok": true,
+ "receipt_ns": 1796518903307736226,
+ "request_no": 48,
+ "request_ns": 1796518902738622906,
+ "sha256": "4dcb0b5f1d54a09e4849b7c85b554c043d93f2ce3f85a9956c0d68e1e88554a7",
+ "url": "https://api.exchange.coinbase.com/products/BTC-USD/trades?limit=1000&after=1170034454"
+}

@@ -1,0 +1,19 @@
+{
+ "bEIGEN_deploy_block": 19477666,
+ "revesting_entry_at_creation": {
+  "amount": "48934690001100000000000000",
+  "start_utc": "2025-12-25T13:15:59",
+  "cliff_utc": "2026-12-25T13:15:59",
+  "end_utc": "2027-12-25T13:15:59",
+  "revokable": 1
+ },
+ "holder_balance_at_end": "0",
+ "aborted": "terminated",
+ "revoke_events": [
+  {
+   "block": 24140293,
+   "tx": "0xb284ec3cee497a1199f274403eb84b4144b533f9f17748e5b2698609adc32dbc",
+   "data": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000287a52dc46c5234c88c000"
+  }
+ ]
+}

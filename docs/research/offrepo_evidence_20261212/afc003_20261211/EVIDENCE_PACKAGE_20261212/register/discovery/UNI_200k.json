@@ -1,0 +1,318 @@
+{
+ "symbol": "UNI",
+ "token": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+ "window": [
+  10861674,
+  11061673
+ ],
+ "window_minted_supply": 1000000000000000000000000000,
+ "threshold_1pct": 10000000000000000000000000,
+ "hops_run": 4,
+ "frontier_left_untraced": [],
+ "nodes": {
+  "0x41653c7d61609d856f29355e404f310ec4142cfb": {
+   "hop": 0,
+   "received_from_traced": 1000000000000000000000000000,
+   "via": "mint",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 0
+  },
+  "0x090d4613473dee047c3f2706764f49e0821d256e": {
+   "hop": 1,
+   "received_from_traced": 150000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "exact_match",
+    "name": "contracts/MerkleDistributor.sol:MerkleDistributor"
+   },
+   "balance_at_window_end": 28181527259126000000000000
+  },
+  "0x3032ab3fa8c01d786d29dade018d7f2017918e12": {
+   "hop": 1,
+   "received_from_traced": 20000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "StakingRewardsFactory.sol:StakingRewardsFactory"
+   },
+   "balance_at_window_end": 0
+  },
+  "0x3d30b1ab88d487b0f3061f40de76845bec3f1e94": {
+   "hop": 1,
+   "received_from_traced": 43000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "TreasuryVester.sol:TreasuryVester"
+   },
+   "balance_at_window_end": 43000000000000000000000000
+  },
+  "0x4750c43867ef5f89869132eccf19b9b6c4286e1a": {
+   "hop": 1,
+   "received_from_traced": 172000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "TreasuryVester.sol:TreasuryVester"
+   },
+   "balance_at_window_end": 172000000000000000000000000
+  },
+  "0x4b4e140d1f131fdad6fb59c13af796fd194e4135": {
+   "hop": 1,
+   "received_from_traced": 86000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "TreasuryVester.sol:TreasuryVester"
+   },
+   "balance_at_window_end": 86000000000000000000000000
+  },
+  "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca": {
+   "hop": 1,
+   "received_from_traced": 400000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "Proxy.sol:Proxy"
+   },
+   "balance_at_window_end": 224000000000
+  },
+  "0xe3953d9d317b834592ab58ab2c7a6ad22b54075d": {
+   "hop": 1,
+   "received_from_traced": 129000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "TreasuryVester.sol:TreasuryVester"
+   },
+   "balance_at_window_end": 129000000000000000000000000
+  },
+  "0x0d5d0004383b3e208dcceffb8dae28772d341135": {
+   "hop": 2,
+   "received_from_traced": 10000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 10000000000000000000000000
+  },
+  "0x33ead8e168c54a3e3bab3cf109f69e906351db35": {
+   "hop": 2,
+   "received_from_traced": 30000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 20000000000000000000000000
+  },
+  "0x476eb7cfce0a4024147310344b18d8ec9c0ff409": {
+   "hop": 2,
+   "received_from_traced": 10000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 8400000000000000000000000
+  },
+  "0x5518c31f4a22782e5a7046711facf985985530c7": {
+   "hop": 2,
+   "received_from_traced": 30000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 25000000000000000000000000
+  },
+  "0x5c72ab1005be6452c0417cc0b0c4d549fb7ae6e1": {
+   "hop": 2,
+   "received_from_traced": 30000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 20000000000000000000000000
+  },
+  "0x662d905a1795ffdf8cfab0abe670dbff3a9fd247": {
+   "hop": 2,
+   "received_from_traced": 64000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 34000000000000000000000000
+  },
+  "0x7d2d43e63666f45b40316b44212325625dbaeb40": {
+   "hop": 2,
+   "received_from_traced": 15281991040000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 15281991040000000000000000
+  },
+  "0x9f41cecc435101045ea9f41d4ee8c5353f77e5d5": {
+   "hop": 2,
+   "received_from_traced": 39761682193918000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 39761682193918000000000000
+  },
+  "0xa000de4db25a53975ac69c57729a7d69a73c2b5f": {
+   "hop": 2,
+   "received_from_traced": 10000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 9160000000000000000000000
+  },
+  "0xaede09a1b7ab8c4dd18e98bc6bafcae1e184b700": {
+   "hop": 2,
+   "received_from_traced": 10000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 10000000000000000000000000
+  },
+  "0xbac8f2448239f371eb793b83b82945bfac741ae0": {
+   "hop": 2,
+   "received_from_traced": 30000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 30000000000000000000000000
+  },
+  "0x7e88dc82b0a9ee4dc04abf88c7c449804df3f375": {
+   "hop": 3,
+   "received_from_traced": 15000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 15000000000000000000000000
+  },
+  "0x89707bbfddab8f1539720ed9decc853ffe71ec2b": {
+   "hop": 3,
+   "received_from_traced": 10000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 5000000000000000000000000
+  },
+  "0xabd30c384835a010629ce30c17d9eeeb44aad16b": {
+   "hop": 3,
+   "received_from_traced": 10000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 2500000000000000000000000
+  }
+ },
+ "edges_ge_threshold": [
+  {
+   "from": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "to": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "value": 400000000000000000000000000
+  },
+  {
+   "from": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "to": "0x4750c43867ef5f89869132eccf19b9b6c4286e1a",
+   "value": 172000000000000000000000000
+  },
+  {
+   "from": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "to": "0x090d4613473dee047c3f2706764f49e0821d256e",
+   "value": 150000000000000000000000000
+  },
+  {
+   "from": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "to": "0xe3953d9d317b834592ab58ab2c7a6ad22b54075d",
+   "value": 129000000000000000000000000
+  },
+  {
+   "from": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "to": "0x4b4e140d1f131fdad6fb59c13af796fd194e4135",
+   "value": 86000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x662d905a1795ffdf8cfab0abe670dbff3a9fd247",
+   "value": 64000000000000000000000000
+  },
+  {
+   "from": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "to": "0x3d30b1ab88d487b0f3061f40de76845bec3f1e94",
+   "value": 43000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x9f41cecc435101045ea9f41d4ee8c5353f77e5d5",
+   "value": 39761682193918000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x5c72ab1005be6452c0417cc0b0c4d549fb7ae6e1",
+   "value": 30000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x5518c31f4a22782e5a7046711facf985985530c7",
+   "value": 30000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0xbac8f2448239f371eb793b83b82945bfac741ae0",
+   "value": 30000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x33ead8e168c54a3e3bab3cf109f69e906351db35",
+   "value": 30000000000000000000000000
+  },
+  {
+   "from": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "to": "0x3032ab3fa8c01d786d29dade018d7f2017918e12",
+   "value": 20000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x7d2d43e63666f45b40316b44212325625dbaeb40",
+   "value": 15281991040000000000000000
+  },
+  {
+   "from": "0x662d905a1795ffdf8cfab0abe670dbff3a9fd247",
+   "to": "0x7e88dc82b0a9ee4dc04abf88c7c449804df3f375",
+   "value": 15000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0xa000de4db25a53975ac69c57729a7d69a73c2b5f",
+   "value": 10000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x476eb7cfce0a4024147310344b18d8ec9c0ff409",
+   "value": 10000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0xaede09a1b7ab8c4dd18e98bc6bafcae1e184b700",
+   "value": 10000000000000000000000000
+  },
+  {
+   "from": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "to": "0x0d5d0004383b3e208dcceffb8dae28772d341135",
+   "value": 10000000000000000000000000
+  },
+  {
+   "from": "0x5c72ab1005be6452c0417cc0b0c4d549fb7ae6e1",
+   "to": "0x89707bbfddab8f1539720ed9decc853ffe71ec2b",
+   "value": 10000000000000000000000000
+  },
+  {
+   "from": "0x662d905a1795ffdf8cfab0abe670dbff3a9fd247",
+   "to": "0xabd30c384835a010629ce30c17d9eeeb44aad16b",
+   "value": 10000000000000000000000000
+  }
+ ]
+}

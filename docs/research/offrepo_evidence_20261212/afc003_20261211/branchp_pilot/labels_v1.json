@@ -1,0 +1,599 @@
+{
+ "version": "labels_v1",
+ "frozen_utc": "2026-12-11",
+ "rule": "classes from contract-code probes at block 26,531,541, Sourcify verified names, and official docs; traced=True means outflows count as leaving the locked/controlled set",
+ "labels": {
+  "CRV:0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4": {
+   "symbol": "CRV",
+   "address": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "class": "genesis transit (EOA)",
+   "traced": true,
+   "source": "premine recipient, balance 0 at window end",
+   "note": ""
+  },
+  "CRV:0x2a7d59e327759acd5d11a8fb652bf4072d28ac04": {
+   "symbol": "CRV",
+   "address": "0x2a7d59e327759acd5d11a8fb652bf4072d28ac04",
+   "class": "vesting (investors)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": ""
+  },
+  "CRV:0x41df5d28c7e801c4df0ab33421e2ed6ce52d2567": {
+   "symbol": "CRV",
+   "address": "0x41df5d28c7e801c4df0ab33421e2ed6ce52d2567",
+   "class": "vesting (employees)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": ""
+  },
+  "CRV:0x575ccd8e2d300e2377b43478339e364000318e2c": {
+   "symbol": "CRV",
+   "address": "0x575ccd8e2d300e2377b43478339e364000318e2c",
+   "class": "vesting (pre-CRV liquidity providers)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": ""
+  },
+  "CRV:0x679fcb9b33fc4ae10ff4f96caef49c1ae3f8fa67": {
+   "symbol": "CRV",
+   "address": "0x679fcb9b33fc4ae10ff4f96caef49c1ae3f8fa67",
+   "class": "vesting (employees)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": ""
+  },
+  "CRV:0xd2d43555134dc575bf7279f4ba18809645db0f1d": {
+   "symbol": "CRV",
+   "address": "0xd2d43555134dc575bf7279f4ba18809645db0f1d",
+   "class": "vesting (core team)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": ""
+  },
+  "CRV:0xe3997288987e6297ad550a69b31439504f513267": {
+   "symbol": "CRV",
+   "address": "0xe3997288987e6297ad550a69b31439504f513267",
+   "class": "community fund (DAO-controlled, vesting-only distribution)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": ""
+  },
+  "CRV:0xf22995a3ea2c83f6764c711115b23a88411cafdd": {
+   "symbol": "CRV",
+   "address": "0xf22995a3ea2c83f6764c711115b23a88411cafdd",
+   "class": "vesting (investors)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": ""
+  },
+  "EIGEN:0x87787389bb2eb2ec8fe4aa6a2e33d671d925a60f": {
+   "symbol": "EIGEN",
+   "address": "0x87787389bb2eb2ec8fe4aa6a2e33d671d925a60f",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "EIGEN discovery incomplete (window ends before transferability)"
+  },
+  "ENA:0x688ae58ebd684b3c475c81584f976593930ca67f": {
+   "symbol": "ENA",
+   "address": "0x688ae58ebd684b3c475c81584f976593930ca67f",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ENA:0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1": {
+   "symbol": "ENA",
+   "address": "0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ENA:0x61ab3fca8ab46c56f6bb2127357820c79edfc196": {
+   "symbol": "ENA",
+   "address": "0x61ab3fca8ab46c56f6bb2127357820c79edfc196",
+   "class": "transit EOA (Launchpool allocation to exchange)",
+   "traced": true,
+   "source": "EOA; forwarded 300M to 0x28c6",
+   "note": ""
+  },
+  "ENA:0x7b9711916d1fb3b550f67d0c1a5a7f9123de4aee": {
+   "symbol": "ENA",
+   "address": "0x7b9711916d1fb3b550f67d0c1a5a7f9123de4aee",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ENA:0xdedc15fa923d4e147875c63c0a97f85f178dfe96": {
+   "symbol": "ENA",
+   "address": "0xdedc15fa923d4e147875c63c0a97f85f178dfe96",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ENA:0x28c6c06298d514db089934071355e5743bf21d60": {
+   "symbol": "ENA",
+   "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+   "class": "exchange (Binance; Launchpool allocation)",
+   "traced": false,
+   "source": "Binance announcement 2024-03-29: Launchpool 300,000,000 ENA = 2% (amount match); address identity INFERRED",
+   "note": ""
+  },
+  "ENA:0x43cbe9dfe84e2f7451cf2b5caa28f02040e942f5": {
+   "symbol": "ENA",
+   "address": "0x43cbe9dfe84e2f7451cf2b5caa28f02040e942f5",
+   "class": "distributor (merkle airdrop)",
+   "traced": true,
+   "source": "merkleRoot() probe; owner()=0xdedc15fa Safe",
+   "note": ""
+  },
+  "LDO:0xf73a1260d222f447210581ddf212d915c09a3249": {
+   "symbol": "LDO",
+   "address": "0xf73a1260d222f447210581ddf212d915c09a3249",
+   "class": "token manager (Aragon; holds unassigned supply)",
+   "traced": true,
+   "source": "AppProxyUpgradeable + appId probe; genesis mint recipient",
+   "note": ""
+  },
+  "LDO:0x0f89d54b02ca570de82f770d33c7b7cf7b3c3394": {
+   "symbol": "LDO",
+   "address": "0x0f89d54b02ca570de82f770d33c7b7cf7b3c3394",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x1597d19659f3de52abd475f7d2314dcca29359bd": {
+   "symbol": "LDO",
+   "address": "0x1597d19659f3de52abd475f7d2314dcca29359bd",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x1f3813fe7ace2a33585f1438215c7f42832fb7b3": {
+   "symbol": "LDO",
+   "address": "0x1f3813fe7ace2a33585f1438215c7f42832fb7b3",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x3e40d73eb977dc6a537af587d48316fee66e9c8c": {
+   "symbol": "LDO",
+   "address": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+   "class": "treasury (DAO Agent)",
+   "traced": true,
+   "source": "AppProxyUpgradeable + appId probe",
+   "note": ""
+  },
+  "LDO:0x447f95026107aaed7472a0470931e689f51e0e42": {
+   "symbol": "LDO",
+   "address": "0x447f95026107aaed7472a0470931e689f51e0e42",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x58a764028350ab15899fdccafffd3940e602ceea": {
+   "symbol": "LDO",
+   "address": "0x58a764028350ab15899fdccafffd3940e602ceea",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x61c808d82a3ac53231750dadc13c777b59310bd9": {
+   "symbol": "LDO",
+   "address": "0x61c808d82a3ac53231750dadc13c777b59310bd9",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x695c388153bea0fbe3e1c049c149bad3bc917740": {
+   "symbol": "LDO",
+   "address": "0x695c388153bea0fbe3e1c049c149bad3bc917740",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x7ee09c11d6dc9684d6d5a4c6d333e5b9e336bb6c": {
+   "symbol": "LDO",
+   "address": "0x7ee09c11d6dc9684d6d5a4c6d333e5b9e336bb6c",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x8b1674a617f103897fb82ec6b8eb749ba0b9765b": {
+   "symbol": "LDO",
+   "address": "0x8b1674a617f103897fb82ec6b8eb749ba0b9765b",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x8d689476eb446a1fb0065bffac32398ed7f89165": {
+   "symbol": "LDO",
+   "address": "0x8d689476eb446a1fb0065bffac32398ed7f89165",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x91715128a71c9c734cdc20e5edeeea02e72e428e": {
+   "symbol": "LDO",
+   "address": "0x91715128a71c9c734cdc20e5edeeea02e72e428e",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x945755de7eac99008c8c57bda96772d50872168b": {
+   "symbol": "LDO",
+   "address": "0x945755de7eac99008c8c57bda96772d50872168b",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x9849c2c1b73b41aee843a002c332a2d16aaab611": {
+   "symbol": "LDO",
+   "address": "0x9849c2c1b73b41aee843a002c332a2d16aaab611",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0x9bb75183646e2a0dc855498bacd72b769ae6ced3": {
+   "symbol": "LDO",
+   "address": "0x9bb75183646e2a0dc855498bacd72b769ae6ced3",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0xa2dfc431297aee387c05beef507e5335e684fbcd": {
+   "symbol": "LDO",
+   "address": "0xa2dfc431297aee387c05beef507e5335e684fbcd",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0xad4f7415407b83a081a0bee22d05a8fdc18b42da": {
+   "symbol": "LDO",
+   "address": "0xad4f7415407b83a081a0bee22d05a8fdc18b42da",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0xb842afd82d940ff5d8f6ef3399572592ebf182b0": {
+   "symbol": "LDO",
+   "address": "0xb842afd82d940ff5d8f6ef3399572592ebf182b0",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0xb8d83908aab38a159f3da47a59d84db8e1838712": {
+   "symbol": "LDO",
+   "address": "0xb8d83908aab38a159f3da47a59d84db8e1838712",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0xc24da173a250e9ca5c54870639ebe5f88be5102d": {
+   "symbol": "LDO",
+   "address": "0xc24da173a250e9ca5c54870639ebe5f88be5102d",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "LDO:0xfea88380baff95e85305419eb97247981b1a8eee": {
+   "symbol": "LDO",
+   "address": "0xfea88380baff95e85305419eb97247981b1a8eee",
+   "class": "vesting holder (Aragon TokenManager vesting)",
+   "traced": true,
+   "source": "TokenManager.vestingsLengths(holder)=1 at end block",
+   "note": "tokens sit at the holder; outflows = movement after vesting, not the vesting date itself"
+  },
+  "UNI:0x41653c7d61609d856f29355e404f310ec4142cfb": {
+   "symbol": "UNI",
+   "address": "0x41653c7d61609d856f29355e404f310ec4142cfb",
+   "class": "genesis transit (EOA)",
+   "traced": true,
+   "source": "mint recipient, balance 0 at window end",
+   "note": ""
+  },
+  "UNI:0x090d4613473dee047c3f2706764f49e0821d256e": {
+   "symbol": "UNI",
+   "address": "0x090d4613473dee047c3f2706764f49e0821d256e",
+   "class": "distributor (airdrop)",
+   "traced": true,
+   "source": "Sourcify MerkleDistributor + merkleRoot() probe",
+   "note": ""
+  },
+  "UNI:0x3032ab3fa8c01d786d29dade018d7f2017918e12": {
+   "symbol": "UNI",
+   "address": "0x3032ab3fa8c01d786d29dade018d7f2017918e12",
+   "class": "distributor (liquidity mining)",
+   "traced": true,
+   "source": "Sourcify StakingRewardsFactory + rewardsToken()=UNI",
+   "note": ""
+  },
+  "UNI:0x3d30b1ab88d487b0f3061f40de76845bec3f1e94": {
+   "symbol": "UNI",
+   "address": "0x3d30b1ab88d487b0f3061f40de76845bec3f1e94",
+   "class": "vesting (governance treasury, linear)",
+   "traced": true,
+   "source": "Sourcify exact match TreasuryVester + vestingAmount/vestingEnd/recipient() probes",
+   "note": ""
+  },
+  "UNI:0x4750c43867ef5f89869132eccf19b9b6c4286e1a": {
+   "symbol": "UNI",
+   "address": "0x4750c43867ef5f89869132eccf19b9b6c4286e1a",
+   "class": "vesting (governance treasury, linear)",
+   "traced": true,
+   "source": "Sourcify exact match TreasuryVester + vestingAmount/vestingEnd/recipient() probes",
+   "note": ""
+  },
+  "UNI:0x4b4e140d1f131fdad6fb59c13af796fd194e4135": {
+   "symbol": "UNI",
+   "address": "0x4b4e140d1f131fdad6fb59c13af796fd194e4135",
+   "class": "vesting (governance treasury, linear)",
+   "traced": true,
+   "source": "Sourcify exact match TreasuryVester + vestingAmount/vestingEnd/recipient() probes",
+   "note": ""
+  },
+  "UNI:0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca": {
+   "symbol": "UNI",
+   "address": "0x8fdb3816fe10e16aaa9b12b3c4688c873efe2eca",
+   "class": "multisig distributor (1-of-1 Safe proxy)",
+   "traced": true,
+   "source": "getOwners()/getThreshold() probes; 400M = team/investor/advisor share (inferred from amount)",
+   "note": "recipients are EOAs; any contractual lock is off-chain and unobservable"
+  },
+  "UNI:0xe3953d9d317b834592ab58ab2c7a6ad22b54075d": {
+   "symbol": "UNI",
+   "address": "0xe3953d9d317b834592ab58ab2c7a6ad22b54075d",
+   "class": "vesting (governance treasury, linear)",
+   "traced": true,
+   "source": "Sourcify exact match TreasuryVester + vestingAmount/vestingEnd/recipient() probes",
+   "note": ""
+  },
+  "UNI:0x0d5d0004383b3e208dcceffb8dae28772d341135": {
+   "symbol": "UNI",
+   "address": "0x0d5d0004383b3e208dcceffb8dae28772d341135",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x33ead8e168c54a3e3bab3cf109f69e906351db35": {
+   "symbol": "UNI",
+   "address": "0x33ead8e168c54a3e3bab3cf109f69e906351db35",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x476eb7cfce0a4024147310344b18d8ec9c0ff409": {
+   "symbol": "UNI",
+   "address": "0x476eb7cfce0a4024147310344b18d8ec9c0ff409",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x5518c31f4a22782e5a7046711facf985985530c7": {
+   "symbol": "UNI",
+   "address": "0x5518c31f4a22782e5a7046711facf985985530c7",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x5c72ab1005be6452c0417cc0b0c4d549fb7ae6e1": {
+   "symbol": "UNI",
+   "address": "0x5c72ab1005be6452c0417cc0b0c4d549fb7ae6e1",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x662d905a1795ffdf8cfab0abe670dbff3a9fd247": {
+   "symbol": "UNI",
+   "address": "0x662d905a1795ffdf8cfab0abe670dbff3a9fd247",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x7d2d43e63666f45b40316b44212325625dbaeb40": {
+   "symbol": "UNI",
+   "address": "0x7d2d43e63666f45b40316b44212325625dbaeb40",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x9f41cecc435101045ea9f41d4ee8c5353f77e5d5": {
+   "symbol": "UNI",
+   "address": "0x9f41cecc435101045ea9f41d4ee8c5353f77e5d5",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0xa000de4db25a53975ac69c57729a7d69a73c2b5f": {
+   "symbol": "UNI",
+   "address": "0xa000de4db25a53975ac69c57729a7d69a73c2b5f",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0xaede09a1b7ab8c4dd18e98bc6bafcae1e184b700": {
+   "symbol": "UNI",
+   "address": "0xaede09a1b7ab8c4dd18e98bc6bafcae1e184b700",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0xbac8f2448239f371eb793b83b82945bfac741ae0": {
+   "symbol": "UNI",
+   "address": "0xbac8f2448239f371eb793b83b82945bfac741ae0",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x7e88dc82b0a9ee4dc04abf88c7c449804df3f375": {
+   "symbol": "UNI",
+   "address": "0x7e88dc82b0a9ee4dc04abf88c7c449804df3f375",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0x89707bbfddab8f1539720ed9decc853ffe71ec2b": {
+   "symbol": "UNI",
+   "address": "0x89707bbfddab8f1539720ed9decc853ffe71ec2b",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "UNI:0xabd30c384835a010629ce30c17d9eeeb44aad16b": {
+   "symbol": "UNI",
+   "address": "0xabd30c384835a010629ce30c17d9eeeb44aad16b",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code; received >=1% from 0x8fdb Safe",
+   "note": ""
+  },
+  "ZRO:0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3": {
+   "symbol": "ZRO",
+   "address": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ZRO:0x0ec5a4cc632a230995f8262181fb4c10f63817e6": {
+   "symbol": "ZRO",
+   "address": "0x0ec5a4cc632a230995f8262181fb4c10f63817e6",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ZRO:0x1d4a12a09c293b816bff3625abda3ae07dee19f5": {
+   "symbol": "ZRO",
+   "address": "0x1d4a12a09c293b816bff3625abda3ae07dee19f5",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code",
+   "note": ""
+  },
+  "ZRO:0x744dbc48d11415ec5cb2f78609dea5e1e738da24": {
+   "symbol": "ZRO",
+   "address": "0x744dbc48d11415ec5cb2f78609dea5e1e738da24",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ZRO:0x7a55f90137b9a40ae2f2d99ee9a1f818b2cb7868": {
+   "symbol": "ZRO",
+   "address": "0x7a55f90137b9a40ae2f2d99ee9a1f818b2cb7868",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ZRO:0x806f68bb6ce8f3100d4745c8b13b36e4f40d8431": {
+   "symbol": "ZRO",
+   "address": "0x806f68bb6ce8f3100d4745c8b13b36e4f40d8431",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ZRO:0x8f6449530606a9efddac42e05612427ddeba449c": {
+   "symbol": "ZRO",
+   "address": "0x8f6449530606a9efddac42e05612427ddeba449c",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ZRO:0xb5061abdce22ae6e7e731ec022bfd3503ca2d633": {
+   "symbol": "ZRO",
+   "address": "0xb5061abdce22ae6e7e731ec022bfd3503ca2d633",
+   "class": "multisig allocation holder (Safe)",
+   "traced": true,
+   "source": "Sourcify GnosisSafeProxy + getOwners/getThreshold probes",
+   "note": "allocation purpose not sourced"
+  },
+  "ZRO:0xd59ef7fe057d42c3ea6c8ffe9be618ec1d1f42e2": {
+   "symbol": "ZRO",
+   "address": "0xd59ef7fe057d42c3ea6c8ffe9be618ec1d1f42e2",
+   "class": "UNRESOLVED (contract, unverified source, no probe matched)",
+   "traced": true,
+   "source": "probes all empty/reverted",
+   "note": ""
+  },
+  "ZRO:0x637ca60dfb4d3acbd2ba65aaed9c6ca564bbf7bf": {
+   "symbol": "ZRO",
+   "address": "0x637ca60dfb4d3acbd2ba65aaed9c6ca564bbf7bf",
+   "class": "UNRESOLVED (contract, unverified source, no probe matched)",
+   "traced": true,
+   "source": "probes all empty/reverted",
+   "note": ""
+  },
+  "ZRO:0x7120a4a55df33f7022bbb2cc0dee3eb936574ba4": {
+   "symbol": "ZRO",
+   "address": "0x7120a4a55df33f7022bbb2cc0dee3eb936574ba4",
+   "class": "bridged out (OFT send burns on Ethereum)",
+   "traced": false,
+   "source": "discovery edge 0x7120 -> 0x0 84,699,901 ZRO",
+   "note": ""
+  },
+  "ZRO:0xd8d6ffe342210057bf4dcc31da28d006f253cef0": {
+   "symbol": "ZRO",
+   "address": "0xd8d6ffe342210057bf4dcc31da28d006f253cef0",
+   "class": "end holder (EOA; lock status unobservable)",
+   "traced": false,
+   "source": "EOA, no code",
+   "note": ""
+  },
+  "UNI:0x1a9c8182c09f50c8318d769245bea52c32be35bc": {
+   "symbol": "UNI",
+   "address": "0x1a9c8182c09f50c8318d769245bea52c32be35bc",
+   "class": "treasury (governance timelock; recipient of all four TreasuryVesters)",
+   "traced": true,
+   "source": "recipient() probe on the four TreasuryVester contracts",
+   "note": ""
+  },
+  "CRV:0xf7dbc322d72c1788a1e37eee738e2ea9c7fa875e": {
+   "symbol": "CRV",
+   "address": "0xf7dbc322d72c1788a1e37eee738e2ea9c7fa875e",
+   "class": "vesting (investors)",
+   "traced": true,
+   "source": "docs.curve.finance/references/deployed-contracts (Vesting contracts for the Curve DAO token table)",
+   "note": "listed in docs; not reached by the 200,000-block discovery"
+  }
+ }
+}

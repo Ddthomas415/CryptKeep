@@ -1,0 +1,117 @@
+{
+ "symbol": "ENA",
+ "token": "0x57e114b691db790c35207b2e685d4a43181e6061",
+ "window": [
+  19371662,
+  19571661
+ ],
+ "window_minted_supply": 15000000000000000000000000000,
+ "threshold_1pct": 150000000000000000000000000,
+ "hops_run": 3,
+ "frontier_left_untraced": [],
+ "nodes": {
+  "0x688ae58ebd684b3c475c81584f976593930ca67f": {
+   "hop": 0,
+   "received_from_traced": 3750000000000000000000000000,
+   "via": "mint",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 4499999920000000000000000000
+  },
+  "0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1": {
+   "hop": 0,
+   "received_from_traced": 11250000000000000000000000000,
+   "via": "mint",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 9108149892000000000000000000
+  },
+  "0x61ab3fca8ab46c56f6bb2127357820c79edfc196": {
+   "hop": 1,
+   "received_from_traced": 300000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 0
+  },
+  "0x7b9711916d1fb3b550f67d0c1a5a7f9123de4aee": {
+   "hop": 1,
+   "received_from_traced": 150048317000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 48274000000000000000000
+  },
+  "0xdedc15fa923d4e147875c63c0a97f85f178dfe96": {
+   "hop": 1,
+   "received_from_traced": 750000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 0
+  },
+  "0x28c6c06298d514db089934071355e5743bf21d60": {
+   "hop": 2,
+   "received_from_traced": 300000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 468156886933951708021835128
+  },
+  "0x43cbe9dfe84e2f7451cf2b5caa28f02040e942f5": {
+   "hop": 2,
+   "received_from_traced": 517813930233014000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": null,
+    "error": "HTTPError 404"
+   },
+   "balance_at_window_end": 330190560328014000000000000
+  }
+ },
+ "edges_ge_threshold": [
+  {
+   "from": "0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1",
+   "to": "0x688ae58ebd684b3c475c81584f976593930ca67f",
+   "value": 750000000000000000000000000
+  },
+  {
+   "from": "0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1",
+   "to": "0xdedc15fa923d4e147875c63c0a97f85f178dfe96",
+   "value": 750000000000000000000000000
+  },
+  {
+   "from": "0xdedc15fa923d4e147875c63c0a97f85f178dfe96",
+   "to": "0x43cbe9dfe84e2f7451cf2b5caa28f02040e942f5",
+   "value": 517813930233014000000000000
+  },
+  {
+   "from": "0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1",
+   "to": "0x61ab3fca8ab46c56f6bb2127357820c79edfc196",
+   "value": 300000000000000000000000000
+  },
+  {
+   "from": "0x61ab3fca8ab46c56f6bb2127357820c79edfc196",
+   "to": "0x28c6c06298d514db089934071355e5743bf21d60",
+   "value": 300000000000000000000000000
+  },
+  {
+   "from": "0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1",
+   "to": "0x7b9711916d1fb3b550f67d0c1a5a7f9123de4aee",
+   "value": 150048317000000000000000000
+  }
+ ]
+}

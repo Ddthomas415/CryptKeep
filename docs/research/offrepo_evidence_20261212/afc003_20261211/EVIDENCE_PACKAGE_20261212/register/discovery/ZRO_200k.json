@@ -1,0 +1,26 @@
+{
+ "symbol": "ZRO",
+ "token": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+ "window": [
+  19678360,
+  19878359
+ ],
+ "window_minted_supply": 1000000000000000000000000000,
+ "threshold_1pct": 10000000000000000000000000,
+ "hops_run": 1,
+ "frontier_left_untraced": [],
+ "nodes": {
+  "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3": {
+   "hop": 0,
+   "received_from_traced": 1000000000000000000000000000,
+   "via": "mint",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 989500000000000000000000000
+  }
+ },
+ "edges_ge_threshold": []
+}

@@ -1,0 +1,48 @@
+{
+ "endpoint": "https://mainnet.infura.io/v3/[REDACTED]",
+ "attempts_total": 92,
+ "attempts_by_method": {
+  "eth_getLogs": 92
+ },
+ "success_by_method": {
+  "eth_getLogs": 64
+ },
+ "rpc_error_by_method": {
+  "eth_getLogs": 23
+ },
+ "http_status": {
+  "429": 5
+ },
+ "rate_limited_429": 5,
+ "transport_failures": 0,
+ "retries": 5,
+ "range_splits": 23,
+ "logs_returned": 181301,
+ "cache_hits": 1301,
+ "est_credits": 23460,
+ "credit_budget": 1034995,
+ "split_marker_hits": 5,
+ "rpc_error_messages": {
+  "query returned more than 10000 results. try with this block range [0xa5f7c5, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa5f8fd, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa5fb6e, 0xa": 6,
+  "query returned more than 10000 results. try with this block range [0xa5fddf, 0xa": 2,
+  "query returned more than 10000 results. try with this block range [0xa60050, 0xa": 2,
+  "query returned more than 10000 results. try with this block range [0xa602c1, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa60532, 0xa": 3,
+  "query returned more than 10000 results. try with this block range [0xa607a3, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa60a14, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa60ef6, 0xa": 2,
+  "query returned more than 10000 results. try with this block range [0xa618ba, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa6227e, 0xa": 2
+ },
+ "started_utc": "2026-12-12T00:47:56.364717+00:00",
+ "finished_utc": "2026-12-12T00:50:26.337373+00:00",
+ "exit_status": 3,
+ "failures": [
+  {
+   "aborted": "terminated (time limit)"
+  }
+ ],
+ "n_traced": 56
+}

@@ -1,0 +1,32 @@
+{
+ "generated_utc": "2026-12-12T00:00:11.743861+00:00",
+ "bEIGEN_deploy_block": "not deployed by 18,366,276; search later range",
+ "ldo_balance_compromised_0x48acf41d_at_end": "1017757483510908168443",
+ "vestings_0xe15232f912d92077bf4fad50dd7bfb0347aef821": [
+  {
+   "id": 0,
+   "amount": "3691500000000000000000000",
+   "start": 1648034400,
+   "cliff": 1648034400,
+   "vesting_end": 1671321600,
+   "revokable": 0,
+   "start_utc": "2022-03-23T11:20:00",
+   "cliff_utc": "2022-03-23T11:20:00",
+   "end_utc": "2022-12-18T00:00:00"
+  }
+ ],
+ "vestings_0xa8107de483f9623390d543b77c8e4bbb6f7af752": [
+  {
+   "id": 0,
+   "amount": "0",
+   "start": 0,
+   "cliff": 0,
+   "vesting_end": 0,
+   "revokable": 0,
+   "start_utc": "1970-01-01T00:00:00",
+   "cliff_utc": "1970-01-01T00:00:00",
+   "end_utc": "1970-01-01T00:00:00"
+  }
+ ],
+ "failures": []
+}

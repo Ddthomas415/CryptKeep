@@ -1,0 +1,18 @@
+{
+ "attempt": 1,
+ "body_file": "0005_meta_T1_a1.body",
+ "bytes": 420,
+ "error": null,
+ "headers": {
+  "cache-control": "public, max-age=5, must-revalidate",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sun, 06 Dec 2026 01:00:30 GMT"
+ },
+ "http_status": 200,
+ "label": "meta_T1_a1",
+ "method": "GET",
+ "receipt_ns": 1796518830736461213,
+ "request_ns": 1796518830652965960,
+ "sha256": "06101801afd8d4f2eb2f4a300ee03574121b4db5c24cf2e1f9640de333d05a12",
+ "url": "https://api.exchange.coinbase.com/products/ETH-USD"
+}

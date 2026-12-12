@@ -1,0 +1,204 @@
+{
+ "symbol": "ZRO",
+ "token": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+ "window": [
+  19678360,
+  20408359
+ ],
+ "window_minted_supply": 1012673906366454000000000000,
+ "threshold_1pct": 10126739063664540000000000,
+ "hops_run": 3,
+ "frontier_left_untraced": [],
+ "nodes": {
+  "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3": {
+   "hop": 0,
+   "received_from_traced": 1000000000000000000000000000,
+   "via": "mint",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 0
+  },
+  "0x0ec5a4cc632a230995f8262181fb4c10f63817e6": {
+   "hop": 1,
+   "received_from_traced": 40000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 40000000000000000000000000
+  },
+  "0x1d4a12a09c293b816bff3625abda3ae07dee19f5": {
+   "hop": 1,
+   "received_from_traced": 22500000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 22500000000000000000000000
+  },
+  "0x744dbc48d11415ec5cb2f78609dea5e1e738da24": {
+   "hop": 1,
+   "received_from_traced": 145000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 78915294000000000000000000
+  },
+  "0x7a55f90137b9a40ae2f2d99ee9a1f818b2cb7868": {
+   "hop": 1,
+   "received_from_traced": 85000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 209000000000000000000000
+  },
+  "0x806f68bb6ce8f3100d4745c8b13b36e4f40d8431": {
+   "hop": 1,
+   "received_from_traced": 22500000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 22500000000000000000000000
+  },
+  "0x8f6449530606a9efddac42e05612427ddeba449c": {
+   "hop": 1,
+   "received_from_traced": 153000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 152442346912366440000000000
+  },
+  "0xb5061abdce22ae6e7e731ec022bfd3503ca2d633": {
+   "hop": 1,
+   "received_from_traced": 322000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 0
+  },
+  "0xd59ef7fe057d42c3ea6c8ffe9be618ec1d1f42e2": {
+   "hop": 1,
+   "received_from_traced": 20844025330000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": null,
+    "error": "HTTPError 404"
+   },
+   "balance_at_window_end": 24777358330000000000000000
+  },
+  "0x637ca60dfb4d3acbd2ba65aaed9c6ca564bbf7bf": {
+   "hop": 2,
+   "received_from_traced": 281433250074400000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": null,
+    "error": "HTTPError 404"
+   },
+   "balance_at_window_end": 281433250074400000000000000
+  },
+  "0x7120a4a55df33f7022bbb2cc0dee3eb936574ba4": {
+   "hop": 2,
+   "received_from_traced": 84700000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 99000000000000000000
+  },
+  "0xd8d6ffe342210057bf4dcc31da28d006f253cef0": {
+   "hop": 2,
+   "received_from_traced": 11000000000000000000000000,
+   "via": "transfer",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 138103018884950000000000
+  }
+ },
+ "edges_ge_threshold": [
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0xb5061abdce22ae6e7e731ec022bfd3503ca2d633",
+   "value": 322000000000000000000000000
+  },
+  {
+   "from": "0xb5061abdce22ae6e7e731ec022bfd3503ca2d633",
+   "to": "0x637ca60dfb4d3acbd2ba65aaed9c6ca564bbf7bf",
+   "value": 281433250074400000000000000
+  },
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0x8f6449530606a9efddac42e05612427ddeba449c",
+   "value": 153000000000000000000000000
+  },
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0x744dbc48d11415ec5cb2f78609dea5e1e738da24",
+   "value": 145000000000000000000000000
+  },
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0x7a55f90137b9a40ae2f2d99ee9a1f818b2cb7868",
+   "value": 85000000000000000000000000
+  },
+  {
+   "from": "0x7a55f90137b9a40ae2f2d99ee9a1f818b2cb7868",
+   "to": "0x7120a4a55df33f7022bbb2cc0dee3eb936574ba4",
+   "value": 84700000000000000000000000
+  },
+  {
+   "from": "0x7120a4a55df33f7022bbb2cc0dee3eb936574ba4",
+   "to": "0x0000000000000000000000000000000000000000",
+   "value": 84699901000000000000000000
+  },
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0x0ec5a4cc632a230995f8262181fb4c10f63817e6",
+   "value": 40000000000000000000000000
+  },
+  {
+   "from": "0x744dbc48d11415ec5cb2f78609dea5e1e738da24",
+   "to": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "value": 39973395000000000000000000
+  },
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0x1d4a12a09c293b816bff3625abda3ae07dee19f5",
+   "value": 22500000000000000000000000
+  },
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0x806f68bb6ce8f3100d4745c8b13b36e4f40d8431",
+   "value": 22500000000000000000000000
+  },
+  {
+   "from": "0x3437f6f7bd47d75780981d0b5a0ce9a038f19ed3",
+   "to": "0xd59ef7fe057d42c3ea6c8ffe9be618ec1d1f42e2",
+   "value": 20844025330000000000000000
+  },
+  {
+   "from": "0x744dbc48d11415ec5cb2f78609dea5e1e738da24",
+   "to": "0xd8d6ffe342210057bf4dcc31da28d006f253cef0",
+   "value": 11000000000000000000000000
+  }
+ ]
+}

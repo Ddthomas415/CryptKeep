@@ -1,0 +1,45 @@
+2026-12-11T15:47:34Z chunk exit=124 used_before=0
+2026-12-11T15:50:30Z prefetch chunk N=3 used_before=25755 cache=220
+2026-12-11T15:53:10Z prefetch chunk N=2 used_before=65535 cache=314
+2026-12-11T15:59:01Z NOTE previous N=1 chunk started ~15:53Z was killed by the tool's hard limit before writing its requests file; its attempts are uncounted (cache grew 314->387). Chunk timeout lowered to 120 s.
+2026-12-11T15:59:03Z prefetch chunk N=1 used_before=96135 cache=486
+2026-12-11T16:01:09Z prefetch chunk N=1 used_before=121635 cache=531
+2026-12-11T16:06:42Z NOTE chunk started ~16:01Z also killed by the tool limit without a requests file (cache 531->621). Cause found: SIGTERM's FetchAborted raised inside urlopen was caught by rpc's generic 'except Exception' and retried as a transport failure, so the 120 s limit never took effect. Fixed in pilot_logs_v2.py (re-raise FetchAborted) and timeout now has -k 10.
+2026-12-11T16:06:58Z prefetch chunk N=1 used_before=135405 cache=636
+2026-12-11T16:09:55Z prefetch chunk N=1 used_before=143565 cache=672
+2026-12-11T16:34:20Z mac: prefetch exit=3 used_before=155550 cache=672
+2026-12-11T16:34:20Z mac: fetch aborted (not budget); stopping for review
+2026-12-11T16:38:14Z mac: prefetch exit=3 used_before=157080 cache=672
+2026-12-11T16:38:14Z mac: fetch aborted (not budget); stopping for review
+2026-12-11T16:39:26Z mac: prefetch exit=3 used_before=158610 cache=672
+2026-12-11T16:39:26Z mac: fetch aborted (not budget); stopping for review
+2026-12-11T16:42:22Z mac: prefetch exit=3 used_before=160140 cache=1230
+2026-12-11T16:42:22Z mac: fetch aborted (not budget); stopping for review
+2026-12-11T17:20:31Z prefetch chunk N=1 used_before=628300 cache=1284
+2026-12-11T17:23:15Z prefetch chunk N=1 used_before=642325 cache=1332
+2026-12-11T17:25:59Z prefetch chunk N=1 used_before=654820 cache=1369
+2026-12-11T17:28:45Z prefetch chunk N=1 used_before=664510 cache=1429
+2026-12-11T17:31:22Z prefetch chunk N=1 used_before=680065 cache=1495
+2026-12-11T17:34:00Z prefetch chunk N=1 used_before=696895 cache=1582
+2026-12-11T17:36:39Z prefetch chunk N=1 used_before=719335 cache=1662
+2026-12-11T17:39:21Z prefetch chunk N=1 used_before=742795 cache=1791
+2026-12-11T17:42:02Z prefetch chunk N=1 used_before=776200 cache=1832
+2026-12-11T17:44:54Z prefetch chunk N=1 used_before=791245 cache=1938
+2026-12-11T17:47:36Z prefetch chunk N=1 used_before=820825 cache=2091
+2026-12-11T17:50:21Z prefetch chunk N=1 used_before=860095 cache=2173
+2026-12-11T17:52:59Z prefetch chunk N=1 used_before=883810 cache=2222
+2026-12-11T17:55:37Z prefetch chunk N=1 used_before=899620 cache=2370
+2026-12-11T17:58:15Z prefetch chunk N=1 used_before=939145 cache=2422
+2026-12-11T18:00:53Z prefetch chunk N=1 used_before=955720 cache=2429
+2026-12-11T18:03:52Z prefetch chunk N=1 used_before=960820 cache=2521
+2026-12-11T18:06:30Z prefetch chunk N=1 used_before=985810 cache=2619
+2026-12-11T18:09:08Z prefetch chunk N=1 used_before=1011310 cache=2658
+2026-12-11T18:11:46Z prefetch chunk N=1 used_before=1024315 cache=2699
+2026-12-11T18:14:24Z prefetch chunk N=1 used_before=1037320 cache=2777
+2026-12-11T18:17:01Z prefetch chunk N=1 used_before=1057465 cache=2844
+2026-12-11T18:19:39Z prefetch chunk N=1 used_before=1076080 cache=2899
+2026-12-11T18:22:17Z prefetch chunk N=1 used_before=1091890 cache=2961
+2026-12-11T18:24:56Z prefetch chunk N=1 used_before=1107955 cache=3000
+2026-12-11T18:27:34Z prefetch chunk N=1 used_before=1117900 cache=3070
+2026-12-11T18:30:12Z prefetch chunk N=1 used_before=1136005 cache=3134
+2026-12-11T18:32:57Z prefetch chunk N=1 used_before=1152580 cache=3178

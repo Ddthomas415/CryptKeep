@@ -1,0 +1,41 @@
+{
+ "tokens": {
+  "LDO": {
+   "token": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+   "symbol": "LDO",
+   "blocks": [
+    11473216,
+    11473515
+   ],
+   "totalSupply_start": 0,
+   "totalSupply_end": 1000000000000000000000000000,
+   "n_mints": 3,
+   "n_burns_to_zero": 0,
+   "n_to_dead": 0,
+   "sum_mints": 1000000000000000000000000000,
+   "sum_burns_to_zero": 0,
+   "sum_to_dead": 0,
+   "logs_before_deploy_block": 0,
+   "supply_identity_gap": 0
+  },
+  "UNI": {
+   "token": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+   "symbol": "UNI",
+   "blocks": [
+    11473216,
+    11473515
+   ],
+   "totalSupply_start": 1000000000000000000000000000,
+   "totalSupply_end": 1000000000000000000000000000,
+   "n_mints": 0,
+   "n_burns_to_zero": 0,
+   "n_to_dead": 0,
+   "sum_mints": 0,
+   "sum_burns_to_zero": 0,
+   "sum_to_dead": 0,
+   "logs_before_deploy_block": 0,
+   "supply_identity_gap": 0
+  }
+ },
+ "lookup_failures": []
+}

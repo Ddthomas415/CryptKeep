@@ -1,0 +1,10 @@
+{
+ "endpoint": "https://eth.drpc.org",
+ "calls": 19,
+ "getLogs_calls": 15,
+ "split_retries": 0,
+ "errors": 0,
+ "logs_returned": 67,
+ "started_utc": "2026-12-11T15:13:46.834519+00:00",
+ "finished_utc": "2026-12-11T15:13:49.807887+00:00"
+}

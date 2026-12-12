@@ -1,0 +1,17 @@
+{
+ "body_file": "0004_book_T1.body",
+ "bytes": 4189,
+ "error": null,
+ "headers": {
+  "cache-control": "public, max-age=14400",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sat, 12 Dec 2026 01:00:30 GMT"
+ },
+ "http_status": 200,
+ "label": "book_T1",
+ "method": "GET",
+ "receipt_ns": 1797037230663324311,
+ "request_ns": 1797037230504222235,
+ "sha256": "e22308cf6fa34db8f5f2d0f0dc60a0dbee03ae8d52195f2bb8ff8d6d3386470d",
+ "url": "https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=BTC-USD&limit=50"
+}

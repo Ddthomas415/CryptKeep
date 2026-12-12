@@ -1,0 +1,24 @@
+{
+ "attempt": 1,
+ "body_file": "0007_trades_r0002_a1.body",
+ "bytes": 117505,
+ "cursor": "861370398",
+ "error": null,
+ "headers": {
+  "cache-control": "public, max-age=5, must-revalidate",
+  "cb-after": "861369398",
+  "cb-before": "861370397",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sun, 06 Dec 2026 01:01:30 GMT"
+ },
+ "http_status": 200,
+ "kind": "older",
+ "label": "trades_r0002_a1",
+ "method": "GET",
+ "parsed_ok": true,
+ "receipt_ns": 1796518890798850050,
+ "request_no": 2,
+ "request_ns": 1796518890603208104,
+ "sha256": "42bb600ff02f7a94f70aa6b0bb3f67c4fd33b0b1a3c921a34b02ad6e5988aabf",
+ "url": "https://api.exchange.coinbase.com/products/ETH-USD/trades?limit=1000&after=861370398"
+}

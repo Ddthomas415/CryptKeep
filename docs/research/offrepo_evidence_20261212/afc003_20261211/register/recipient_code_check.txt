@@ -1,0 +1,8 @@
+ENA_genesis_3.75B      0x688ae58ebd684b3c475c81584f976593930ca67f contract=yes codebytes=171 current_ENA_balance=0.0
+ENA_genesis_11.25B     0xd4b34207a671b813b5e66d31ea0b0a9849de9bc1 contract=yes codebytes=171 current_ENA_balance=0.0
+ENA_owner              0xe8dc0fab349ea169283c48ccfd09d797e6db7c94 contract=yes codebytes=15149 current_ENA_balance=0.0
+LDO_genesis_minted_to  0xf73a1260d222f447210581ddf212d915c09a3249 contract=yes codebytes=1035 current_LDO_balance=0.0
+UNI_minter_timelock    0x1a9c8182c09f50c8318d769245bea52c32be35bc contract=yes codebytes=6856 current_UNI_balance=262247996.305835
+CRV_minter             0xd061d61a4d941c39e5453435b6345dc261c2fce0 contract=yes codebytes=1536 current_CRV_balance=None
+ZRO_owner              0xf2c6ebc0aad6e8024a2bd2623f97fea5d0ca8ef8 contract=yes codebytes=7197 current_ZRO_balance=None
+EIGEN_owner            0x369e6f597e22eab55ffb173c6d9cd234bd699111 contract=yes codebytes=171 current_EIGEN_balance=None

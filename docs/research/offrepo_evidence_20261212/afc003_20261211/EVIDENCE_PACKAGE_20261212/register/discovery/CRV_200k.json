@@ -1,0 +1,136 @@
+{
+ "symbol": "CRV",
+ "token": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+ "window": [
+  10647806,
+  10847805
+ ],
+ "window_minted_supply": 1322834576260580255555066926,
+ "threshold_1pct": 13228345762605802555550669,
+ "hops_run": 2,
+ "frontier_left_untraced": [],
+ "nodes": {
+  "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4": {
+   "hop": 0,
+   "received_from_traced": 1303030303000000000000000000,
+   "via": "mint",
+   "is_contract_at_window_end": false,
+   "sourcify": null,
+   "balance_at_window_end": 0
+  },
+  "0x2a7d59e327759acd5d11a8fb652bf4072d28ac04": {
+   "hop": 1,
+   "received_from_traced": 92110532637024894990267390,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "Vyper_contract.vy:Vyper_contract"
+   },
+   "balance_at_window_end": 88543583983147244739065805
+  },
+  "0x41df5d28c7e801c4df0ab33421e2ed6ce52d2567": {
+   "hop": 1,
+   "received_from_traced": 26666666666046511627906979,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": null,
+    "error": "HTTPError 404"
+   },
+   "balance_at_window_end": 26666666666046511627906979
+  },
+  "0x575ccd8e2d300e2377b43478339e364000318e2c": {
+   "hop": 1,
+   "received_from_traced": 151515151515151515151515151,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "Vyper_contract.vy:Vyper_contract"
+   },
+   "balance_at_window_end": 142043776429380250324663516
+  },
+  "0x679fcb9b33fc4ae10ff4f96caef49c1ae3f8fa67": {
+   "hop": 1,
+   "received_from_traced": 64242424240930232558139532,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "Vyper_contract.vy:Vyper_contract"
+   },
+   "balance_at_window_end": 61992316418080787973582056
+  },
+  "0xd2d43555134dc575bf7279f4ba18809645db0f1d": {
+   "hop": 1,
+   "received_from_traced": 800961153365433869480586004,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "Vyper_contract.vy:Vyper_contract"
+   },
+   "balance_at_window_end": 785369050528845712470978768
+  },
+  "0xe3997288987e6297ad550a69b31439504f513267": {
+   "hop": 1,
+   "received_from_traced": 151515151508104298801973224,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "Vyper_contract.vy:Vyper_contract"
+   },
+   "balance_at_window_end": 151515151508104298801973224
+  },
+  "0xf22995a3ea2c83f6764c711115b23a88411cafdd": {
+   "hop": 1,
+   "received_from_traced": 14016820183895092715910255,
+   "via": "transfer",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "Vyper_contract.vy:Vyper_contract"
+   },
+   "balance_at_window_end": 6007208650240754021104395
+  }
+ },
+ "edges_ge_threshold": [
+  {
+   "from": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "to": "0xd2d43555134dc575bf7279f4ba18809645db0f1d",
+   "value": 800961153365433869480586004
+  },
+  {
+   "from": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "to": "0x575ccd8e2d300e2377b43478339e364000318e2c",
+   "value": 151515151515151515151515151
+  },
+  {
+   "from": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "to": "0xe3997288987e6297ad550a69b31439504f513267",
+   "value": 151515151508104298801973224
+  },
+  {
+   "from": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "to": "0x2a7d59e327759acd5d11a8fb652bf4072d28ac04",
+   "value": 92110532637024894990267390
+  },
+  {
+   "from": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "to": "0x679fcb9b33fc4ae10ff4f96caef49c1ae3f8fa67",
+   "value": 64242424240930232558139532
+  },
+  {
+   "from": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "to": "0x41df5d28c7e801c4df0ab33421e2ed6ce52d2567",
+   "value": 26666666666046511627906979
+  },
+  {
+   "from": "0xc4ad0ef33a0a4dda3461c479ccb6c36d1e4b7be4",
+   "to": "0xf22995a3ea2c83f6764c711115b23a88411cafdd",
+   "value": 14016820183895092715910255
+  }
+ ]
+}

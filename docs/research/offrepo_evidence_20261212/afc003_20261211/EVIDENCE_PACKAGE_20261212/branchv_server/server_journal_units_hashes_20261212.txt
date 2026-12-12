@@ -1,0 +1,144 @@
+2026-12-12T06:22:29Z
+Dec 11 18:48:16 ubuntu-4gb-nbg1-3 systemd[1]: Starting cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials)...
+Dec 11 18:48:26 ubuntu-4gb-nbg1-3 python3[1847691]: {"run": "raw/2026-12-11/run_184816Z", "entries": 24, "failed": 1}
+Dec 11 18:48:26 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Main process exited, code=exited, status=1/FAILURE
+Dec 11 18:48:26 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Failed with result 'exit-code'.
+Dec 11 18:48:26 ubuntu-4gb-nbg1-3 systemd[1]: Failed to start cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials).
+Dec 11 18:48:26 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Consumed 1.854s CPU time.
+Dec 11 18:49:31 ubuntu-4gb-nbg1-3 systemd[1]: Starting cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials)...
+Dec 11 18:50:12 ubuntu-4gb-nbg1-3 python3[1847794]: {"run": "raw/2026-12-11/run_184931Z", "entries": 24, "failed": 1}
+Dec 11 18:50:12 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Main process exited, code=exited, status=1/FAILURE
+Dec 11 18:50:12 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Failed with result 'exit-code'.
+Dec 11 18:50:12 ubuntu-4gb-nbg1-3 systemd[1]: Failed to start cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials).
+Dec 11 18:50:12 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Consumed 1.970s CPU time.
+Dec 11 18:57:46 ubuntu-4gb-nbg1-3 systemd[1]: Starting cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials)...
+Dec 11 19:01:42 ubuntu-4gb-nbg1-3 python3[1847893]: {"run": "raw/2026-12-11/run_185746Z", "entries": 24, "failed": 0}
+Dec 11 19:01:42 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Deactivated successfully.
+Dec 11 19:01:42 ubuntu-4gb-nbg1-3 systemd[1]: Finished cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials).
+Dec 11 19:01:42 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Consumed 2.241s CPU time.
+Dec 11 19:03:37 ubuntu-4gb-nbg1-3 systemd[1]: Starting cryptkeep-branchv-check.service - CryptKeep AFC-003 Branch V integrity check and gap report (local files only)...
+Dec 11 19:03:38 ubuntu-4gb-nbg1-3 python3[1848063]: {"yesterday": "2026-12-10", "yesterday_status": "NOT_STARTED", "n_days": 1, "n_complete": 1, "n_integrity_errors": 0}
+Dec 11 19:03:38 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-check.service: Deactivated successfully.
+Dec 11 19:03:38 ubuntu-4gb-nbg1-3 systemd[1]: Finished cryptkeep-branchv-check.service - CryptKeep AFC-003 Branch V integrity check and gap report (local files only).
+Dec 11 19:03:38 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-check.service: Consumed 1.072s CPU time.
+Dec 12 02:30:00 ubuntu-4gb-nbg1-3 systemd[1]: Starting cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials)...
+Dec 12 02:34:52 ubuntu-4gb-nbg1-3 python3[1849251]: {"run": "raw/2026-12-12/run_023000Z", "entries": 24, "failed": 0}
+Dec 12 02:34:52 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Deactivated successfully.
+Dec 12 02:34:52 ubuntu-4gb-nbg1-3 systemd[1]: Finished cryptkeep-branchv-collector.service - CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials).
+Dec 12 02:34:52 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-collector.service: Consumed 2.442s CPU time.
+Dec 12 06:00:00 ubuntu-4gb-nbg1-3 systemd[1]: Starting cryptkeep-branchv-check.service - CryptKeep AFC-003 Branch V integrity check and gap report (local files only)...
+Dec 12 06:00:02 ubuntu-4gb-nbg1-3 python3[1849588]: {"yesterday": "2026-12-11", "yesterday_status": "COMPLETE", "n_days": 2, "n_complete": 2, "n_integrity_errors": 0}
+Dec 12 06:00:02 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-check.service: Deactivated successfully.
+Dec 12 06:00:02 ubuntu-4gb-nbg1-3 systemd[1]: Finished cryptkeep-branchv-check.service - CryptKeep AFC-003 Branch V integrity check and gap report (local files only).
+Dec 12 06:00:02 ubuntu-4gb-nbg1-3 systemd[1]: cryptkeep-branchv-check.service: Consumed 1.505s CPU time.
+Sun 2026-12-13 02:30:00 UTC       20h Sat 2026-12-12 02:30:00 UTC 3h 52min ago cryptkeep-branchv-collector.timer cryptkeep-branchv-collector.service
+Sun 2026-12-13 06:00:00 UTC       23h Sat 2026-12-12 06:00:00 UTC    22min ago cryptkeep-branchv-check.timer     cryptkeep-branchv-check.service
+# /etc/systemd/system/cryptkeep-branchv-collector.service
+[Unit]
+Description=CryptKeep AFC-003 Branch V forward evidence collector (public read-only endpoints; no orders, no credentials)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=cryptkeep-branchv
+StateDirectoryMode=0700
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -I -B /opt/cryptkeep-branchv/branchv_collector.py --root /var/lib/cryptkeep-branchv
+TimeoutStartSec=3600
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+Nice=10
+
+# /etc/systemd/system/cryptkeep-branchv-collector.timer
+[Unit]
+Description=Daily Branch V collection at 02:30 UTC (after the E1 00:00 UTC collection window ends ~01:32 UTC)
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 UTC
+AccuracySec=1min
+# Catch up once after downtime: state is recorded with its true retrieval time, and on-chain flows are immutable history.
+Persistent=true
+Unit=cryptkeep-branchv-collector.service
+
+[Install]
+WantedBy=timers.target
+
+# /etc/systemd/system/cryptkeep-branchv-check.service
+[Unit]
+Description=CryptKeep AFC-003 Branch V integrity check and gap report (local files only)
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=cryptkeep-branchv
+StateDirectoryMode=0700
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -I -B /opt/cryptkeep-branchv/branchv_check.py --root /var/lib/cryptkeep-branchv
+TimeoutStartSec=600
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+Nice=10
+
+# /etc/systemd/system/cryptkeep-branchv-check.timer
+[Unit]
+Description=Daily Branch V integrity check at 06:00 UTC
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 UTC
+AccuracySec=1min
+Persistent=true
+Unit=cryptkeep-branchv-check.service
+
+[Install]
+WantedBy=timers.target
+47d09d631b36930dea51b2fa83817dcb5995b7f7c670420a4b46307575159349  /opt/cryptkeep-branchv/SHA256SUMS
+684b73630d00f5773fbaa2176407a4b8455f04e82c104f5ba78f5d5eb3ab0a62  /opt/cryptkeep-branchv/branchv_check.py
+f78beadbf5f1afb5b827992743d0bb7a432315dcc9824850e64bc99ec9a635d7  /opt/cryptkeep-branchv/branchv_collector.py
+28128e070587b4a781052c275d670fa508a35c6b0dfd8aa2f4d44e85c8c19cd9  /opt/cryptkeep-branchv/branchv_collector_v1_1.py.bak
+8100264b531b0b622ed4469cf324b81f464e539423fcf6e7a579b18559b28d14  /opt/cryptkeep-branchv/branchv_collector_v1_2.py.bak
+{
+ "checked_utc": "2026-12-12T06:00:02.284636+00:00",
+ "first_day": "2026-12-11",
+ "yesterday": "2026-12-11",
+ "yesterday_status": "COMPLETE",
+ "last_7_days": {
+  "2026-12-11": "COMPLETE",
+  "2026-12-12": "COMPLETE"
+ },
+ "n_days": 2,
+ "n_complete": 2,
+ "integrity_errors": [],
+ "n_integrity_errors": 0
+}{
+ "last_run_dir": "raw/2026-12-12/run_023000Z",
+ "finished_utc": "2026-12-12T02:34:52.110821+00:00",
+ "n_entries": 24,
+ "n_failed": 0,
+ "failed": []
+}{"next_block": 26611105, "updated_utc": "2026-12-12T02:34:52.109604+00:00"}Sun 2026-12-13 00:00:00 UTC       17h Sat 2026-12-12 00:00:00 UTC       6h ago cryptkeep-e1-collector.timer      cryptkeep-e1-collector.service

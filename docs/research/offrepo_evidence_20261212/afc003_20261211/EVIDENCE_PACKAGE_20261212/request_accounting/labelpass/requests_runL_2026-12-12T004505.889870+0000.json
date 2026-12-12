@@ -1,0 +1,37 @@
+{
+ "endpoint": "https://mainnet.infura.io/v3/[REDACTED]",
+ "attempts_total": 15,
+ "attempts_by_method": {
+  "eth_getLogs": 15
+ },
+ "success_by_method": {},
+ "rpc_error_by_method": {
+  "eth_getLogs": 5
+ },
+ "http_status": {
+  "429": 10
+ },
+ "rate_limited_429": 10,
+ "transport_failures": 0,
+ "retries": 9,
+ "range_splits": 5,
+ "logs_returned": 0,
+ "cache_hits": 26,
+ "est_credits": 3825,
+ "credit_budget": 1038820,
+ "rpc_error_messages": {
+  "query returned more than 10000 results. try with this block range [0xa5d478, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa5e7ea, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa5f1b6, 0xa": 1,
+  "query returned more than 10000 results. try with this block range [0xa5f68c, 0xa": 2
+ },
+ "started_utc": "2026-12-12T00:45:05.889870+00:00",
+ "finished_utc": "2026-12-12T00:47:35.878236+00:00",
+ "exit_status": 3,
+ "failures": [
+  {
+   "aborted": "terminated (time limit)"
+  }
+ ],
+ "n_traced": 56
+}

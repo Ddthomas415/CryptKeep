@@ -1,0 +1,37 @@
+{
+ "date_utc": "2026-12-11",
+ "note": "Infura usage NOT captured in any requests_run*.json file, added to the daily-cap tally. Credits are estimates at the published per-method costs (eth_getLogs 255, others 80); the owner's Infura dashboard is authoritative.",
+ "entries": [
+  {
+   "what": "find_blocks.py deployment-block lookup",
+   "source": "blocks.json requests (194 attempts: getCode 167, getBlockByNumber 26, blockNumber 1)",
+   "est_credits": 15520,
+   "basis": "recorded"
+  },
+  {
+   "what": "two six-token prefetch chunks killed by the tool limit before writing counts (~15:53Z and ~16:01Z)",
+   "source": "span cache grew 314->387 and 531->621 with no requests file: 162 successful getLogs",
+   "est_credits": 41310,
+   "basis": "lower bound: successes only; failed/429 attempts in those chunks unknown"
+  },
+  {
+   "what": "earlier one-token stage1/UNI run (MAXSPAN 2,000,000, killed by timeout)",
+   "source": "126 cached spans in stage1/UNI/span_cache plus range-error halvings (about 10)",
+   "est_credits": 34680,
+   "basis": "lower bound: 126 successes + ~10 range errors; 429s unknown"
+  },
+  {
+   "what": "classify_probe.py first run killed by its time limit before writing counts (no SIGTERM handler; fixed)",
+   "source": "6 nodes saved (5 contracts x 23 calls + getCode)",
+   "est_credits": 9680,
+   "basis": "estimate: ~121 attempts x 80"
+  },
+  {
+   "what": "LDO governance receipts (3 tx + receipts + blocks)",
+   "source": "ldo_governance/ldo_mint_burn_receipts.json requests (720 recorded there)",
+   "est_credits": 720,
+   "basis": "recorded"
+  }
+ ],
+ "total_est_credits": 101910
+}

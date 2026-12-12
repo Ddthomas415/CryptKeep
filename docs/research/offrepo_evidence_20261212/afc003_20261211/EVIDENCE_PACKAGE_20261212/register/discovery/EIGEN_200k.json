@@ -1,0 +1,26 @@
+{
+ "symbol": "EIGEN",
+ "token": "0xec53bf9167f50cdeb3ae105f56099aaab9061f83",
+ "window": [
+  18366276,
+  18566275
+ ],
+ "window_minted_supply": 836655969475502000000000000,
+ "threshold_1pct": 8366559694755020000000000,
+ "hops_run": 1,
+ "frontier_left_untraced": [],
+ "nodes": {
+  "0x87787389bb2eb2ec8fe4aa6a2e33d671d925a60f": {
+   "hop": 0,
+   "received_from_traced": 836655969475502000000000000,
+   "via": "mint",
+   "is_contract_at_window_end": true,
+   "sourcify": {
+    "match": "match",
+    "name": "GnosisSafeProxy.sol:GnosisSafeProxy"
+   },
+   "balance_at_window_end": 477896242130930692000000000
+  }
+ },
+ "edges_ge_threshold": []
+}

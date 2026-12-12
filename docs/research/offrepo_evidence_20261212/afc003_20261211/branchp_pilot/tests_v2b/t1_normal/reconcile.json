@@ -1,0 +1,30 @@
+{
+ "token": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+ "blocks": [
+  11473216,
+  11473515
+ ],
+ "totalSupply_start": 0,
+ "totalSupply_end": 1000000000000000000000000000,
+ "sum_mints": 1000000000000000000000000000,
+ "sum_burns_to_zero": 0,
+ "sum_to_dead": 0,
+ "supply_identity_gap": 0,
+ "labels": {
+  "0xf73a1260d222f447210581ddf212d915c09a3249": {
+   "label": "LDO genesis allocation contract",
+   "bal_start": 0,
+   "bal_end": 0,
+   "inflows": 1000000000000000000000000000,
+   "outflows": 1000000000000000000000000000,
+   "internal_outflows": 0,
+   "balance_identity_gap": 0
+  }
+ },
+ "gross_unlock_out_of_set": 1000000000000000000000000000,
+ "internal_transfers_within_set": 0,
+ "returns_into_set_from_outside": 0,
+ "mints_into_set": 1000000000000000000000000000,
+ "mints_outside_set": 0,
+ "lookup_failures": []
+}

@@ -1,0 +1,18 @@
+{
+ "attempt": 1,
+ "body_file": "0005_meta_T1_a1.body",
+ "bytes": 420,
+ "error": null,
+ "headers": {
+  "cache-control": "public, max-age=5, must-revalidate",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sun, 06 Dec 2026 01:00:31 GMT"
+ },
+ "http_status": 200,
+ "label": "meta_T1_a1",
+ "method": "GET",
+ "receipt_ns": 1796518831031668513,
+ "request_ns": 1796518830952820991,
+ "sha256": "d2bfd4363396ca895bed3a49a2e3f265c7c043efbb50b04ccf87fd5df6197137",
+ "url": "https://api.exchange.coinbase.com/products/BTC-USD"
+}

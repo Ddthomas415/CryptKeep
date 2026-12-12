@@ -1,0 +1,18 @@
+{
+ "body_file": "0004_book_T1.body",
+ "bytes": 4112,
+ "error": null,
+ "headers": {
+  "age": "0",
+  "cache-control": "public, max-age=14400",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sat, 12 Dec 2026 01:00:30 GMT"
+ },
+ "http_status": 200,
+ "label": "book_T1",
+ "method": "GET",
+ "receipt_ns": 1797037230572937256,
+ "request_ns": 1797037230504049833,
+ "sha256": "7446bbd6a3af167ab929dc1cc285bd2491e514e1b28963b26958bb0db198d7fd",
+ "url": "https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=BTC-EUR&limit=50"
+}

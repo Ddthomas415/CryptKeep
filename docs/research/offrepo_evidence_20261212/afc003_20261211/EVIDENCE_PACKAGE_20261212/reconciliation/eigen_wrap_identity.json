@@ -1,0 +1,31 @@
+{
+ "generated_utc": "2026-12-11T18:35:46.114204+00:00",
+ "bEIGEN": "0x83e9115d334d248ce39a6f36144aeab5b3456e75",
+ "end_block": 26531541,
+ "EIGEN_net_mints_minus_burns": 1684731890724074533236952236,
+ "bEIGEN_held_by_EIGEN": 1586458306308700880208854367,
+ "wrap_identity_gap": 98273584415373653028097869,
+ "bEIGEN_totalSupply": 1868061585018251113519668696,
+ "EIGEN_totalSupply_reported": 1868061585018251113519668696,
+ "failures": [],
+ "requests": {
+  "endpoint": "https://mainnet.infura.io/v3/[REDACTED]",
+  "attempts_total": 4,
+  "attempts_by_method": {
+   "eth_call": 4
+  },
+  "success_by_method": {
+   "eth_call": 4
+  },
+  "rpc_error_by_method": {},
+  "http_status": {},
+  "rate_limited_429": 0,
+  "transport_failures": 0,
+  "retries": 0,
+  "range_splits": 0,
+  "logs_returned": 0,
+  "cache_hits": 0,
+  "est_credits": 320,
+  "credit_budget": 0
+ }
+}

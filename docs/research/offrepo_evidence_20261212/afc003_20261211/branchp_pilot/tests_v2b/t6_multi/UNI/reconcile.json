@@ -1,0 +1,18 @@
+{
+ "token": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+ "symbol": "UNI",
+ "blocks": [
+  11473216,
+  11473515
+ ],
+ "totalSupply_start": 1000000000000000000000000000,
+ "totalSupply_end": 1000000000000000000000000000,
+ "n_mints": 0,
+ "n_burns_to_zero": 0,
+ "n_to_dead": 0,
+ "sum_mints": 0,
+ "sum_burns_to_zero": 0,
+ "sum_to_dead": 0,
+ "logs_before_deploy_block": 0,
+ "supply_identity_gap": 0
+}

@@ -1,0 +1,812 @@
+[
+ {
+  "url": "api.llama.fi/summary/fees/hyperliquid",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250926173735/https://api.llama.fi/summary/fees/hyperliquid",
+   "timestamp": "20250926173735"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/hyperliquid",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250926173735/https://api.llama.fi/summary/fees/hyperliquid",
+   "timestamp": "20250926173735"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/hyperliquid",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250926173735/https://api.llama.fi/summary/fees/hyperliquid",
+   "timestamp": "20250926173735"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/hyperliquid",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250926173735/https://api.llama.fi/summary/fees/hyperliquid",
+   "timestamp": "20250926173735"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/hyperliquid",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250506041540/https://defillama.com/protocol/hyperliquid",
+   "timestamp": "20250506041540"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/hyperliquid",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250620172513/https://defillama.com/protocol/hyperliquid",
+   "timestamp": "20250620172513"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/hyperliquid",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251011171526/https://defillama.com/protocol/hyperliquid",
+   "timestamp": "20251011171526"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/hyperliquid",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260123162039/https://defillama.com/protocol/hyperliquid",
+   "timestamp": "20260123162039"
+  }
+ },
+ {
+  "url": "defillama.com/fees/hyperliquid",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/hyperliquid",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/hyperliquid",
+  "target": "20251015",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/hyperliquid",
+  "target": "20260115",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/pump",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/pump",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/pump",
+  "target": "20251015",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/pump",
+  "target": "20260115",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/pump",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250408124506/https://defillama.com/protocol/pump",
+   "timestamp": "20250408124506"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/pump",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250814023629/https://defillama.com/protocol/pump",
+   "timestamp": "20250814023629"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/pump",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251124122435/https://defillama.com/protocol/pump",
+   "timestamp": "20251124122435"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/pump",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260113233926/https://defillama.com/protocol/pump",
+   "timestamp": "20260113233926"
+  }
+ },
+ {
+  "url": "defillama.com/fees/pump",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/pump",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250426234604/https://defillama.com/fees/pump",
+   "timestamp": "20250426234604"
+  }
+ },
+ {
+  "url": "defillama.com/fees/pump",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250426234604/https://defillama.com/fees/pump",
+   "timestamp": "20250426234604"
+  }
+ },
+ {
+  "url": "defillama.com/fees/pump",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250426234604/https://defillama.com/fees/pump",
+   "timestamp": "20250426234604"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/uniswap",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20231023185624/https://api.llama.fi/summary/fees/uniswap?",
+   "timestamp": "20231023185624"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/uniswap",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/uniswap",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20231023185624/https://api.llama.fi/summary/fees/uniswap?",
+   "timestamp": "20231023185624"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/uniswap",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20231023185624/https://api.llama.fi/summary/fees/uniswap?",
+   "timestamp": "20231023185624"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/uniswap",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250425122442/https://defillama.com/protocol/uniswap",
+   "timestamp": "20250425122442"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/uniswap",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/uniswap",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251113152208/https://defillama.com/protocol/uniswap",
+   "timestamp": "20251113152208"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/uniswap",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260109030545/https://defillama.com/protocol/uniswap",
+   "timestamp": "20260109030545"
+  }
+ },
+ {
+  "url": "defillama.com/fees/uniswap",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250320020202/https://defillama.com/fees/uniswap",
+   "timestamp": "20250320020202"
+  }
+ },
+ {
+  "url": "defillama.com/fees/uniswap",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250320020202/https://defillama.com/fees/uniswap",
+   "timestamp": "20250320020202"
+  }
+ },
+ {
+  "url": "defillama.com/fees/uniswap",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250320020202/https://defillama.com/fees/uniswap",
+   "timestamp": "20250320020202"
+  }
+ },
+ {
+  "url": "defillama.com/fees/uniswap",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250320020202/https://defillama.com/fees/uniswap",
+   "timestamp": "20250320020202"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/aave",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20231023185827/https://api.llama.fi/summary/fees/aave?",
+   "timestamp": "20231023185827"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/aave",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20231023185827/https://api.llama.fi/summary/fees/aave?",
+   "timestamp": "20231023185827"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/aave",
+  "target": "20251015",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/aave",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20231023185827/https://api.llama.fi/summary/fees/aave?",
+   "timestamp": "20231023185827"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/aave",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/aave",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250629142840/https://defillama.com/protocol/aave",
+   "timestamp": "20250629142840"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/aave",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251014043827/https://defillama.com/protocol/aave",
+   "timestamp": "20251014043827"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/aave",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260216063811/https://defillama.com/protocol/aave",
+   "timestamp": "20260216063811"
+  }
+ },
+ {
+  "url": "defillama.com/fees/aave",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250423185434/https://defillama.com/fees/aave",
+   "timestamp": "20250423185434"
+  }
+ },
+ {
+  "url": "defillama.com/fees/aave",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250423185434/https://defillama.com/fees/aave",
+   "timestamp": "20250423185434"
+  }
+ },
+ {
+  "url": "defillama.com/fees/aave",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250423185434/https://defillama.com/fees/aave",
+   "timestamp": "20250423185434"
+  }
+ },
+ {
+  "url": "defillama.com/fees/aave",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250423185434/https://defillama.com/fees/aave",
+   "timestamp": "20250423185434"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/sky",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260406130555/https://api.llama.fi/summary/fees/sky",
+   "timestamp": "20260406130555"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/sky",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260406130555/https://api.llama.fi/summary/fees/sky",
+   "timestamp": "20260406130555"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/sky",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260406130555/https://api.llama.fi/summary/fees/sky",
+   "timestamp": "20260406130555"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/sky",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20260406130555/https://api.llama.fi/summary/fees/sky",
+   "timestamp": "20260406130555"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/sky",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/sky",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250618021612/https://defillama.com/protocol/sky",
+   "timestamp": "20250618021612"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/sky",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251012172621/https://defillama.com/protocol/sky",
+   "timestamp": "20251012172621"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/sky",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251012172621/https://defillama.com/protocol/sky",
+   "timestamp": "20251012172621"
+  }
+ },
+ {
+  "url": "defillama.com/fees/sky",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/sky",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/sky",
+  "target": "20251015",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/sky",
+  "target": "20260115",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/ethereum",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/ethereum",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/ethereum",
+  "target": "20251015",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/ethereum",
+  "target": "20260115",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/ethereum",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/ethereum",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/ethereum",
+  "target": "20251015",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/ethereum",
+  "target": "20260115",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/fees/ethereum",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250317021309/https://defillama.com/fees/ethereum",
+   "timestamp": "20250317021309"
+  }
+ },
+ {
+  "url": "defillama.com/fees/ethereum",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250615121319/https://defillama.com/fees/ethereum",
+   "timestamp": "20250615121319"
+  }
+ },
+ {
+  "url": "defillama.com/fees/ethereum",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250615121319/https://defillama.com/fees/ethereum",
+   "timestamp": "20250615121319"
+  }
+ },
+ {
+  "url": "defillama.com/fees/ethereum",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250615121319/https://defillama.com/fees/ethereum",
+   "timestamp": "20250615121319"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/curve-finance",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20230805084926/https://api.llama.fi/summary/fees/curve-finance?",
+   "timestamp": "20230805084926"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/curve-finance",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20230805084926/https://api.llama.fi/summary/fees/curve-finance?",
+   "timestamp": "20230805084926"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/curve-finance",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20230805084926/https://api.llama.fi/summary/fees/curve-finance?",
+   "timestamp": "20230805084926"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/curve-finance",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20230805084926/https://api.llama.fi/summary/fees/curve-finance?",
+   "timestamp": "20230805084926"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/curve-finance",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250318141200/https://defillama.com/protocol/curve-finance",
+   "timestamp": "20250318141200"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/curve-finance",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250719235310/https://defillama.com/protocol/curve-finance",
+   "timestamp": "20250719235310"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/curve-finance",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251201022403/https://defillama.com/protocol/curve-finance",
+   "timestamp": "20251201022403"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/curve-finance",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251201022403/https://defillama.com/protocol/curve-finance",
+   "timestamp": "20251201022403"
+  }
+ },
+ {
+  "url": "defillama.com/fees/curve-finance",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20240725120722/https://defillama.com/fees/curve-finance",
+   "timestamp": "20240725120722"
+  }
+ },
+ {
+  "url": "defillama.com/fees/curve-finance",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20240725120722/https://defillama.com/fees/curve-finance",
+   "timestamp": "20240725120722"
+  }
+ },
+ {
+  "url": "defillama.com/fees/curve-finance",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20240725120722/https://defillama.com/fees/curve-finance",
+   "timestamp": "20240725120722"
+  }
+ },
+ {
+  "url": "defillama.com/fees/curve-finance",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20240725120722/https://defillama.com/fees/curve-finance",
+   "timestamp": "20240725120722"
+  }
+ },
+ {
+  "url": "api.llama.fi/summary/fees/jito",
+  "target": "20250415",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/jito",
+  "target": "20250715",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/jito",
+  "target": "20251015",
+  "closest": null
+ },
+ {
+  "url": "api.llama.fi/summary/fees/jito",
+  "target": "20260115",
+  "closest": null
+ },
+ {
+  "url": "defillama.com/protocol/jito",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250427044130/https://defillama.com/protocol/jito",
+   "timestamp": "20250427044130"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/jito",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250813203949/https://defillama.com/protocol/jito",
+   "timestamp": "20250813203949"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/jito",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251112215806/https://defillama.com/protocol/jito",
+   "timestamp": "20251112215806"
+  }
+ },
+ {
+  "url": "defillama.com/protocol/jito",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20251130202356/https://defillama.com/protocol/jito",
+   "timestamp": "20251130202356"
+  }
+ },
+ {
+  "url": "defillama.com/fees/jito",
+  "target": "20250415",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250425024135/https://defillama.com/fees/jito",
+   "timestamp": "20250425024135"
+  }
+ },
+ {
+  "url": "defillama.com/fees/jito",
+  "target": "20250715",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250425024135/https://defillama.com/fees/jito",
+   "timestamp": "20250425024135"
+  }
+ },
+ {
+  "url": "defillama.com/fees/jito",
+  "target": "20251015",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250425024135/https://defillama.com/fees/jito",
+   "timestamp": "20250425024135"
+  }
+ },
+ {
+  "url": "defillama.com/fees/jito",
+  "target": "20260115",
+  "closest": {
+   "status": "200",
+   "available": true,
+   "url": "http://web.archive.org/web/20250425024135/https://defillama.com/fees/jito",
+   "timestamp": "20250425024135"
+  }
+ }
+]

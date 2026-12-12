@@ -1,0 +1,11 @@
+{
+ "actual_t0_ns": 1796515230001738354,
+ "attempts": 1,
+ "deadline_ns": 1796520630001738354,
+ "max_time": 1796518872574095000,
+ "min_time": 1796514671875038000,
+ "older_pages": 0,
+ "requests": 1,
+ "stop": "BOUNDARIES_HELD",
+ "t1_ns": 1796518830001738354
+}

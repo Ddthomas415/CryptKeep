@@ -1,0 +1,18 @@
+{
+ "attempt": 1,
+ "body_file": "0005_meta_T1_a1.body",
+ "bytes": 423,
+ "error": null,
+ "headers": {
+  "cache-control": "public, max-age=5, must-revalidate",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sun, 06 Dec 2026 01:00:30 GMT"
+ },
+ "http_status": 200,
+ "label": "meta_T1_a1",
+ "method": "GET",
+ "receipt_ns": 1796518830947533452,
+ "request_ns": 1796518830803013597,
+ "sha256": "464698228144d0b8c5c7f84a136c099e147c190e1e98cbebd5a0238a1dd4b94e",
+ "url": "https://api.exchange.coinbase.com/products/BTC-EUR"
+}

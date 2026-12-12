@@ -1,0 +1,29 @@
+{
+ "day": "2026-12-06",
+ "parameters": {
+  "book_levels": 50,
+  "disk_reserve": 10737418240,
+  "exchange_min_gap_ns": 150000000,
+  "final_allowance": 65536,
+  "max_body": 8388608,
+  "meta_attempts": 3,
+  "page_attempts": 3,
+  "page_cap": 2000,
+  "retry_pause_ns": 1000000000,
+  "run_byte_budget": 2147483648,
+  "trades_per_page": 1000
+ },
+ "pid": 1821125,
+ "products": [
+  "BTC-EUR",
+  "ETH-EUR",
+  "BTC-USD",
+  "ETH-USD"
+ ],
+ "python": "3.12.3",
+ "registration": "PREREGISTRATION_v5_EUR_20261201.md",
+ "registration_sha256": "1c26104e4fe508e4a97be908b68e432c86c3d149788933ad982d8c6d207e1c9b",
+ "script_sha256": "b0f7c4abdc1ab63d791a8450246ae7dacfc7db49a84d10eff35a8684e7d47427",
+ "start_ns": 1796515200693186923,
+ "version": "e1-collector-v5-5"
+}

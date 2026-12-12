@@ -1,0 +1,45 @@
+{
+ "endpoint": "https://mainnet.infura.io/v3/[REDACTED]",
+ "attempts_total": 594,
+ "attempts_by_method": {
+  "eth_getLogs": 594
+ },
+ "success_by_method": {
+  "eth_getLogs": 558
+ },
+ "rpc_error_by_method": {
+  "eth_getLogs": 1
+ },
+ "http_status": {
+  "429": 35
+ },
+ "rate_limited_429": 35,
+ "transport_failures": 0,
+ "retries": 35,
+ "range_splits": 0,
+ "logs_returned": 0,
+ "cache_hits": 672,
+ "est_credits": 151470,
+ "credit_budget": 1239860,
+ "started_utc": "2026-12-11T16:42:22.935854+00:00",
+ "finished_utc": "2026-12-11T17:09:33.153461+00:00",
+ "exit_status": 3,
+ "slice": [
+  10647806,
+  26531541
+ ],
+ "failures": [
+  {
+   "what": "getLogs mints6",
+   "blocks": [
+    22947806,
+    22957805
+   ],
+   "kind": "http_error",
+   "detail": 429
+  },
+  {
+   "aborted": "getLogs mints6 failed at blocks 22947806-22957805: http_error 429"
+  }
+ ]
+}

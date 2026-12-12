@@ -1,0 +1,17 @@
+{
+ "body_file": "0004_book_T1.body",
+ "bytes": 3976,
+ "error": null,
+ "headers": {
+  "cache-control": "public, max-age=14400",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 08 Dec 2026 01:00:30 GMT"
+ },
+ "http_status": 200,
+ "label": "book_T1",
+ "method": "GET",
+ "receipt_ns": 1796691630706082456,
+ "request_ns": 1796691630504412480,
+ "sha256": "567b2cfe0dbf28fe451ad4df1df81e9cefdc1777469b7b4f8fb9f0df22fc8dbe",
+ "url": "https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=ETH-EUR&limit=50"
+}

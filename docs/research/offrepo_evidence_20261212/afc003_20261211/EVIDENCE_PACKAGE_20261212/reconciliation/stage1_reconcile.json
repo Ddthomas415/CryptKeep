@@ -1,0 +1,157 @@
+{
+ "generated_utc": "2026-12-11T18:34:22.437053+00:00",
+ "end_block": 26531541,
+ "span_files_used": {
+  "mints6": 1589,
+  "burns6": 1589
+ },
+ "integrity_problems": [],
+ "n_integrity_problems": 0,
+ "lookup_failures": [],
+ "tokens": {
+  "UNI": {
+   "token": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+   "blocks": [
+    10861674,
+    26531541
+   ],
+   "totalSupply_start": 0,
+   "totalSupply_end": 1000000000000000000000000000,
+   "n_mints": 1,
+   "sum_mints": 1000000000000000000000000000,
+   "n_burns_to_zero": 0,
+   "sum_burns_to_zero": 0,
+   "n_to_dead": 5676,
+   "sum_to_dead": 114799581213802937903387397,
+   "mint_block_range": [
+    10861674,
+    10861674
+   ],
+   "burn_block_range": [
+    10885374,
+    26529803
+   ],
+   "supply_identity_gap": 0
+  },
+  "CRV": {
+   "token": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+   "blocks": [
+    10647806,
+    26531541
+   ],
+   "totalSupply_start": 0,
+   "totalSupply_end": 2438590657190337889481791271,
+   "n_mints": 1159081,
+   "sum_mints": 2441053672310691975663960522,
+   "n_burns_to_zero": 1098,
+   "sum_burns_to_zero": 2463015120354086182169251,
+   "n_to_dead": 14,
+   "sum_to_dead": 169861316940485085746,
+   "mint_block_range": [
+    10647806,
+    26531540
+   ],
+   "burn_block_range": [
+    10993604,
+    26495675
+   ],
+   "supply_identity_gap": 0
+  },
+  "LDO": {
+   "token": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+   "blocks": [
+    11473216,
+    26531541
+   ],
+   "totalSupply_start": 0,
+   "totalSupply_end": 1000000000000000000000000000,
+   "n_mints": 5,
+   "sum_mints": 1052626190001100000000000000,
+   "n_burns_to_zero": 2,
+   "sum_burns_to_zero": 52626190001100000000000000,
+   "n_to_dead": 3,
+   "sum_to_dead": 5328373026169362981,
+   "mint_block_range": [
+    11473276,
+    24089875
+   ],
+   "burn_block_range": [
+    14442231,
+    26257343
+   ],
+   "supply_identity_gap": 0
+  },
+  "ENA": {
+   "token": "0x57e114b691db790c35207b2e685d4a43181e6061",
+   "blocks": [
+    19371662,
+    26531541
+   ],
+   "totalSupply_start": 0,
+   "totalSupply_end": 15000000000000000000000000000,
+   "n_mints": 2,
+   "sum_mints": 15000000000000000000000000000,
+   "n_burns_to_zero": 0,
+   "sum_burns_to_zero": 0,
+   "n_to_dead": 5,
+   "sum_to_dead": 2631094485689938337,
+   "mint_block_range": [
+    19371662,
+    19371662
+   ],
+   "burn_block_range": [
+    20100286,
+    20838686
+   ],
+   "supply_identity_gap": 0
+  },
+  "ZRO": {
+   "token": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+   "blocks": [
+    19678360,
+    26531541
+   ],
+   "totalSupply_start": 0,
+   "totalSupply_end": 743547732810476000000000000,
+   "n_mints": 23850,
+   "sum_mints": 1043153818684771000000000000,
+   "n_burns_to_zero": 8548,
+   "sum_burns_to_zero": 299606085874295000000000000,
+   "n_to_dead": 3,
+   "sum_to_dead": 313072226304290635,
+   "mint_block_range": [
+    19678360,
+    26531179
+   ],
+   "burn_block_range": [
+    20092140,
+    26531446
+   ],
+   "supply_identity_gap": 0
+  },
+  "EIGEN": {
+   "token": "0xec53bf9167f50cdeb3ae105f56099aaab9061f83",
+   "blocks": [
+    18366276,
+    26531541
+   ],
+   "totalSupply_start": 0,
+   "totalSupply_end": 1868061585018251113519668696,
+   "n_mints": 95548,
+   "sum_mints": 2739431932422571444716195092,
+   "n_burns_to_zero": 34537,
+   "sum_burns_to_zero": 1054700041698496911479242856,
+   "n_to_dead": 7,
+   "sum_to_dead": 3997355190517437520,
+   "mint_block_range": [
+    18367537,
+    26531333
+   ],
+   "burn_block_range": [
+    20850939,
+    26518292
+   ],
+   "supply_identity_gap": -183329694294176580282716460
+  }
+ }
+}

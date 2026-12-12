@@ -1,0 +1,8 @@
+retrieved 2026-12-11T14:10:15.206218+00:00
+2025-12-24 block 24078750 totalSupply 1000000000.0 balance 0xdead 49576.62 balance 0x0 0.0
+2026-01-01 block 24136052 totalSupply 1000000000.0 balance 0xdead 100077579.96 balance 0x0 0.0
+2026-01-08 block 24186241 totalSupply 1000000000.0 balance 0xdead 100173579.96 balance 0x0 0.0
+2026-03-01 block 24558867 totalSupply 1000000000.0 balance 0xdead 101473579.96 balance 0x0 0.0
+2026-06-01 block 25218797 totalSupply 1000000000.0 balance 0xdead 104873579.97 balance 0x0 0.0
+2026-10-01 block 26093737 totalSupply 1000000000.0 balance 0xdead 112429581.08 balance 0x0 0.0
+2026-12-10 block 26596069 totalSupply 1000000000.0 balance 0xdead 115519581.21 balance 0x0 0.0

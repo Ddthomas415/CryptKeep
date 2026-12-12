@@ -1,0 +1,506 @@
+[
+ {
+  "ts": "20250926173735",
+  "url": "api.llama.fi/summary/fees/hyperliquid",
+  "file": "wb_20250926173735_api_llama_fi_summary_fees_hyperliquid",
+  "sha256": "72f5b8b351ecb4d2acba0cfc2291281602222ef5af853d8d568a40fcf1311259",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250506041540",
+  "url": "defillama.com/protocol/hyperliquid",
+  "file": "wb_20250506041540_defillama_com_protocol_hyperliquid",
+  "sha256": "efde2b6b0b062db54d4361b2c841132d84ba7d3a4fbdce8a5c1019d1a829737f",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250620172513",
+  "url": "defillama.com/protocol/hyperliquid",
+  "file": "wb_20250620172513_defillama_com_protocol_hyperliquid",
+  "sha256": "85fe97a36b5989442d3d5f5f376fe19680c35e4d0bb4ca7a0f5c13045bb62911",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20251011171526",
+  "url": "defillama.com/protocol/hyperliquid",
+  "file": "wb_20251011171526_defillama_com_protocol_hyperliquid",
+  "sha256": "17113f4e7d755155dd9dc5e6f11f688d1b974c16fc6498efb47d9715f0ed41f6",
+  "fees": [
+   4260997.0,
+   25820856.0,
+   98205381.0,
+   668170193.0
+  ],
+  "revenue": [
+   3781700.0,
+   22604575.0,
+   90011521.0,
+   628516130.0
+  ],
+  "holdersRevenue": [
+   3781700.0,
+   22604575.0,
+   90002756.0,
+   628507365.0
+  ]
+ },
+ {
+  "ts": "20260123162039",
+  "url": "defillama.com/protocol/hyperliquid",
+  "file": "wb_20260123162039_defillama_com_protocol_hyperliquid",
+  "sha256": "71fe34d6fcd3cd8456af8be5443b3ad438e4882f7d9d67621f446aec6300e485",
+  "fees": [
+   2484203.0,
+   15184750.0,
+   60834789.0,
+   1021834009.0
+  ],
+  "revenue": [
+   2084601.0,
+   13503926.0,
+   54349493.0,
+   928516894.0
+  ],
+  "holdersRevenue": [
+   2084601.0,
+   13503926.0,
+   54349493.0,
+   928516894.0
+  ]
+ },
+ {
+  "ts": "20250408124506",
+  "url": "defillama.com/protocol/pump",
+  "file": "wb_20250408124506_defillama_com_protocol_pump",
+  "sha256": "ffb711473ddf9bbbae342c31c4a883e18fec9064a97917b64325b5669521d761",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250814023629",
+  "url": "defillama.com/protocol/pump",
+  "file": "wb_20250814023629_defillama_com_protocol_pump",
+  "sha256": "0f532d77500448897157a810c3835531147ce4270aa90bea033fa32dc616fb45",
+  "fees": [
+   3814219.0,
+   19398843.0,
+   41499358.0,
+   858190581.0
+  ],
+  "revenue": [
+   2586599.0,
+   12585886.0,
+   24429566.0,
+   748513083.0
+  ],
+  "holdersRevenue": [
+   12169573.0,
+   30824233.0,
+   55084173.0,
+   42914600.0
+  ]
+ },
+ {
+  "ts": "20251124122435",
+  "url": "defillama.com/protocol/pump",
+  "file": "wb_20251124122435_defillama_com_protocol_pump",
+  "sha256": "78b19e5eae8f10e786cb21c9e4b9b7499be491fe9119a03772c433a6ee26265b",
+  "fees": [
+   1419082.0,
+   14543028.0,
+   77484635.0,
+   1167971357.0
+  ],
+  "revenue": [
+   698265.0,
+   6756550.0,
+   37084306.0,
+   909991484.0
+  ],
+  "holdersRevenue": [
+   837121.0,
+   6857177.0,
+   35153989.0,
+   185642612.0
+  ]
+ },
+ {
+  "ts": "20260113233926",
+  "url": "defillama.com/protocol/pump",
+  "file": "wb_20260113233926_defillama_com_protocol_pump",
+  "sha256": "3cc33dfeca15f84345883c2e29174b3b926e303aa41484b431be31df9df00795",
+  "fees": [
+   3893973.0,
+   24488412.0,
+   74964077.0,
+   1294375402.0
+  ],
+  "revenue": [
+   1700171.0,
+   10646301.0,
+   34052172.0,
+   967040853.0
+  ],
+  "holdersRevenue": [
+   1455765.0,
+   10145372.0,
+   32826965.0,
+   240691382.0
+  ]
+ },
+ {
+  "ts": "20250426234604",
+  "url": "defillama.com/fees/pump",
+  "file": "wb_20250426234604_defillama_com_fees_pump",
+  "sha256": "61ed4e231e7358ce051e450e5965b3501365128696a06265102b9005ad1bd797",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250425122442",
+  "url": "defillama.com/protocol/uniswap",
+  "file": "wb_20250425122442_defillama_com_protocol_uniswap",
+  "sha256": "ac0440f24bd0a5e98bed183a5a454097e4ca96b91ce6d4c1050dcd7e63c63dc2",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20251113152208",
+  "url": "defillama.com/protocol/uniswap",
+  "file": "wb_20251113152208_defillama_com_protocol_uniswap",
+  "sha256": "cfcd8b229ab438252954a1918254af59de9f489b00f96c0316f9a8695f694ed8",
+  "fees": [
+   3368399.0,
+   20752856.0,
+   106801789.0,
+   5237291389.0
+  ],
+  "revenue": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "holdersRevenue": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "ts": "20260109030545",
+  "url": "defillama.com/protocol/uniswap",
+  "file": "wb_20260109030545_defillama_com_protocol_uniswap",
+  "sha256": "46bd956ff79087dbd93d9ac5a28fe136b7db142aa52786fb7ff288bf17ccde78",
+  "fees": [
+   530609.0,
+   9260782.0,
+   40414939.0,
+   5339585386.0
+  ],
+  "revenue": [
+   9911.0,
+   363380.0,
+   535571.0,
+   535571.0
+  ],
+  "holdersRevenue": [
+   9911.0,
+   363380.0,
+   535571.0,
+   535571.0
+  ]
+ },
+ {
+  "ts": "20250320020202",
+  "url": "defillama.com/fees/uniswap",
+  "file": "wb_20250320020202_defillama_com_fees_uniswap",
+  "sha256": "28041cdf44878fbd66e8b970968f4551b461c7fb4f9847fa679e73612cea7008",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250629142840",
+  "url": "defillama.com/protocol/aave",
+  "file": "wb_20250629142840_defillama_com_protocol_aave",
+  "sha256": "0baee905a57dec2caa2c61b37b40467e6953b534febc5b6c26383a4f4dcf9b5d",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20251014043827",
+  "url": "defillama.com/protocol/aave",
+  "file": "wb_20251014043827_defillama_com_protocol_aave",
+  "sha256": "ca18bb1dcbe935e9fde2839e32ea600788098a6ec32ad78f338652311385721b",
+  "fees": [
+   2871457.0,
+   35230627.0,
+   111910588.0,
+   1736976945.0
+  ],
+  "revenue": [
+   384916.0,
+   4312212.0,
+   14464698.0,
+   263306254.0
+  ],
+  "holdersRevenue": [
+   147648.0,
+   880094.0,
+   3841447.0,
+   24879307.0
+  ]
+ },
+ {
+  "ts": "20260216063811",
+  "url": "defillama.com/protocol/aave",
+  "file": "wb_20260216063811_defillama_com_protocol_aave",
+  "sha256": "1ca0f9fe69b20240f073feb1a9ac64c863917efaabbf95d8d66014e3386764aa",
+  "fees": [
+   2494401.0,
+   13000444.0,
+   89651689.0,
+   1831309396.0
+  ],
+  "revenue": [
+   347049.0,
+   1775037.0,
+   11145562.0,
+   246568102.0
+  ],
+  "holdersRevenue": [
+   0.0,
+   0.0,
+   793143.0,
+   33552533.0
+  ]
+ },
+ {
+  "ts": "20250423185434",
+  "url": "defillama.com/fees/aave",
+  "file": "wb_20250423185434_defillama_com_fees_aave",
+  "sha256": "ecbe0a18ca548f297c2540bda09c003d6e138a534d5dc01df0a92d495c7d1262",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20260406130555",
+  "url": "api.llama.fi/summary/fees/sky",
+  "file": "wb_20260406130555_api_llama_fi_summary_fees_sky",
+  "sha256": "b273377d483261b0bf527d2e56cfb83385920b9ae2481d5062c44ecc25c8288b",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250618021612",
+  "url": "defillama.com/protocol/sky",
+  "file": "wb_20250618021612_defillama_com_protocol_sky",
+  "sha256": "47c09f53fdc9a5abab83f90008120b26be012f5ecbd89948dfae0fe879f9d591",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20251012172621",
+  "url": "defillama.com/protocol/sky",
+  "file": "wb_20251012172621_defillama_com_protocol_sky",
+  "sha256": "213cede75dd7a19f6601a76da93f32c6f935a3e27c6dec4e574053fb0463131e",
+  "fees": [
+   1088282.0,
+   7861715.0,
+   35109131.0,
+   877506291.0
+  ],
+  "revenue": [
+   523712.0,
+   3907941.0,
+   17819490.0,
+   465950276.0
+  ],
+  "holdersRevenue": [
+   392486.0,
+   2707833.0,
+   11760176.0,
+   110519513.0
+  ]
+ },
+ {
+  "ts": "20250317021309",
+  "url": "defillama.com/fees/ethereum",
+  "file": "wb_20250317021309_defillama_com_fees_ethereum",
+  "sha256": "fbaa846d2407ef2a3c7df854c87e1d82686356d897ff39a051710739bcb00901",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250615121319",
+  "url": "defillama.com/fees/ethereum",
+  "file": "wb_20250615121319_defillama_com_fees_ethereum",
+  "sha256": "75ece313ba3e6964ae158b47c3d43f14450e29fe6a787147f3c17b0271a59c31",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250318141200",
+  "url": "defillama.com/protocol/curve-finance",
+  "file": "wb_20250318141200_defillama_com_protocol_curve-finance",
+  "sha256": "9a4ae0a1d76e49df1c3ce808467e3d10f1dde8c3907ba6eb57c22f87ffb381c8",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250719235310",
+  "url": "defillama.com/protocol/curve-finance",
+  "file": "wb_20250719235310_defillama_com_protocol_curve-finance",
+  "sha256": "130508f4a83d9879d0c44be9cce5c98a87f22985f20a1d9deb980cea23c76bc3",
+  "fees": [
+   78620.0,
+   635548.0,
+   1981402.0,
+   354970309.0
+  ],
+  "revenue": [
+   50710.0,
+   382926.0,
+   1286247.0,
+   173231247.0
+  ],
+  "holdersRevenue": [
+   49461.0,
+   382926.0,
+   1286247.0,
+   154405425.0
+  ]
+ },
+ {
+  "ts": "20251201022403",
+  "url": "defillama.com/protocol/curve-finance",
+  "file": "wb_20251201022403_defillama_com_protocol_curve-finance",
+  "sha256": "3dbe8bc6dee5cdb9c6e7d06548b7cad566a8438012ac19d188ed0dcdbfab4de6",
+  "fees": [
+   42195.0,
+   1686985.0,
+   21593461.0,
+   455507140.0
+  ],
+  "revenue": [
+   18082.0,
+   170846.0,
+   2083997.0,
+   187404888.0
+  ],
+  "holdersRevenue": [
+   18082.0,
+   170846.0,
+   2083997.0,
+   168580315.0
+  ]
+ },
+ {
+  "ts": "20250427044130",
+  "url": "defillama.com/protocol/jito",
+  "file": "wb_20250427044130_defillama_com_protocol_jito",
+  "sha256": "735cc3e8749a5db9a9073fb2c1d68be62654ff6a7d960e56282d4bf31a55e488",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ },
+ {
+  "ts": "20250813203949",
+  "url": "defillama.com/protocol/jito",
+  "file": "wb_20250813203949_defillama_com_protocol_jito",
+  "sha256": "662df1f5649e4016284a3c487c7dc0986d0a7e32e7a81253b58f13041e194815",
+  "fees": [
+   1874378.0,
+   11314549.0,
+   47675864.0,
+   1374957147.0
+  ],
+  "revenue": [
+   66331.0,
+   832736.0,
+   3372043.0,
+   39363811.0
+  ],
+  "holdersRevenue": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "ts": "20251112215806",
+  "url": "defillama.com/protocol/jito",
+  "file": "wb_20251112215806_defillama_com_protocol_jito",
+  "sha256": "51eff9e62e2f4a9ed80010b0eb026e361a20f7a8ec98bbb19a00dc7c9b4f40af",
+  "fees": [
+   1071115.0,
+   4878229.0,
+   21944797.0,
+   1479669437.0
+  ],
+  "revenue": [
+   23155.0,
+   175007.0,
+   850796.0,
+   42554709.0
+  ],
+  "holdersRevenue": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "ts": "20251130202356",
+  "url": "defillama.com/protocol/jito",
+  "file": "wb_20251130202356_defillama_com_protocol_jito",
+  "sha256": "9ea090bbaa07ea41d65e3891a8c625a3732c44325b039ba60fa7152cc294c566",
+  "fees": [
+   188316.0,
+   3781977.0,
+   17685256.0,
+   1489129395.0
+  ],
+  "revenue": [
+   13647.0,
+   100735.0,
+   705285.0,
+   42930224.0
+  ],
+  "holdersRevenue": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "ts": "20250425024135",
+  "url": "defillama.com/fees/jito",
+  "file": "wb_20250425024135_defillama_com_fees_jito",
+  "sha256": "03fc3f4592db2ea0f3aef91ca3eef9398fe57f2ed912738abe2207723db0d385",
+  "fees": null,
+  "revenue": null,
+  "holdersRevenue": null
+ }
+]

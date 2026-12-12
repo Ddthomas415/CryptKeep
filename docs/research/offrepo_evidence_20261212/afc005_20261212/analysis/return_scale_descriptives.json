@@ -1,0 +1,43 @@
+{
+ "2021-01_2021-12": {
+  "months": 12,
+  "ew_arith_mean_monthly": 0.1527235840963124,
+  "ew_geometric_monthly": 0.10797251738778546,
+  "coin_month_mean": 0.11997129061148465,
+  "coin_month_median": 0.029619140191342597,
+  "coin_month_p99": 1.9350549711352927,
+  "coin_month_max": 8.306518723994452,
+  "share_of_coin_months_gt_100pct": 0.037383177570093455,
+  "coin_months": 535
+ },
+ "2021-01_2026-10": {
+  "months": 69,
+  "ew_arith_mean_monthly": 0.021901872063236256,
+  "ew_geometric_monthly": -0.008346885427015116,
+  "coin_month_mean": 0.01443361985877711,
+  "coin_month_median": -0.05953194949155438,
+  "coin_month_p99": 1.2792806353456543,
+  "coin_month_max": 8.306518723994452,
+  "share_of_coin_months_gt_100pct": 0.01864456939923054,
+  "coin_months": 3379
+ },
+ "2022-01_2026-10": {
+  "months": 57,
+  "ew_arith_mean_monthly": -0.005639540996358725,
+  "ew_geometric_monthly": -0.031233986477202103,
+  "coin_month_mean": -0.005419633957220968,
+  "coin_month_median": -0.0687130899097369,
+  "coin_month_p99": 1.1674691860509956,
+  "coin_month_max": 4.693200160327589,
+  "share_of_coin_months_gt_100pct": 0.015119549929676512,
+  "coin_months": 2844
+ },
+ "BTC_2018_2021": {
+  "arith": 0.050386432298629845,
+  "geo": 0.025400358952241353,
+  "sd": 0.23182848147678653
+ },
+ "BTC_2021": {
+  "arith": 0.06376733821192293
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "kernel": {
+  "errno": 0,
+  "esterror_us": 0,
+  "maxerror_us": 167500,
+  "method": "adjtimex(modes=0)",
+  "offset": -446611,
+  "return": 0,
+  "sta_unsync": false,
+  "status": 24577,
+  "struct_size": 208,
+  "synchronized": true
+ },
+ "read_ns": 1796515232575515063
+}

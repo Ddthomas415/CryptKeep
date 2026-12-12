@@ -1,0 +1,25 @@
+{
+ "endpoint": "https://mainnet.infura.io/v3/[REDACTED]",
+ "attempts_total": 39,
+ "attempts_by_method": {
+  "eth_getLogs": 39
+ },
+ "success_by_method": {
+  "eth_getLogs": 20
+ },
+ "rpc_error_by_method": {},
+ "http_status": {
+  "429": 19
+ },
+ "rate_limited_429": 19,
+ "transport_failures": 0,
+ "retries": 18,
+ "range_splits": 0,
+ "logs_returned": 0,
+ "cache_hits": 62,
+ "est_credits": 9945,
+ "credit_budget": 80000,
+ "started_utc": "2026-12-12T00:06:05.010343+00:00",
+ "finished_utc": "2026-12-12T00:08:34.989892+00:00",
+ "failures": []
+}

@@ -1,0 +1,447 @@
+{
+ "generated_utc": "2026-12-12T07:59:41.291384+00:00",
+ "revision_stats_h1": {
+  "from_1960-07": {
+   "n_months": 750,
+   "corr_levels": 0.9997294917491081,
+   "corr_changes": 0.9990906357193597,
+   "mean_abs_diff": 0.0031230566867572755,
+   "max_abs_diff": 0.03085730563385991,
+   "mean_level_old": 0.9070681229464516,
+   "sd_old": 0.16785513041313774,
+   "sd_new": 0.1689636269066249,
+   "max_abs_diff_month": "2022-12"
+  },
+  "from_2014-01": {
+   "n_months": 108,
+   "corr_levels": 0.9994567904773106,
+   "corr_changes": 0.9981825876325406,
+   "mean_abs_diff": 0.003881064300763596,
+   "max_abs_diff": 0.03085730563385991,
+   "mean_level_old": 0.9236006968380338,
+   "sd_old": 0.17205863203897417,
+   "sd_new": 0.17328039110877153,
+   "max_abs_diff_month": "2022-12"
+  },
+  "from_2017-01": {
+   "n_months": 72,
+   "corr_levels": 0.9993053622141848,
+   "corr_changes": 0.9981290232505756,
+   "mean_abs_diff": 0.0048653475450585616,
+   "max_abs_diff": 0.03085730563385991,
+   "mean_level_old": 0.9837201421476378,
+   "sd_old": 0.18088267107149245,
+   "sd_new": 0.18217009693982567,
+   "max_abs_diff_month": "2022-12"
+  }
+ },
+ "n_formation_months": 26,
+ "first_month": "2021-01",
+ "last_month": "2023-02",
+ "summary": {
+  "n_coins": {
+   "mean": 49.03846153846154,
+   "median": 35.0,
+   "min": 15.0,
+   "max": 139.0
+  },
+  "spearman": {
+   "mean": 0.9938129508056123,
+   "median": 0.9953385102319932,
+   "min": 0.9671015314804312,
+   "max": 1.0
+  },
+  "low_tercile_overlap": {
+   "mean": 0.9709108926500231,
+   "median": 1.0,
+   "min": 0.8,
+   "max": 1.0
+  },
+  "tercile_agreement": {
+   "mean": 0.9629089270524545,
+   "median": 1.0,
+   "min": 0.7647058823529411,
+   "max": 1.0
+  },
+  "top50_n": {
+   "mean": 33.92307692307692,
+   "median": 35.0,
+   "min": 15.0,
+   "max": 50.0
+  },
+  "top50_spearman": {
+   "mean": 0.9927416816762598,
+   "median": 0.9948575793953944,
+   "min": 0.9630252100840335,
+   "max": 1.0
+  },
+  "top50_low_overlap": {
+   "mean": 0.9697712010212011,
+   "median": 1.0,
+   "min": 0.8,
+   "max": 1.0
+  },
+  "top50_tercile_agreement": {
+   "mean": 0.9610601163542339,
+   "median": 1.0,
+   "min": 0.7647058823529411,
+   "max": 1.0
+  },
+  "low_turnover_old": {
+   "mean": 0.199211343754822,
+   "median": 0.17391304347826086,
+   "min": 0.0,
+   "max": 0.47619047619047616
+  },
+  "low_turnover_new": {
+   "mean": 0.18385917820700431,
+   "median": 0.16666666666666663,
+   "min": 0.0,
+   "max": 0.5
+  }
+ },
+ "by_month": [
+  {
+   "month": "2021-01",
+   "n_coins": 15,
+   "spearman": 1.0,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 15,
+   "top50_spearman": 1.0,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0
+  },
+  {
+   "month": "2021-02",
+   "n_coins": 15,
+   "spearman": 0.9892857142857142,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 15,
+   "top50_spearman": 0.9892857142857142,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.19999999999999996,
+   "low_turnover_new": 0.19999999999999996
+  },
+  {
+   "month": "2021-03",
+   "n_coins": 16,
+   "spearman": 0.9941176470588234,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 16,
+   "top50_spearman": 0.9941176470588234,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.0,
+   "low_turnover_new": 0.0
+  },
+  {
+   "month": "2021-04",
+   "n_coins": 16,
+   "spearman": 1.0,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 16,
+   "top50_spearman": 1.0,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.0,
+   "low_turnover_new": 0.0
+  },
+  {
+   "month": "2021-05",
+   "n_coins": 16,
+   "spearman": 0.9970588235294118,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 16,
+   "top50_spearman": 0.9970588235294118,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.0,
+   "low_turnover_new": 0.0
+  },
+  {
+   "month": "2021-06",
+   "n_coins": 17,
+   "spearman": 0.9877450980392157,
+   "low_tercile_overlap": 0.8,
+   "tercile_agreement": 0.7647058823529411,
+   "top50_n": 17,
+   "top50_spearman": 0.9877450980392157,
+   "top50_low_overlap": 0.8,
+   "top50_tercile_agreement": 0.7647058823529411,
+   "low_turnover_old": 0.19999999999999996,
+   "low_turnover_new": 0.0
+  },
+  {
+   "month": "2021-07",
+   "n_coins": 19,
+   "spearman": 0.9929824561403509,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 19,
+   "top50_spearman": 0.9929824561403509,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.33333333333333337,
+   "low_turnover_new": 0.16666666666666663
+  },
+  {
+   "month": "2021-08",
+   "n_coins": 19,
+   "spearman": 0.9982456140350877,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 19,
+   "top50_spearman": 0.9982456140350877,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.0,
+   "low_turnover_new": 0.0
+  },
+  {
+   "month": "2021-09",
+   "n_coins": 21,
+   "spearman": 0.9948051948051948,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 21,
+   "top50_spearman": 0.9948051948051948,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.1428571428571429,
+   "low_turnover_new": 0.1428571428571429
+  },
+  {
+   "month": "2021-10",
+   "n_coins": 26,
+   "spearman": 0.9965811965811966,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 26,
+   "top50_spearman": 0.9965811965811966,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.375,
+   "low_turnover_new": 0.375
+  },
+  {
+   "month": "2021-11",
+   "n_coins": 28,
+   "spearman": 0.994526546250684,
+   "low_tercile_overlap": 0.8888888888888888,
+   "tercile_agreement": 0.9285714285714286,
+   "top50_n": 28,
+   "top50_spearman": 0.994526546250684,
+   "top50_low_overlap": 0.8888888888888888,
+   "top50_tercile_agreement": 0.9285714285714286,
+   "low_turnover_old": 0.11111111111111116,
+   "low_turnover_new": 0.2222222222222222
+  },
+  {
+   "month": "2021-12",
+   "n_coins": 28,
+   "spearman": 0.9972632731253421,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 28,
+   "top50_spearman": 0.9972632731253421,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.2222222222222222,
+   "low_turnover_new": 0.2222222222222222
+  },
+  {
+   "month": "2022-01",
+   "n_coins": 35,
+   "spearman": 0.9977591036414567,
+   "low_tercile_overlap": 0.9090909090909091,
+   "tercile_agreement": 0.8857142857142857,
+   "top50_n": 35,
+   "top50_spearman": 0.9977591036414567,
+   "top50_low_overlap": 0.9090909090909091,
+   "top50_tercile_agreement": 0.8857142857142857,
+   "low_turnover_old": 0.18181818181818177,
+   "low_turnover_new": 0.18181818181818177
+  },
+  {
+   "month": "2022-02",
+   "n_coins": 35,
+   "spearman": 0.9977591036414567,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 35,
+   "top50_spearman": 0.9977591036414567,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.09090909090909094,
+   "low_turnover_new": 0.0
+  },
+  {
+   "month": "2022-03",
+   "n_coins": 35,
+   "spearman": 0.9997198879551822,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 35,
+   "top50_spearman": 0.9997198879551822,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.09090909090909094,
+   "low_turnover_new": 0.09090909090909094
+  },
+  {
+   "month": "2022-04",
+   "n_coins": 42,
+   "spearman": 0.9671015314804312,
+   "low_tercile_overlap": 0.9285714285714286,
+   "tercile_agreement": 0.9285714285714286,
+   "top50_n": 42,
+   "top50_spearman": 0.9671015314804312,
+   "top50_low_overlap": 0.9285714285714286,
+   "top50_tercile_agreement": 0.9285714285714286,
+   "low_turnover_old": 0.4285714285714286,
+   "low_turnover_new": 0.5
+  },
+  {
+   "month": "2022-05",
+   "n_coins": 49,
+   "spearman": 0.9945918367346939,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 49,
+   "top50_spearman": 0.9945918367346939,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.4375,
+   "low_turnover_new": 0.375
+  },
+  {
+   "month": "2022-06",
+   "n_coins": 54,
+   "spearman": 0.9948923194206212,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 1.0,
+   "top50_n": 50,
+   "top50_spearman": 0.9947178871548619,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.33333333333333337,
+   "low_turnover_new": 0.33333333333333337
+  },
+  {
+   "month": "2022-07",
+   "n_coins": 65,
+   "spearman": 0.9954982517482517,
+   "low_tercile_overlap": 0.9523809523809523,
+   "tercile_agreement": 0.9384615384615385,
+   "top50_n": 50,
+   "top50_spearman": 0.995390156062425,
+   "top50_low_overlap": 0.9375,
+   "top50_tercile_agreement": 0.96,
+   "low_turnover_old": 0.47619047619047616,
+   "low_turnover_new": 0.47619047619047616
+  },
+  {
+   "month": "2022-08",
+   "n_coins": 71,
+   "spearman": 0.9966130114017435,
+   "low_tercile_overlap": 0.9565217391304348,
+   "tercile_agreement": 0.9436619718309859,
+   "top50_n": 50,
+   "top50_spearman": 0.9956782713085233,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 1.0,
+   "low_turnover_old": 0.3913043478260869,
+   "low_turnover_new": 0.34782608695652173
+  },
+  {
+   "month": "2022-09",
+   "n_coins": 82,
+   "spearman": 0.9952982662356745,
+   "low_tercile_overlap": 0.9629629629629629,
+   "tercile_agreement": 0.926829268292683,
+   "top50_n": 50,
+   "top50_spearman": 0.9938535414165666,
+   "top50_low_overlap": 0.9375,
+   "top50_tercile_agreement": 0.92,
+   "low_turnover_old": 0.2222222222222222,
+   "low_turnover_new": 0.2592592592592593
+  },
+  {
+   "month": "2022-10",
+   "n_coins": 92,
+   "spearman": 0.9964397453878521,
+   "low_tercile_overlap": 0.9666666666666667,
+   "tercile_agreement": 0.9347826086956522,
+   "top50_n": 50,
+   "top50_spearman": 0.9957743097238896,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 0.96,
+   "low_turnover_old": 0.16666666666666663,
+   "low_turnover_new": 0.1333333333333333
+  },
+  {
+   "month": "2022-11",
+   "n_coins": 101,
+   "spearman": 0.9943040186371578,
+   "low_tercile_overlap": 0.9696969696969697,
+   "tercile_agreement": 0.9405940594059405,
+   "top50_n": 50,
+   "top50_spearman": 0.9903961584633854,
+   "top50_low_overlap": 0.9375,
+   "top50_tercile_agreement": 0.88,
+   "low_turnover_old": 0.12121212121212122,
+   "low_turnover_new": 0.09090909090909094
+  },
+  {
+   "month": "2022-12",
+   "n_coins": 112,
+   "spearman": 0.9953787542283119,
+   "low_tercile_overlap": 1.0,
+   "tercile_agreement": 0.9642857142857143,
+   "top50_n": 50,
+   "top50_spearman": 0.9949099639855942,
+   "top50_low_overlap": 1.0,
+   "top50_tercile_agreement": 0.96,
+   "low_turnover_old": 0.16216216216216217,
+   "low_turnover_new": 0.16216216216216217
+  },
+  {
+   "month": "2023-01",
+   "n_coins": 127,
+   "spearman": 0.993766404199475,
+   "low_tercile_overlap": 0.9523809523809523,
+   "tercile_agreement": 0.937007874015748,
+   "top50_n": 50,
+   "top50_spearman": 0.9879951980792315,
+   "top50_low_overlap": 0.9375,
+   "top50_tercile_agreement": 0.88,
+   "low_turnover_old": 0.11904761904761907,
+   "low_turnover_new": 0.1428571428571429
+  },
+  {
+   "month": "2023-02",
+   "n_coins": 139,
+   "spearman": 0.9774029223825906,
+   "low_tercile_overlap": 0.9565217391304348,
+   "tercile_agreement": 0.9424460431654677,
+   "top50_n": 50,
+   "top50_spearman": 0.9630252100840335,
+   "top50_low_overlap": 0.9375,
+   "top50_tercile_agreement": 0.92,
+   "low_turnover_old": 0.17391304347826086,
+   "low_turnover_new": 0.17391304347826086
+  }
+ ],
+ "n_products_with_returns": 468,
+ "notes": [
+  "risk-free not subtracted (same for both vintages)",
+  "top-50 by trailing 30-day median dollar volume is a liquidity proxy for Colak's largest-50 by market cap",
+  "coverage = coins with >= 12 consecutive monthly returns in both constructions (identical by construction)"
+ ]
+}

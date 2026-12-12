@@ -1,0 +1,39 @@
+{
+ "endpoint": "https://mainnet.infura.io/v3/[REDACTED]",
+ "attempts_total": 6,
+ "attempts_by_method": {
+  "eth_getLogs": 6
+ },
+ "success_by_method": {},
+ "rpc_error_by_method": {},
+ "http_status": {},
+ "rate_limited_429": 0,
+ "transport_failures": 6,
+ "retries": 5,
+ "range_splits": 0,
+ "logs_returned": 0,
+ "cache_hits": 580,
+ "est_credits": 1530,
+ "credit_budget": 1342920,
+ "started_utc": "2026-12-11T16:38:14.407664+00:00",
+ "finished_utc": "2026-12-11T16:39:04.260926+00:00",
+ "exit_status": 3,
+ "slice": [
+  10647806,
+  26531541
+ ],
+ "failures": [
+  {
+   "what": "getLogs mints6",
+   "blocks": [
+    16447806,
+    16457805
+   ],
+   "kind": "transport",
+   "detail": "URLError"
+  },
+  {
+   "aborted": "getLogs mints6 failed at blocks 16447806-16457805: transport URLError"
+  }
+ ]
+}

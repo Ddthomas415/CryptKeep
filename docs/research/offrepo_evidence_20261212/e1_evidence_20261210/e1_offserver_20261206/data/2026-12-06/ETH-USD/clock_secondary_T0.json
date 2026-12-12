@@ -1,0 +1,9 @@
+{
+ "read_ns": 1796515230903395097,
+ "timedatectl": {
+  "method": "timedatectl show -p NTPSynchronized --value",
+  "returncode": 1,
+  "timesyncd_flag_present": true,
+  "value": ""
+ }
+}
