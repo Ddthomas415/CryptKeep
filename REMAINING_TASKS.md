@@ -6184,6 +6184,21 @@ substrate work, but they are concrete enough to keep visible.
     must remain separate until broker/account permissions, margin, assignment,
     exercise, and liquidation/close controls are accepted.
 
+26. Volatility-reversal volume baseline (assigned to the Lead AI, owner approval
+    2026-12-05). `services/strategies/volatility_reversal.py` line 59 sums the
+    `min_dump_bars + 1` bars before the current bar (four at the default 3) but
+    divides by `min_dump_bars` (three), so the spike ratio is 25% low and the 1.30
+    threshold acts as about 1.733 times the four-bar mean. Documented 2026-10-12
+    (`docs/research/reversal_diagnostic_20261012.md` lines 45-49); unchanged since
+    commit 044622d0e. Done when: the original behaviour is preserved and two
+    opt-in corrected versions exist, each separately named and tested: (A) four
+    bars divided by four; (B) three bars divided by three; tests pin all three
+    computations on fixed inputs; the original intent of the window is recorded
+    if any evidence of it is found, otherwise stated as unknown. Neither version
+    becomes the default without a separate owner decision. A fix is a technical
+    correction, not evidence of profitability; economic effects belong to Study C
+    (`docs/research/reversal_ablation_20261205/`). Independent review before push.
+
 ## Recently completed
 - Pullback Stage 0 readiness report is accepted:
   PR #139 merged as `f26dd965e`, adding

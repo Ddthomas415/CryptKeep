@@ -17,6 +17,7 @@ def signal_from_ohlcv(
     max_volatility_pct: float | None = None,
     min_volume_ratio: float | None = None,
     require_volume_spike: bool = True,
+    volume_baseline: str = "legacy",
 ) -> dict:
     """
     Volatility reversal: enter after a sharp multi-bar dump with RSI oversold.
@@ -30,16 +31,26 @@ def signal_from_ohlcv(
     Exit (sell):
     - RSI recovers above rsi_exit
     - Or opposite condition triggers
+
+    Research-only direct-call options: mean_n_plus_one averages N+1 prior bars;
+    mean_n averages N prior bars. The default preserves historical arithmetic.
     """
     if not ohlcv or len(ohlcv) < 5:
         return {"ok": False, "action": "hold", "reason": "insufficient_ohlcv"}
+
+    if volume_baseline not in ("legacy", "mean_n_plus_one", "mean_n"):
+        raise ValueError(f"unknown volume_baseline: {volume_baseline!r}")
 
     closes  = [float(r[4]) for r in ohlcv if r and len(r) >= 6]
     highs   = [float(r[2]) for r in ohlcv if r and len(r) >= 6]
     lows    = [float(r[3]) for r in ohlcv if r and len(r) >= 6]
     volumes = [float(r[5]) for r in ohlcv if r and len(r) >= 6]
 
-    need = max(int(rsi_len) + 2, int(sma_len) + 2, int(min_dump_bars) + 1)
+    dump_bars = int(min_dump_bars)
+    volume_bars = dump_bars if volume_baseline == "mean_n" else dump_bars + 1
+    need = max(int(rsi_len) + 2, int(sma_len) + 2, dump_bars + 1)
+    if volume_baseline != "legacy" and dump_bars < 1:
+        raise ValueError("corrected volume baselines require positive min_dump_bars")
     if len(closes) < need:
         return {"ok": False, "action": "hold", "reason": "insufficient_history"}
 
@@ -55,9 +66,12 @@ def signal_from_ohlcv(
     dump_start = closes[-(int(min_dump_bars) + 1)]
     dump_pct   = ((cur_close - dump_start) / dump_start * 100.0) if dump_start > 0 else 0.0
 
-    # Volume spike: current bar volume vs recent average
-    vol_avg    = sum(volumes[-(int(min_dump_bars) + 2):-1]) / max(int(min_dump_bars), 1)
-    vol_spike  = (volumes[-1] / vol_avg) if vol_avg > 1e-10 else 1.0
+    # Missing opt-in history must not prevent an RSI exit.
+    vol_spike = None
+    if volume_baseline == "legacy" or len(volumes) > volume_bars:
+        divisor = max(dump_bars, 1) if volume_baseline == "legacy" else volume_bars
+        vol_avg = sum(volumes[-(volume_bars + 1):-1]) / divisor
+        vol_spike = (volumes[-1] / vol_avg) if vol_avg > 1e-10 else 1.0
 
     # Session range context
     session_high = max(highs[-int(min_dump_bars):])
@@ -71,7 +85,7 @@ def signal_from_ohlcv(
         "sma":          round(cur_ma, 6),
         "close":        round(cur_close, 6),
         "dump_pct":     round(dump_pct, 2),
-        "vol_spike":    round(vol_spike, 2),
+        "vol_spike":    round(vol_spike, 2) if vol_spike is not None else None,
         "near_low_pct": round(near_low_pct, 2),
         "session_high": round(session_high, 6),
         "session_low":  round(session_low, 6),
@@ -85,6 +99,8 @@ def signal_from_ohlcv(
         return {"ok": True, "action": "sell", "reason": "rsi_recovered_exit", "ind": ind}
 
     # ENTRY filters
+    if require_volume_spike and vol_spike is None:
+        return {"ok": False, "action": "hold", "reason": "insufficient_volume_history", "ind": ind}
     dumped    = dump_pct <= -abs(float(min_dump_pct))
     oversold  = cur_rsi < float(rsi_oversold)
     near_bot  = near_low_pct <= 3.0
